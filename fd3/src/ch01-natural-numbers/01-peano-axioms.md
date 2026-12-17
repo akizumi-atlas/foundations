@@ -214,7 +214,7 @@ The first candidate is the set of values of \( s \), \( \{ z \in M : z = s(y) \t
 |---|---|
 | \( (M, e, s) \) a Peano system; \( x \in M \), \( x \ne e \) | some \( y \in M \) with \( s(y) = x \) |
 | \( A \coloneqq \{ z \in M : z = e \text{ or } z = s(y) \text{ for some } y \in M \} \) | \( A = M \); then \( x \in A \) and \( x \ne e \) give \( y \) |
-| (P5) for \( A \) | \( e \in A \); and \( z \in A \Rightarrow s(z) \in A \), since \( s(z) \) is a value of \( s \) |
+| (P5) for \( A \) | \( e \in A \); and \( z \in A \imp s(z) \in A \), since \( s(z) \) is a value of \( s \) |
 
 The step never uses \( z \in A \), as in @fd2:exm-predecessor-no-hypothesis.
 :::

@@ -24,8 +24,8 @@ Let \( \sim \) be an equivalence relation on a set \( X \), and \( \approx \) an
 2. Let \( g \colon X \times X \to X \) be a function such that, **for all** \( x, x', y, y' \in X \),
 \[
 \begin{aligned}
-x \sim x' &\implies g(x, y) \sim g(x', y) , \\
-y \sim y' &\implies g(x, y) \sim g(x, y') .
+x \sim x' &\imp g(x, y) \sim g(x', y) , \\
+y \sim y' &\imp g(x, y) \sim g(x, y') .
 \end{aligned}
 \]
 Then there is **exactly one** function \( G \colon (X/{\sim}) \times (X/{\sim}) \to X/{\sim} \) with \( G([x], [y]) = [g(x, y)] \) for all \( x, y \in X \).
@@ -60,7 +60,7 @@ The rest is the proof of (a) with pairs of classes in place of classes: the grap
 Now let \( G_G \) be the set of \( (P, E) \in \bigl((X/{\sim}) \times (X/{\sim})\bigr) \times (X/{\sim}) \) such that \( P = ([x], [y]) \) and \( E = [g(x, y)] \) for some \( x, y \in X \), a set by specification. (Fn1): an element of \( (X/{\sim}) \times (X/{\sim}) \) is a pair \( (C, D) \) of classes (@fd2:def-cartesian-product), and \( C = [x] \), \( D = [y] \) for some \( x, y \in X \) (@fd2:def-quotient-set); then \( ((C, D), [g(x, y)]) \in G_G \). (Fn2): suppose \( (P, E) \) and \( (P, E') \) lie in \( G_G \), with \( P = ([x], [y]) \), \( E = [g(x, y)] \), and \( P = ([x'], [y']) \), \( E' = [g(x', y')] \). From \( ([x], [y]) = ([x'], [y']) \) the characteristic property of pairs (@fd2:def-ordered-pair) gives \( [x] = [x'] \) and \( [y] = [y'] \), so \( x \sim x' \) and \( y \sim y' \) by @fd2:thm-classes-partition (b). By the first paragraph, \( g(x, y) \sim g(x', y') \), so \( E = E' \) by @fd2:thm-classes-partition (b). So \( G_G \), with codomain \( X/{\sim} \), defines a function \( G \) with \( G([x], [y]) = [g(x, y)] \). Uniqueness is as in (a), by @fd2:prp-function-equality.
 :::
 
-*(c)* \( (\Leftarrow) \) If \( x \in S \), then \( [x] \in \bar S \) by the definition of \( \bar S \). \( (\Rightarrow) \) If \( [x] \in \bar S \), then \( [x] = [x'] \) for some \( x' \in S \). By @fd2:thm-classes-partition (b), \( x \sim x' \), so \( x' \sim x \) by (Eq2). The hypothesis, applied to \( x' \sim x \) and \( x' \in S \), gives \( x \in S \).
+*(c)* \( (\impby) \) If \( x \in S \), then \( [x] \in \bar S \) by the definition of \( \bar S \). \( (\imp) \) If \( [x] \in \bar S \), then \( [x] = [x'] \) for some \( x' \in S \). By @fd2:thm-classes-partition (b), \( x \sim x' \), so \( x' \sim x \) by (Eq2). The hypothesis, applied to \( x' \sim x \) and \( x' \in S \), gives \( x \in S \).
 
 This proves the theorem.
 :::
@@ -429,15 +429,15 @@ x & \text{if } y = 1 , \\
 
 Let \( \sim \) be an equivalence relation on \( X \) and \( g \colon X \times X \to X \) a function. Prove that the hypotheses of @thm-well-defined-on-classes (b) hold if and only if, for all \( x, x', y, y' \in X \),
 \[
-x \sim x' \text{ and } y \sim y' \implies g(x, y) \sim g(x', y') .
+x \sim x' \text{ and } y \sim y' \imp g(x, y) \sim g(x', y') .
 \]
 Name the property of \( \sim \) that each direction uses.
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Let \( x \sim x' \) and \( y \sim y' \). The first hypothesis, with \( y \) fixed, gives \( g(x, y) \sim g(x', y) \); the second, with \( x' \) fixed, gives \( g(x', y) \sim g(x', y') \). By **transitivity** (Eq3), \( g(x, y) \sim g(x', y') \). This direction is the first paragraph of the proof of @thm-well-defined-on-classes (b).
+\( (\imp) \) Let \( x \sim x' \) and \( y \sim y' \). The first hypothesis, with \( y \) fixed, gives \( g(x, y) \sim g(x', y) \); the second, with \( x' \) fixed, gives \( g(x', y) \sim g(x', y') \). By **transitivity** (Eq3), \( g(x, y) \sim g(x', y') \). This direction is the first paragraph of the proof of @thm-well-defined-on-classes (b).
 
-\( (\Leftarrow) \) Let \( x \sim x' \) and \( y \in X \). By **reflexivity** (Eq1), \( y \sim y \), so the displayed condition with \( y' = y \) gives \( g(x, y) \sim g(x', y) \): the first hypothesis. Likewise \( x \sim x \) and \( y \sim y' \) give \( g(x, y) \sim g(x, y') \): the second.
+\( (\impby) \) Let \( x \sim x' \) and \( y \in X \). By **reflexivity** (Eq1), \( y \sim y \), so the displayed condition with \( y' = y \) gives \( g(x, y) \sim g(x', y) \): the first hypothesis. Likewise \( x \sim x \) and \( y \sim y' \) give \( g(x, y) \sim g(x, y') \): the second.
 
 So the two forms are interchangeable. The one-at-a-time form is the one to check, because each check involves a single hypothesis \( x \sim x' \); the both-at-once form is the one the proof of the lemma uses.
 :::

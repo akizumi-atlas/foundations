@@ -38,7 +38,7 @@ When do two notes \( (a, b) \) and \( (c, d) \) describe the same thing? School 
 
 For \( (a, b), (c, d) \in \nN \times \nN \), let
 \[
-(a, b) \sim (c, d) \iff a + d = b + c .
+(a, b) \sim (c, d) \eqv a + d = b + c .
 \]
 The set of **integers** is the quotient set
 \[
@@ -239,7 +239,7 @@ The set \( \nZ \) exists, and each element has a simplest name. It has no arithm
 :::
 
 ::: {.solution}
-(a) For \( (a, b), (c, d) \in \nN \times \nN \): \( (a, b) \sim (c, d) \iff a + d = b + c \); and \( \nZ \coloneqq (\nN \times \nN)/{\sim} = \{ [(a, b)] : (a, b) \in \nN \times \nN \} \).
+(a) For \( (a, b), (c, d) \in \nN \times \nN \): \( (a, b) \sim (c, d) \eqv a + d = b + c \); and \( \nZ \coloneqq (\nN \times \nN)/{\sim} = \{ [(a, b)] : (a, b) \in \nN \times \nN \} \).
 
 (b) Only \( (0, 3) \). A pair \( (x, 0) \) in the class would need \( x + 9 = 0 + 6 = 6 \) (@thm-omega-arithmetic-laws (a)); but \( 9 \le x + 9 \) by @prp-omega-order-arithmetic (a) (with @thm-omega-arithmetic-laws (b) to write \( x + 9 = 9 + x \)), and \( 6 < 9 \), so \( x + 9 = 6 \) would give \( 9 \le 6 < 9 \), and then \( 9 < 9 \), which @thm-omega-order (a) excludes. A pair \( (0, y) \) needs \( 0 + 9 = y + 6 \), that is, \( 3 + 6 = y + 6 \), so \( y = 3 \) by cancellation (@prp-omega-order-arithmetic (b)). This agrees with @prp-integer-normal-form (a): \( 9 = 6 + 3 \), so \( [(6, 9)] = [(0, 3)] \), and the class has exactly one pair with a coordinate \( 0 \).
 

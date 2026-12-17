@@ -348,15 +348,15 @@ A function \( f \colon X \to Y \) is bijective if and only if it has a two-sided
 :::
 
 ::: {.idea}
-\( (\Leftarrow) \) is already proved in two halves: an inverse is a left inverse, which gives injectivity by @thm-left-inverse-iff-injective (a), and a right inverse, which gives surjectivity by @prp-right-inverse-surjective. Neither half asks anything of \( X \).
+\( (\impby) \) is already proved in two halves: an inverse is a left inverse, which gives injectivity by @thm-left-inverse-iff-injective (a), and a right inverse, which gives surjectivity by @prp-right-inverse-surjective. Neither half asks anything of \( X \).
 
-\( (\Rightarrow) \) looks like the open question of the last subsection, since we must pick a preimage of every \( y \). But for a bijection there is nothing to pick. Surjectivity gives each \( y \) a preimage and injectivity says there is only one. So the set of pairs \( (y, x) \) with \( f(x) = y \) already has the \( \forall\exists! \) property of @def-function. The proof is @exm-method-construct-and-verify with every value forced: define \( g \) by this set of pairs, check that it is a function, then verify the two equations.
+\( (\imp) \) looks like the open question of the last subsection, since we must pick a preimage of every \( y \). But for a bijection there is nothing to pick. Surjectivity gives each \( y \) a preimage and injectivity says there is only one. So the set of pairs \( (y, x) \) with \( f(x) = y \) already has the \( \forall\exists! \) property of @def-function. The proof is @exm-method-construct-and-verify with every value forced: define \( g \) by this set of pairs, check that it is a function, then verify the two equations.
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Let \( g \) be a two-sided inverse of \( f \). Then \( g \) is a left inverse of \( f \), so \( f \) is injective by @thm-left-inverse-iff-injective (a); and \( g \) is a right inverse, so \( f \) is surjective by @prp-right-inverse-surjective. Hence \( f \) is bijective by @def-bijective.
+\( (\impby) \) Let \( g \) be a two-sided inverse of \( f \). Then \( g \) is a left inverse of \( f \), so \( f \) is injective by @thm-left-inverse-iff-injective (a); and \( g \) is a right inverse, so \( f \) is surjective by @prp-right-inverse-surjective. Hence \( f \) is bijective by @def-bijective.
 
-\( (\Rightarrow) \) Let \( f \) be bijective, and let
+\( (\imp) \) Let \( f \) be bijective, and let
 \[
     G \coloneqq \{ (y, x) \in Y \times X : f(x) = y \},
 \]
@@ -377,7 +377,7 @@ Compare the two constructions of this section. The left inverse of @thm-left-inv
 
 A bijection \( f \colon X \to Y \) pairs each element of \( X \) with exactly one element of \( Y \), and its inverse pairs them back. Section 4.1 takes the existence of such a pairing as the definition of "\( X \) and \( Y \) have the same size".
 
-The theorem also covers the degenerate case. A function \( f \colon \emptyset \to Y \) is surjective only if \( Y = \emptyset \), since a point of \( Y \) would need a preimage in \( \emptyset \). The empty function \( \emptyset \to \emptyset \) is bijective, and it is its own inverse: both composites are the empty function \( \emptyset \to \emptyset \), which is \( \id_\emptyset \). The proof of \( (\Leftarrow) \) runs at \( X = \emptyset \) without change, because it cites only part (a) of @thm-left-inverse-iff-injective, which has no hypothesis on \( X \).
+The theorem also covers the degenerate case. A function \( f \colon \emptyset \to Y \) is surjective only if \( Y = \emptyset \), since a point of \( Y \) would need a preimage in \( \emptyset \). The empty function \( \emptyset \to \emptyset \) is bijective, and it is its own inverse: both composites are the empty function \( \emptyset \to \emptyset \), which is \( \id_\emptyset \). The proof of \( (\impby) \) runs at \( X = \emptyset \) without change, because it cites only part (a) of @thm-left-inverse-iff-injective, which has no hypothesis on \( X \).
 
 ::: {.remark}
 The notation \( f^{-1} \) is reserved, as a function, for a bijection \( f \). For a function that is not bijective, "\( f^{-1} \colon Y \to X \)" names nothing. Section 2.5 uses the symbol in a second way, \( f^{-1}(B) \) for a **set** \( B \), which makes sense for every function; it shows that for a bijection the two readings give the same set.

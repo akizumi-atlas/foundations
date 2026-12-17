@@ -13,7 +13,7 @@ Assume @thm-zorn. Let \( I \) be a set and \( (A_i)_{i \in I} \) a family of **n
 This is the conclusion of @ax-choice, so the axiom follows from Zorn's lemma.
 
 ::: {.idea}
-By the method of @exm-method-maximality. A choice function can be built one index at a time, like the matching that opened Section 6.2. A **partial choice function** is a set \( G \subseteq I \times U \), \( U \coloneqq \bigcup_{i \in I} A_i \), with (C1) \( (i, x) \in G \Rightarrow x \in A_i \) and (C2) \( (i, x), (i, y) \in G \Rightarrow x = y \); let \( P \) be the set of them, ordered by \( \subseteq \). (C1) and (C2) mention at most two pairs, so unions of chains stay in \( P \); a maximal one that missed an index \( i_0 \) could take one \( x_0 \in A_{i_0} \). Choosing that \( x_0 \) is **one** use of \( \rulename{\exists E} \); Zorn's lemma does the infinitely many.
+By the method of @exm-method-maximality. A choice function can be built one index at a time, like the matching that opened Section 6.2. A **partial choice function** is a set \( G \subseteq I \times U \), \( U \coloneqq \bigcup_{i \in I} A_i \), with (C1) \( (i, x) \in G \imp x \in A_i \) and (C2) \( (i, x), (i, y) \in G \imp x = y \); let \( P \) be the set of them, ordered by \( \subseteq \). (C1) and (C2) mention at most two pairs, so unions of chains stay in \( P \); a maximal one that missed an index \( i_0 \) could take one \( x_0 \in A_{i_0} \). Choosing that \( x_0 \) is **one** use of \( \rulename{\exists E} \); Zorn's lemma does the infinitely many.
 :::
 
 ::: {.proof}
@@ -184,13 +184,13 @@ The implications between the forms of choice met in this chapter, and where each
 
 | Implication | Where |
 |---|---|
-| Zorn's lemma \( \Rightarrow \) axiom of choice | @thm-choice-from-zorn |
-| Zorn's lemma \( \Rightarrow \) every set can be well-ordered | @thm-well-ordering-theorem |
-| every set can be well-ordered \( \Rightarrow \) axiom of choice | @prp-well-ordering-gives-choice |
-| Zorn's lemma \( \Rightarrow \) any two sets are comparable | @thm-cardinal-comparability |
-| axiom of choice \( \Leftrightarrow \) every surjection has a right inverse | @thm-surjection-right-inverse and the paragraph after it (Section 6.1) |
-| axiom of choice \( \Rightarrow \) Zorn's lemma | *Axiomatic Set Theory*, Chapter 4 |
-| comparability \( \Rightarrow \) every set can be well-ordered | *Axiomatic Set Theory*, Chapter 4 (Hartogs) |
+| Zorn's lemma \( \imp \) axiom of choice | @thm-choice-from-zorn |
+| Zorn's lemma \( \imp \) every set can be well-ordered | @thm-well-ordering-theorem |
+| every set can be well-ordered \( \imp \) axiom of choice | @prp-well-ordering-gives-choice |
+| Zorn's lemma \( \imp \) any two sets are comparable | @thm-cardinal-comparability |
+| axiom of choice \( \eqv \) every surjection has a right inverse | @thm-surjection-right-inverse and the paragraph after it (Section 6.1) |
+| axiom of choice \( \imp \) Zorn's lemma | *Axiomatic Set Theory*, Chapter 4 |
+| comparability \( \imp \) every set can be well-ordered | *Axiomatic Set Theory*, Chapter 4 (Hartogs) |
 
 Once the last two rows are proved, all five statements are equivalent. This book takes the axiom and Zorn's lemma as given, uses whichever form fits the problem, and flags each use. *Linear Algebra*, Section 1.8 (@la:thm-basis-extension-general) runs the template once more, with independent sets as partial objects, to extend every independent set to a basis.
 
@@ -267,7 +267,7 @@ By @thm-cardinal-comparability, \( \card{A} \le \card{B} \) or \( \card{B} \le \
 ::: {.solution}
 (a) (PO1), (PO3) and totality for \( \preceq \) come from those of \( \preceq_Y \), applied to the images. (PO2): \( x \preceq x' \) and \( x' \preceq x \) give \( j(x) \preceq_Y j(x') \preceq_Y j(x) \), so \( j(x) = j(x') \), and \( x = x' \) by injectivity. For \( \emptyset \ne S \subseteq X \), the image \( j(S) \) is a non-empty subset of \( Y \) and has a least element \( j(s_0) \) with \( s_0 \in S \); then \( j(s_0) \preceq_Y j(s) \), that is \( s_0 \preceq s \), for every \( s \in S \).
 
-(b) A countable \( X \) has an injection \( X \to \nN \) (@thm-countable-characterizations, (i) \( \Rightarrow \) (ii), a rule), and \( (\nN, \le) \) is well-ordered (@thm-well-ordering); apply (a). One injection is named by one \( \rulename{\exists E} \). (This is the route of Section 6.2, Exercise C2 (b), where an injection into \( \nN \) picked representatives; here it picks a whole order.)
+(b) A countable \( X \) has an injection \( X \to \nN \) (@thm-countable-characterizations, (i) \( \imp \) (ii), a rule), and \( (\nN, \le) \) is well-ordered (@thm-well-ordering); apply (a). One injection is named by one \( \rulename{\exists E} \). (This is the route of Section 6.2, Exercise C2 (b), where an injection into \( \nN \) picked representatives; here it picks a whole order.)
 
 (c) \( \nQ \) is countable (@thm-integers-rationals-countable), so (b) applies.
 :::
@@ -362,16 +362,16 @@ Let \( (A, R) \) and \( (B, S) \) be partial objects of the proof of @thm-well-o
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) (i): \( R \subseteq S \) by (E1), and \( R \subseteq A \times A \); so \( R \subseteq S \cap (A \times A) \). Conversely, let \( (a, a') \in S \) with \( a, a' \in A \). \( R \) is total, so \( (a, a') \in R \) or \( (a', a) \in R \). In the second case \( (a', a) \in S \), and (PO2) for \( S \) gives \( a = a' \), so \( (a, a') = (a, a) \in R \) by (PO1). (ii): if \( b \notin A \), then \( a \mathrel{S} b \) by (E2), and with \( b \mathrel{S} a \), (PO2) gives \( b = a \in A \), a contradiction.
+\( (\imp) \) (i): \( R \subseteq S \) by (E1), and \( R \subseteq A \times A \); so \( R \subseteq S \cap (A \times A) \). Conversely, let \( (a, a') \in S \) with \( a, a' \in A \). \( R \) is total, so \( (a, a') \in R \) or \( (a', a) \in R \). In the second case \( (a', a) \in S \), and (PO2) for \( S \) gives \( a = a' \), so \( (a, a') = (a, a) \in R \) by (PO1). (ii): if \( b \notin A \), then \( a \mathrel{S} b \) by (E2), and with \( b \mathrel{S} a \), (PO2) gives \( b = a \in A \), a contradiction.
 
-\( (\Leftarrow) \) (E1): \( A \subseteq B \) is given, and \( R \subseteq S \) by (i). (E2): let \( a \in A \) and \( b \in B \setminus A \). \( S \) is total, so \( a \mathrel{S} b \) or \( b \mathrel{S} a \). The second gives \( b \in A \) by (ii), which is false. So \( a \mathrel{S} b \).
+\( (\impby) \) (E1): \( A \subseteq B \) is given, and \( R \subseteq S \) by (i). (E2): let \( a \in A \) and \( b \in B \setminus A \). \( S \) is total, so \( a \mathrel{S} b \) or \( b \mathrel{S} a \). The second gives \( b \in A \) by (ii), which is false. So \( a \mathrel{S} b \).
 
 **Marking scheme.** (10 points)
-- 3: (i) in \( (\Rightarrow) \): 1 for \( R \subseteq S \cap (A \times A) \), 2 for the reverse inclusion by totality of \( R \) and antisymmetry of \( S \).
-- 2: (ii) in \( (\Rightarrow) \), with (E2) and antisymmetry.
-- 1: (E1) in \( (\Leftarrow) \).
-- 4: (E2) in \( (\Leftarrow) \): 2 for comparing \( a \) and \( b \) (totality of \( S \), or the least element of \( \{a, b\} \)), 2 for excluding \( b \mathrel{S} a \) by (ii).
-- Fatal errors (0 for the part): proving only \( R \subseteq S \cap (A \times A) \) for (i); in \( (\Leftarrow) \), concluding \( a \mathrel{S} b \) with no comparison of \( a \) and \( b \) at all.
+- 3: (i) in \( (\imp) \): 1 for \( R \subseteq S \cap (A \times A) \), 2 for the reverse inclusion by totality of \( R \) and antisymmetry of \( S \).
+- 2: (ii) in \( (\imp) \), with (E2) and antisymmetry.
+- 1: (E1) in \( (\impby) \).
+- 4: (E2) in \( (\impby) \): 2 for comparing \( a \) and \( b \) (totality of \( S \), or the least element of \( \{a, b\} \)), 2 for excluding \( b \mathrel{S} a \) by (ii).
+- Fatal errors (0 for the part): proving only \( R \subseteq S \cap (A \times A) \) for (i); in \( (\impby) \), concluding \( a \mathrel{S} b \) with no comparison of \( a \) and \( b \) at all.
 :::
 
 ### R. Review

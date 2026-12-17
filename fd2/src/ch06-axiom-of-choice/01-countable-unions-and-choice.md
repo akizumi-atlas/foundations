@@ -143,12 +143,12 @@ Let \( A \) and \( B \) be sets with \( A \ne \emptyset \). Then \( \card{A} \le
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) This half is @prp-injection-gives-surjection (Section 4.4); it uses no choice.
+\( (\imp) \) This half is @prp-injection-gives-surjection (Section 4.4); it uses no choice.
 
-\( (\Leftarrow) \) Let \( g \colon B \to A \) be a surjection. By @thm-surjection-right-inverse, \( g \) has a right inverse \( h \colon A \to B \), so \( g \circ h = \id_A \); **this step uses @ax-choice**, through @thm-surjection-right-inverse. Then \( g \) is a left inverse of \( h \), so \( h \) is injective by @thm-left-inverse-iff-injective (a). Hence \( \card{A} \le \card{B} \). This proves the proposition.
+\( (\impby) \) Let \( g \colon B \to A \) be a surjection. By @thm-surjection-right-inverse, \( g \) has a right inverse \( h \colon A \to B \), so \( g \circ h = \id_A \); **this step uses @ax-choice**, through @thm-surjection-right-inverse. Then \( g \) is a left inverse of \( h \), so \( h \) is injective by @thm-left-inverse-iff-injective (a). Hence \( \card{A} \le \card{B} \). This proves the proposition.
 :::
 
-The hypothesis \( A \ne \emptyset \) is needed for \( (\Rightarrow) \) only, as Section 4.4 showed with \( A = \emptyset \), \( B = \{b\} \). The choice in \( (\Leftarrow) \) is genuine in general, but not for \( B = \nN \): a surjection from \( \nN \) has least preimages, a rule, which is how @thm-countable-characterizations went from (i) to (ii) without the axiom.
+The hypothesis \( A \ne \emptyset \) is needed for \( (\imp) \) only, as Section 4.4 showed with \( A = \emptyset \), \( B = \{b\} \). The choice in \( (\impby) \) is genuine in general, but not for \( B = \nN \): a surjection from \( \nN \) has least preimages, a rule, which is how @thm-countable-characterizations went from (i) to (ii) without the axiom.
 
 ::: {.check}
 Is \( \card{\{0, 1\}^{\nN}} \le \card{\powerset{\nN}} \)? Give an injection, and say whether your answer needed @prp-card-le-surjection.
@@ -267,7 +267,7 @@ For a particular \( X \) a rule may exist: for \( X \subseteq \nN \), "the least
 The theorem says \( \card{\nN} \le \card{X} \) for every infinite \( X \) (@def-card-le). Three consequences follow at once.
 
 - **\( \nN \) is the smallest infinite size.** If \( X \) is infinite and \( \card{X} \le \card{\nN} \), then \( \card{X} = \card{\nN} \), by @thm-schroder-bernstein and the theorem. So no infinite set is strictly smaller than \( \nN \).
-- **Countable sets are exactly the sets of size at most \( \card{\nN} \)**, by @thm-countable-characterizations, (i) \( \iff \) (ii). Combining with the first point: a countable set is finite or equinumerous with \( \nN \), which @thm-countable-characterizations (iii) already said.
+- **Countable sets are exactly the sets of size at most \( \card{\nN} \)**, by @thm-countable-characterizations, (i) \( \eqv \) (ii). Combining with the first point: a countable set is finite or equinumerous with \( \nN \), which @thm-countable-characterizations (iii) already said.
 - **An uncountable set is strictly bigger than \( \nN \).** If \( X \) is uncountable, then \( X \) is infinite (a finite set is countable, by @thm-countable-characterizations), so \( \card{\nN} \le \card{X} \); and \( \card{\nN} = \card{X} \) would make \( X \) countable. So \( \card{\nN} < \card{X} \). For example \( \card{\nN} < \card{\nR} \), since \( \nR \) is uncountable (@thm-reals-uncountable-decimal).
 
 ::: {.warning}
@@ -297,12 +297,12 @@ One direction is already done: Section 4.1 showed that finite sets have no prope
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) This is the contrapositive of @thm-finite-no-proper-copy: a finite set is not equinumerous with any proper subset, so a set that is equinumerous with one is not finite.
+\( (\impby) \) This is the contrapositive of @thm-finite-no-proper-copy: a finite set is not equinumerous with any proper subset, so a set that is equinumerous with one is not finite.
 
-\( (\Rightarrow) \) Let \( X \) be infinite. By @thm-infinite-countable-subset (which uses @ax-choice) there is an injection \( s \colon \nN \to X \). By @prp-copy-of-naturals-absorbs (a), \( Y \coloneqq X \setminus \{s(0)\} \) has \( \card{Y} = \card{X} \), and \( Y \) is a proper subset, as \( s(0) \in X \setminus Y \). This proves the theorem.
+\( (\imp) \) Let \( X \) be infinite. By @thm-infinite-countable-subset (which uses @ax-choice) there is an injection \( s \colon \nN \to X \). By @prp-copy-of-naturals-absorbs (a), \( Y \coloneqq X \setminus \{s(0)\} \) has \( \card{Y} = \card{X} \), and \( Y \) is a proper subset, as \( s(0) \in X \setminus Y \). This proves the theorem.
 :::
 
-Together with Section 4.1, this gives a characterization of "infinite" that never mentions \( \nN \) or counting: a set is infinite precisely when some proper part of it is as big as the whole. The finite intuition "a part is smaller than the whole" is exactly the property that separates finite sets from infinite ones. The direction \( (\Rightarrow) \) used @ax-choice, through @thm-infinite-countable-subset; the direction \( (\Leftarrow) \) did not.
+Together with Section 4.1, this gives a characterization of "infinite" that never mentions \( \nN \) or counting: a set is infinite precisely when some proper part of it is as big as the whole. The finite intuition "a part is smaller than the whole" is exactly the property that separates finite sets from infinite ones. The direction \( (\imp) \) used @ax-choice, through @thm-infinite-countable-subset; the direction \( (\impby) \) did not.
 
 ::: {.check}
 Name a proper subset of \( \nR \) that is equinumerous with \( \nR \), and give a bijection.
@@ -413,7 +413,7 @@ Prove each true statement, naming each use of @ax-choice as in @exm-method-name-
 :::
 
 ::: {.solution}
-(a) **True.** Finite sets are countable (@thm-countable-characterizations, (iii) \( \Rightarrow \) (i)), and @thm-countable-union (a) applies. That theorem uses @ax-choice.
+(a) **True.** Finite sets are countable (@thm-countable-characterizations, (iii) \( \imp \) (i)), and @thm-countable-union (a) applies. That theorem uses @ax-choice.
 
 (b) **False.** Take \( A_n \coloneqq \{n\} \): the union is \( \nN \), which is infinite (@exm-hilbert-hotel).
 
@@ -459,7 +459,7 @@ Put \( F(n, m) \coloneqq c(n)(m) \in A_n \subseteq U \) for \( (n, m) \in J \tim
 - 2: defines a map from a set of pairs (or another index set) to the union.
 - 2: shows that this map is onto the union.
 - 2: shows that the index set is countable and non-empty, citing the product result, and concludes.
-Through injections \( \iota_n \colon A_n \to \nN \): 1 for noting that they exist for every \( n \), empty \( A_n \) included (the empty function), so nothing is discarded; 3 for choosing all \( \iota_n \) by @ax-choice, flagged; 2 for \( x \mapsto (n_x, \iota_{n_x}(x)) \) into \( \nN \times \nN \), with \( n_x \) the least \( n \) with \( x \in A_n \) (@thm-well-ordering); 2 for its injectivity; 2 for concluding with @thm-product-countable and @thm-countable-characterizations, (ii) \( \Rightarrow \) (i).
+Through injections \( \iota_n \colon A_n \to \nN \): 1 for noting that they exist for every \( n \), empty \( A_n \) included (the empty function), so nothing is discarded; 3 for choosing all \( \iota_n \) by @ax-choice, flagged; 2 for \( x \mapsto (n_x, \iota_{n_x}(x)) \) into \( \nN \times \nN \), with \( n_x \) the least \( n \) with \( x \in A_n \) (@thm-well-ordering); 2 for its injectivity; 2 for concluding with @thm-product-countable and @thm-countable-characterizations, (ii) \( \imp \) (i).
 Fatal errors (0 for the step): "for each \( n \) let \( f_n \) be a list of \( A_n \)" with no mention of choice, an unflagged infinite \( \rulename{\exists E} \) that no rule licenses (0 for the choice step); listing \( \nN \times \nN \) row by row, as in @exm-rows-first-listing (0 for the countability step).
 :::
 

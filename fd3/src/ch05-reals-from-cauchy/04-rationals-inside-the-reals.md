@@ -44,9 +44,9 @@ Constant sequences add, multiply and negate termwise into constant sequences, so
 
 (c), first identity. By @def-reals-operations, \( -\kappa(q) = [-(q)_n] = [(-q)_n] = \kappa(-q) \).
 
-(b) \( (\Rightarrow) \) Let \( q < s \). By (a) and the first identity of (c), \( \kappa(s) - \kappa(q) = \kappa(s) + \kappa(-q) = \kappa(s - q) = [(s - q)_n] \). The constant \( s - q \) lies in \( \nQ_{>0} \) (@prp-ordered-ring-rules (a)), so the constant sequence \( (s - q)_n \) is positive, with margin \( \delta = s - q \) and threshold \( N = 0 \) (@def-positive-cauchy-sequence). Hence \( \kappa(s) - \kappa(q) \in P \), that is, \( \kappa(q) < \kappa(s) \).
+(b) \( (\imp) \) Let \( q < s \). By (a) and the first identity of (c), \( \kappa(s) - \kappa(q) = \kappa(s) + \kappa(-q) = \kappa(s - q) = [(s - q)_n] \). The constant \( s - q \) lies in \( \nQ_{>0} \) (@prp-ordered-ring-rules (a)), so the constant sequence \( (s - q)_n \) is positive, with margin \( \delta = s - q \) and threshold \( N = 0 \) (@def-positive-cauchy-sequence). Hence \( \kappa(s) - \kappa(q) \in P \), that is, \( \kappa(q) < \kappa(s) \).
 
-\( (\Leftarrow) \) Let \( \kappa(q) < \kappa(s) \). By trichotomy in \( \nQ \), \( q < s \), \( q = s \) or \( s < q \). If \( q = s \), then \( \kappa(q) = \kappa(s) \); if \( s < q \), then \( \kappa(s) < \kappa(q) \) by \( (\Rightarrow) \). Either contradicts \( \kappa(q) < \kappa(s) \) by (O1) in \( \nR \) (@thm-reals-ordered-field). So \( q < s \).
+\( (\impby) \) Let \( \kappa(q) < \kappa(s) \). By trichotomy in \( \nQ \), \( q < s \), \( q = s \) or \( s < q \). If \( q = s \), then \( \kappa(q) = \kappa(s) \); if \( s < q \), then \( \kappa(s) < \kappa(q) \) by \( (\imp) \). Either contradicts \( \kappa(q) < \kappa(s) \) by (O1) in \( \nR \) (@thm-reals-ordered-field). So \( q < s \).
 
 Injectivity: if \( q \ne s \), then \( q < s \) or \( s < q \), so \( \kappa(q) < \kappa(s) \) or \( \kappa(s) < \kappa(q) \), and in either case \( \kappa(q) \ne \kappa(s) \) by (O1).
 
@@ -210,9 +210,9 @@ Prove:
 ::: {.solution}
 (a) Let \( \varepsilon \in \nR_{>0} \). Since \( \nR \) is Archimedean (@thm-constructed-reals-archimedean), @prp-archimedean-reciprocal in \( \nR \) gives \( N \in \nZ_{>0} \) with \( 1/(n \cdot 1_{\nR}) < \varepsilon \) for every \( n \ge N \). For such \( n \), \( n \ne 0 \), \( n \cdot 1_{\nR} = \kappa(n) \) (@thm-rational-embedding (d)) and \( 1/\kappa(n) = \kappa(1/n) \) (@thm-rational-embedding (c)). So \( \kappa(1/n) < \varepsilon \).
 
-(b) \( (\Rightarrow) \) For \( n \in \nZ_{>0} \), \( 1/n > 0 \) in \( \nQ \) (@prp-reciprocal-order (a)), so \( \kappa(1/n) > \kappa(0) = 0_{\nR} \) (@thm-rational-embedding (b)): it is one of the tolerances of the definition, which then supplies \( K \).
+(b) \( (\imp) \) For \( n \in \nZ_{>0} \), \( 1/n > 0 \) in \( \nQ \) (@prp-reciprocal-order (a)), so \( \kappa(1/n) > \kappa(0) = 0_{\nR} \) (@thm-rational-embedding (b)): it is one of the tolerances of the definition, which then supplies \( K \).
 
-\( (\Leftarrow) \) Let \( \varepsilon \in \nR_{>0} \). By (a), there is \( N \in \nZ_{>0} \) with \( \kappa(1/N) < \varepsilon \). The hypothesis with \( n \coloneqq N \) gives \( K \) with \( \abs{x_k - x} < \kappa(1/N) \) for every \( k \ge K \), and then \( \abs{x_k - x} < \varepsilon \) by (O2). So \( K \) serves for \( \varepsilon \). The Cauchy version is the same argument with \( \abs{x_j - x_k} \) for \( j, k \ge K \) in place of \( \abs{x_k - x} \).
+\( (\impby) \) Let \( \varepsilon \in \nR_{>0} \). By (a), there is \( N \in \nZ_{>0} \) with \( \kappa(1/N) < \varepsilon \). The hypothesis with \( n \coloneqq N \) gives \( K \) with \( \abs{x_k - x} < \kappa(1/N) \) for every \( k \ge K \), and then \( \abs{x_k - x} < \varepsilon \) by (O2). So \( K \) serves for \( \varepsilon \). The Cauchy version is the same argument with \( \abs{x_j - x_k} \) for \( j, k \ge K \) in place of \( \abs{x_k - x} \).
 
 In practice: to prove a limit in \( \nR \), fix \( n \in \nZ_{>0} \) and find a threshold for the rational tolerance \( 1/n \). The threshold may depend on \( n \), and on nothing chosen later.
 :::

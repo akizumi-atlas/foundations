@@ -103,15 +103,15 @@ From a list to an injection: send each element to the **first** position at whic
 :::
 
 ::: {.proof}
-(i) \( \Rightarrow \) (ii). If \( A = \emptyset \), the empty function \( \emptyset \to \nN \) is injective, vacuously. Otherwise let \( g \colon \nN \to A \) be a surjection. For \( a \in A \), the preimage \( g^{-1}(\{a\}) \subseteq \nN \) is non-empty, since \( g \) is onto, so it has a least element by @thm-well-ordering. Define \( h \colon A \to \nN \) by
+(i) \( \imp \) (ii). If \( A = \emptyset \), the empty function \( \emptyset \to \nN \) is injective, vacuously. Otherwise let \( g \colon \nN \to A \) be a surjection. For \( a \in A \), the preimage \( g^{-1}(\{a\}) \subseteq \nN \) is non-empty, since \( g \) is onto, so it has a least element by @thm-well-ordering. Define \( h \colon A \to \nN \) by
 \[
 h(a) \coloneqq \min g^{-1}(\{a\}) .
 \]
 Then \( g(h(a)) = a \) for every \( a \in A \), that is, \( g \circ h = \id_A \), so \( h \) is injective by @thm-left-inverse-iff-injective (a).
 
-(ii) \( \Rightarrow \) (iii). Let \( h \colon A \to \nN \) be injective. With its codomain shrunk to \( h(A) \), it is a bijection \( A \to h(A) \) (Section 4.1), so \( \card{A} = \card{h(A)} \). By @lem-subsets-of-naturals, \( h(A) \subseteq \nN \) is finite or countably infinite. If \( h(A) \) has \( n \) elements, there is a bijection \( \{1, \dots, n\} \to h(A) \), and following it by the inverse of \( A \to h(A) \) gives a bijection \( \{1, \dots, n\} \to A \) (@prp-equinumerous-properties (b) for the inverse, @thm-composition-injective-surjective (c)); so \( A \) has \( n \) elements. If \( \card{h(A)} = \card{\nN} \), then \( \card{A} = \card{\nN} \) by @prp-equinumerous-properties (c).
+(ii) \( \imp \) (iii). Let \( h \colon A \to \nN \) be injective. With its codomain shrunk to \( h(A) \), it is a bijection \( A \to h(A) \) (Section 4.1), so \( \card{A} = \card{h(A)} \). By @lem-subsets-of-naturals, \( h(A) \subseteq \nN \) is finite or countably infinite. If \( h(A) \) has \( n \) elements, there is a bijection \( \{1, \dots, n\} \to h(A) \), and following it by the inverse of \( A \to h(A) \) gives a bijection \( \{1, \dots, n\} \to A \) (@prp-equinumerous-properties (b) for the inverse, @thm-composition-injective-surjective (c)); so \( A \) has \( n \) elements. If \( \card{h(A)} = \card{\nN} \), then \( \card{A} = \card{\nN} \) by @prp-equinumerous-properties (c).
 
-(iii) \( \Rightarrow \) (i). If \( A \) is countably infinite, a bijection \( \nN \to A \) is a surjection. Let \( A \) be finite with \( n \) elements. If \( n = 0 \), then \( A = \emptyset \), which is countable. If \( n \ge 1 \), let \( \varphi \colon \{1, \dots, n\} \to A \) be a bijection and define \( f \colon \nN \to A \) by
+(iii) \( \imp \) (i). If \( A \) is countably infinite, a bijection \( \nN \to A \) is a surjection. Let \( A \) be finite with \( n \) elements. If \( n = 0 \), then \( A = \emptyset \), which is countable. If \( n \ge 1 \), let \( \varphi \colon \{1, \dots, n\} \to A \) be a bijection and define \( f \colon \nN \to A \) by
 \[
 f(k) \coloneqq
 \begin{cases}
@@ -122,14 +122,14 @@ f(k) \coloneqq
 Every \( a \in A \) is \( \varphi(k) = f(k) \) for some \( k \in \{1, \dots, n\} \), so \( f \) is a surjection. This proves the theorem.
 :::
 
-The step (i) \( \Rightarrow \) (ii) picks one element \( h(a) \) of \( g^{-1}(\{a\}) \) for **every** \( a \in A \) at once, and it needs no new principle for that, because there is a rule that names the element: the least one. That works because the preimages are subsets of \( \nN \), which is well-ordered. Section 6.1 meets a step that looks the same and has no such rule, and it is the point at which the book adds the axiom of choice.
+The step (i) \( \imp \) (ii) picks one element \( h(a) \) of \( g^{-1}(\{a\}) \) for **every** \( a \in A \) at once, and it needs no new principle for that, because there is a rule that names the element: the least one. That works because the preimages are subsets of \( \nN \), which is well-ordered. Section 6.1 meets a step that looks the same and has no such rule, and it is the point at which the book adds the axiom of choice.
 
 Which form to use is the first decision in every countability proof:
 
 ::: {#exm-method-list-it}
 [Method: list it]
 
-**Template.** To show \( A \) countable, give one map and check it. *(S)* A surjection onto \( A \) from \( \nN \) or a countable set: check that every \( a \in A \) is a value (repetitions are free; split off \( A = \emptyset \)), and cite @def-countable (or, from a countable set, the result on images proved below). *(I)* An injection of \( A \) into \( \nN \) or a countable set: check that equal values come from equal elements, and cite @thm-countable-characterizations, (ii) \( \Rightarrow \) (i), composing if needed.
+**Template.** To show \( A \) countable, give one map and check it. *(S)* A surjection onto \( A \) from \( \nN \) or a countable set: check that every \( a \in A \) is a value (repetitions are free; split off \( A = \emptyset \)), and cite @def-countable (or, from a countable set, the result on images proved below). *(I)* An injection of \( A \) into \( \nN \) or a countable set: check that equal values come from equal elements, and cite @thm-countable-characterizations, (ii) \( \imp \) (i), composing if needed.
 
 **When to use it.** (S) for "all objects of the form \( \varphi(m, n, \dots) \)": list the parameters. (I) when each element carries a code that can be read back, above all when a parametrization would leave \( A \).
 
@@ -141,7 +141,7 @@ Which route of the method would you take for (a) the set of numbers \( n^2 + 3n 
 :::
 
 ::: {.solution}
-(a) Route (S): the set is the image of \( \nN \) under \( n \mapsto n^2 + 3n \), and a function is a surjection onto its image (Section 4.1), so @def-countable applies and nothing is left to check. (b) Route (I): the inclusion into \( \nN \) is an injection with nothing to check, so the set is countable by @thm-countable-characterizations, (ii) \( \Rightarrow \) (i). No parametrization of the set is needed, and nobody has to work out which \( n \) qualify.
+(a) Route (S): the set is the image of \( \nN \) under \( n \mapsto n^2 + 3n \), and a function is a surjection onto its image (Section 4.1), so @def-countable applies and nothing is left to check. (b) Route (I): the inclusion into \( \nN \) is an injection with nothing to check, so the set is countable by @thm-countable-characterizations, (ii) \( \imp \) (i). No parametrization of the set is needed, and nobody has to work out which \( n \) qualify.
 :::
 
 ## Closure properties
@@ -155,7 +155,7 @@ Every subset of a countable set is countable.
 :::
 
 ::: {.proof}
-Let \( B \) be countable and \( A \subseteq B \). By @thm-countable-characterizations, (i) \( \Rightarrow \) (ii), there is an injection \( h \colon B \to \nN \). Its restriction \( h|_A \colon A \to \nN \) is injective, since it has the same values. By (ii) \( \Rightarrow \) (i), \( A \) is countable.
+Let \( B \) be countable and \( A \subseteq B \). By @thm-countable-characterizations, (i) \( \imp \) (ii), there is an injection \( h \colon B \to \nN \). Its restriction \( h|_A \colon A \to \nN \) is injective, since it has the same values. By (ii) \( \imp \) (i), \( A \) is countable.
 :::
 
 ::: {#prp-countable-image}
@@ -240,7 +240,7 @@ The rows-first list fails, as we saw. A list that works runs along the diagonals
 | Givens | Goal |
 |---|---|
 | — | \( \nN \times \nN \) countable |
-| @thm-countable-characterizations, (ii) \( \Rightarrow \) (i) | an injection \( p \colon \nN \times \nN \to \nN \) |
+| @thm-countable-characterizations, (ii) \( \imp \) (i) | an injection \( p \colon \nN \times \nN \to \nN \) |
 | \( p(m, n) \coloneqq 2^m 3^n \), and \( 2^m 3^n = 2^{m'} 3^{n'} \) | \( m = m' \) and \( n = n' \) |
 | suppose \( m > m' \) (symmetry); cancel \( 2^{m'} \): \( 2^{m - m'} 3^n = 3^{n'} \) | gap: an even number equals an odd one, which is impossible (the claim in the proof of @prp-union-two-countable); so \( m = m' \), and then \( n = n' \) because \( k \mapsto 3^k \) is increasing |
 
@@ -256,7 +256,7 @@ Let \( (m, n), (m', n') \in \nN \times \nN \) with \( 2^m 3^n = 2^{m'} 3^{n'} \)
 \]
 The left side is even: \( 2^{m - m'} = 2^{m - m' - 1} \cdot 2 \) by @def-power, where \( m - m' - 1 \in \nN \) by @lem-naturals-arithmetic (c), so the left side is \( 2 \) times the natural number \( 2^{m - m' - 1} 3^n \). The right side is odd, as shown above. No natural number is both even and odd, by the uniqueness of the remainder in @thm-division-algorithm with divisor \( 2 \) (the claim in the proof of @prp-union-two-countable). This contradiction shows \( m = m' \).
 
-Canceling \( 2^m \) now gives \( 3^n = 3^{n'} \). By @prp-power-laws (e) with \( u = 3 > 1 \), \( n < n' \) would give \( 3^n < 3^{n'} \), and \( n' < n \) would give \( 3^{n'} < 3^n \); so \( n = n' \). Hence \( (m, n) = (m', n') \), and \( p \) is injective. By @thm-countable-characterizations, (ii) \( \Rightarrow \) (i), \( \nN \times \nN \) is countable.
+Canceling \( 2^m \) now gives \( 3^n = 3^{n'} \). By @prp-power-laws (e) with \( u = 3 > 1 \), \( n < n' \) would give \( 3^n < 3^{n'} \), and \( n' < n \) would give \( 3^{n'} < 3^n \); so \( n = n' \). Hence \( (m, n) = (m', n') \), and \( p \) is injective. By @thm-countable-characterizations, (ii) \( \imp \) (i), \( \nN \times \nN \) is countable.
 :::
 
 Alternatively, one can list \( \nN \times \nN \) along its diagonals: first the one pair with \( m + n = 0 \), then the two pairs with \( m + n = 1 \), then the three with \( m + n = 2 \), and so on. Each diagonal is finite, so every pair is reached after finitely many steps, and the list never stalls on an infinite block. Some readers find this picture more convincing than the code \( 2^m 3^n \). The injection is shorter to write out and to check, which is why the proof uses it.
@@ -281,7 +281,7 @@ For two factors, injections \( A \to \nN \) and \( B \to \nN \) turn \( A \times
 :::
 
 ::: {.proof}
-*(a)* By @thm-countable-characterizations, (i) \( \Rightarrow \) (ii), there are injections \( i \colon A \to \nN \) and \( j \colon B \to \nN \). The map \( A \times B \to \nN \times \nN \), \( (a, b) \mapsto (i(a), j(b)) \), is injective: if \( (i(a), j(b)) = (i(a'), j(b')) \), then \( i(a) = i(a') \) and \( j(b) = j(b') \) by @def-ordered-pair, so \( a = a' \) and \( b = b' \). Following it by the injection \( p \) of @thm-product-countable gives an injection \( A \times B \to \nN \) (@thm-composition-injective-surjective (a)), and (ii) \( \Rightarrow \) (i) concludes. No case split is needed: if \( A = \emptyset \) or \( B = \emptyset \), then \( A \times B = \emptyset \) (@prp-product-set-laws), so the map \( (a, b) \mapsto (i(a), j(b)) \) and its composite with \( p \) are empty functions (@prp-empty-function (a)), which are injective vacuously.
+*(a)* By @thm-countable-characterizations, (i) \( \imp \) (ii), there are injections \( i \colon A \to \nN \) and \( j \colon B \to \nN \). The map \( A \times B \to \nN \times \nN \), \( (a, b) \mapsto (i(a), j(b)) \), is injective: if \( (i(a), j(b)) = (i(a'), j(b')) \), then \( i(a) = i(a') \) and \( j(b) = j(b') \) by @def-ordered-pair, so \( a = a' \) and \( b = b' \). Following it by the injection \( p \) of @thm-product-countable gives an injection \( A \times B \to \nN \) (@thm-composition-injective-surjective (a)), and (ii) \( \imp \) (i) concludes. No case split is needed: if \( A = \emptyset \) or \( B = \emptyset \), then \( A \times B = \emptyset \) (@prp-product-set-laws), so the map \( (a, b) \mapsto (i(a), j(b)) \) and its composite with \( p \) are empty functions (@prp-empty-function (a)), which are injective vacuously.
 
 *(b)* We use @thm-induction with \( n_0 = 2 \) on the statement "for all countable sets \( A_1, \dots, A_k \), the set \( A_1 \times \dots \times A_k \) is countable". *Base case \( k = 2 \).* This is (a). *Step.* Let \( k \ge 2 \), suppose the statement for \( k \), and let \( A_1, \dots, A_{k+1} \) be countable. The map
 \[
@@ -297,7 +297,7 @@ Let \( L \) be the set of the \( 26 \) letters a–z. Is the set of all strings 
 :::
 
 ::: {.solution}
-Yes. The set \( L \) is finite, so it is countable by @thm-countable-characterizations, (iii) \( \Rightarrow \) (i). The strings of length \( 5 \) are the \( 5 \)-tuples of letters, \( L^5 = L \times L \times L \times L \times L \), which is countable by @cor-product-countable (b) with \( k = 5 \). (It is in fact finite, with \( 26^5 \) elements: the map in the step of the proof of @cor-product-countable (b) is a bijection \( L^k \times L \to L^{k+1} \) (the remark above), so @exr-finite-sets-c2 (a), applied for \( k = 2, 3, 4 \) after \( L^2 = L \times L \), counts it. Countability needs less than the count.)
+Yes. The set \( L \) is finite, so it is countable by @thm-countable-characterizations, (iii) \( \imp \) (i). The strings of length \( 5 \) are the \( 5 \)-tuples of letters, \( L^5 = L \times L \times L \times L \times L \), which is countable by @cor-product-countable (b) with \( k = 5 \). (It is in fact finite, with \( 26^5 \) elements: the map in the step of the proof of @cor-product-countable (b) is a bijection \( L^k \times L \to L^{k+1} \) (the remark above), so @exr-finite-sets-c2 (a), applied for \( k = 2, 3, 4 \) after \( L^2 = L \times L \), counts it. Countability needs less than the count.)
 :::
 
 All strings of every finite length together form the union of the sets \( L^k \) over \( k \), a union of infinitely many countable sets. Section 6.1 takes up such unions.
@@ -325,7 +325,7 @@ z(2k) \coloneqq k , \qquad z(2k + 1) \coloneqq -(k + 1) \qquad (k \in \nN) ,
 \]
 which begins \( z(0) = 0 \), \( z(1) = -1 \), \( z(2) = 1 \), \( z(3) = -2 \), \( z(4) = 2 \). It is injective: \( z(2k) = k \ge 0 \), while \( z(2k + 1) = -(k + 1) \le -1 < 0 \) (@lem-naturals-arithmetic (a)), so an even and an odd input never share a value; and \( k = k' \) or \( -(k + 1) = -(k' + 1) \) gives \( k = k' \). It is surjective: let \( m \in \nZ \). If \( m \in \nN \), then \( m = z(2m) \). Otherwise \( m = -n \) with \( n \in \nN \), and \( n \ne 0 \), since \( -0 = 0 \in \nN \); so \( n - 1 \in \nN \) by @lem-naturals-arithmetic (c), and \( m = -((n - 1) + 1) = z(2(n - 1) + 1) \). So \( z \) is a bijection.
 
-*\( \nQ \).* The set \( \nZ_{>0} \subseteq \nN \) is countable by @prp-countable-subset, and \( \nZ \) is countable, so \( \nZ \times \nZ_{>0} \) is countable by @cor-product-countable (a). The map \( (m, n) \mapsto m/n \) from \( \nZ \times \nZ_{>0} \) to \( \nQ \) is defined, since \( n \ge 1 \) is not \( 0 \), and it is surjective by the definition of \( \nQ \). By @prp-countable-image, \( \nQ \) is countable. It is infinite: \( \nN \subseteq \nQ \), since \( n = n/1 \), and \( \nN \) is infinite (@exm-hilbert-hotel), so \( \nQ \) is not finite by @prp-subset-finite. By @thm-countable-characterizations, (i) \( \Rightarrow \) (iii), \( \nQ \) is countably infinite.
+*\( \nQ \).* The set \( \nZ_{>0} \subseteq \nN \) is countable by @prp-countable-subset, and \( \nZ \) is countable, so \( \nZ \times \nZ_{>0} \) is countable by @cor-product-countable (a). The map \( (m, n) \mapsto m/n \) from \( \nZ \times \nZ_{>0} \) to \( \nQ \) is defined, since \( n \ge 1 \) is not \( 0 \), and it is surjective by the definition of \( \nQ \). By @prp-countable-image, \( \nQ \) is countable. It is infinite: \( \nN \subseteq \nQ \), since \( n = n/1 \), and \( \nN \) is infinite (@exm-hilbert-hotel), so \( \nQ \) is not finite by @prp-subset-finite. By @thm-countable-characterizations, (i) \( \imp \) (iii), \( \nQ \) is countably infinite.
 :::
 
 The list of \( \nQ \) that the proof produces repeats every rational infinitely often: \( 1/1 \), \( 2/2 \), \( 3/3 \), … are all \( 1 \). The definition allows it, and that is what made the proof three lines. No line of the proof, or of the results it cites, uses the axiom of choice of Section 6.1: each surjection or injection it relies on is either given by a formula or named by a single \( \rulename{\exists E} \), and the only selections made for many elements at once are least elements (@thm-well-ordering). That \( \nQ \) can be listed is the fact *Analysis on the Real Line*, Chapter 1 quotes when it compares \( \nQ \) with \( \nR \): the rationals, dense as they are, can be listed, while *Analysis on the Real Line*, Chapter 1 shows that the reals cannot.
@@ -341,7 +341,7 @@ Let \( S \coloneqq \{ m + n\sqrt 2 : m, n \in \nZ \} \). Show that \( S \) is co
 :::
 
 ::: {.solution}
-Route (S). The map \( \nZ \times \nZ \to S \), \( (m, n) \mapsto m + n\sqrt 2 \), is onto by the definition of \( S \), and \( \nZ \times \nZ \) is countable (@thm-integers-rationals-countable, @cor-product-countable (a)). So \( S \) is countable by @prp-countable-image. It is infinite: \( \nN \subseteq S \) (take \( n = 0 \) and \( m \in \nN \)), and \( \nN \) is infinite (@exm-hilbert-hotel), so \( S \) is not finite by @prp-subset-finite. By @thm-countable-characterizations, (i) \( \Rightarrow \) (iii), \( S \) is countably infinite.
+Route (S). The map \( \nZ \times \nZ \to S \), \( (m, n) \mapsto m + n\sqrt 2 \), is onto by the definition of \( S \), and \( \nZ \times \nZ \) is countable (@thm-integers-rationals-countable, @cor-product-countable (a)). So \( S \) is countable by @prp-countable-image. It is infinite: \( \nN \subseteq S \) (take \( n = 0 \) and \( m \in \nN \)), and \( \nN \) is infinite (@exm-hilbert-hotel), so \( S \) is not finite by @prp-subset-finite. By @thm-countable-characterizations, (i) \( \imp \) (iii), \( S \) is countably infinite.
 :::
 
 Route (I) would need an injection \( S \to \nZ \times \nZ \), that is, that the map is injective, so that it can be inverted. If \( m + n\sqrt 2 = m' + n'\sqrt 2 \) with \( n \ne n' \), then \( \sqrt 2 = (m - m')/(n' - n) \) would be rational, against @fd1:thm-sqrt2-irrational; and if \( n = n' \), then \( m = m' \). So route (I) works here, but it costs a theorem. Route (S) never asks whether two parameter pairs give the same number.
@@ -355,7 +355,7 @@ Let \( P_2 \) be the set of subsets of \( \nN \) with exactly two elements. Show
 ::: {.solution}
 Route (S) from \( \nN \times \nN \), \( (m, n) \mapsto \{m, n\} \), leaves \( P_2 \) when \( m = n \), the case that the box's "When to use it" sends to route (I). Route (I) needs a code from which the set can be read back, and a two-element set has a least and a largest element.
 
-Let \( S \in P_2 \). By @def-finite, \( S = \{s, t\} \) with \( s \ne t \), and by trichotomy one of them is smaller. Write \( \min S \) and \( \max S \) for the smaller and the larger. They are named by a rule, so no choice is made. Define \( c(S) \coloneqq 2^{\min S} 3^{\max S} \), that is, \( c(S) = p(\min S, \max S) \) with \( p \) of @thm-product-countable. If \( c(S) = c(T) \), then \( (\min S, \max S) = (\min T, \max T) \), since \( p \) is injective, and so \( S = \{\min S, \max S\} = T \). By @thm-countable-characterizations, (ii) \( \Rightarrow \) (i), \( P_2 \) is countable. It is infinite: \( n \mapsto \{0, n + 1\} \) is an injection \( \nN \to P_2 \) (the sets differ in their larger elements), so \( P_2 \) contains a copy of \( \nN \), and a set with a subset equinumerous with \( \nN \) is not finite (@exm-hilbert-hotel, @prp-equinumerous-properties, @prp-subset-finite). By (i) \( \Rightarrow \) (iii), \( P_2 \) is countably infinite.
+Let \( S \in P_2 \). By @def-finite, \( S = \{s, t\} \) with \( s \ne t \), and by trichotomy one of them is smaller. Write \( \min S \) and \( \max S \) for the smaller and the larger. They are named by a rule, so no choice is made. Define \( c(S) \coloneqq 2^{\min S} 3^{\max S} \), that is, \( c(S) = p(\min S, \max S) \) with \( p \) of @thm-product-countable. If \( c(S) = c(T) \), then \( (\min S, \max S) = (\min T, \max T) \), since \( p \) is injective, and so \( S = \{\min S, \max S\} = T \). By @thm-countable-characterizations, (ii) \( \imp \) (i), \( P_2 \) is countable. It is infinite: \( n \mapsto \{0, n + 1\} \) is an injection \( \nN \to P_2 \) (the sets differ in their larger elements), so \( P_2 \) contains a copy of \( \nN \), and a set with a subset equinumerous with \( \nN \) is not finite (@exm-hilbert-hotel, @prp-equinumerous-properties, @prp-subset-finite). By (i) \( \imp \) (iii), \( P_2 \) is countably infinite.
 :::
 
 ## Exercises
@@ -369,14 +369,14 @@ Let \( S \in P_2 \). By @def-finite, \( S = \{s, t\} \) with \( s \ne t \), and 
 1. Define "\( A \) is countable", and say why the empty set is mentioned separately in the definition.
 2. True or false, with a reason: every infinite subset of \( \nQ \) is countably infinite; every countable set is finite or equinumerous with \( \nN \).
 3. Which of the three forms (i)–(iii) of @thm-countable-characterizations is quickest to check for \( \{ n^2 : n \in \nN \} \), and why?
-4. Where does the proof of (i) \( \Rightarrow \) (ii) in @thm-countable-characterizations use @thm-well-ordering, and to which set is it applied?
+4. Where does the proof of (i) \( \imp \) (ii) in @thm-countable-characterizations use @thm-well-ordering, and to which set is it applied?
 :::
 :::
 
 ::: {.solution}
 (a) \( A \) is countable if \( A = \emptyset \) or there is a surjection \( \nN \to A \) (@def-countable). The empty set is mentioned separately because there is no function \( \nN \to \emptyset \) at all (@prp-empty-function (b)), so the surjection clause never holds for \( \emptyset \).
 
-(b) Both are true. An infinite \( A \subseteq \nQ \) is countable by @prp-countable-subset and @thm-integers-rationals-countable; by @thm-countable-characterizations, (i) \( \Rightarrow \) (iii), it is finite or countably infinite, and it is not finite. The second statement is (i) \( \Rightarrow \) (iii) itself, with "countably infinite" unfolded by @def-countably-infinite.
+(b) Both are true. An infinite \( A \subseteq \nQ \) is countable by @prp-countable-subset and @thm-integers-rationals-countable; by @thm-countable-characterizations, (i) \( \imp \) (iii), it is finite or countably infinite, and it is not finite. The second statement is (i) \( \imp \) (iii) itself, with "countably infinite" unfolded by @def-countably-infinite.
 
 (c) Form (i): the set is given as the image of \( \nN \) under \( n \mapsto n^2 \), and a function is a surjection onto its image, so nothing is left to check. Form (ii) is almost as quick: the inclusion into \( \nN \) is injective. Form (iii) needs a bijection with \( \nN \), which costs a proof that \( n \mapsto n^2 \) is injective on \( \nN \).
 
@@ -467,9 +467,9 @@ Prove each true statement, by a route of @exm-method-list-it where a set must be
 :::
 
 ::: {.solution}
-(a) **True.** The map \( f \mapsto (f(0), f(1)) \) is injective into \( \nN \times \nN \), since two functions on \( \{0, 1\} \) with the same two values are equal (@prp-function-equality). Followed by \( p \) of @thm-product-countable it is an injection into \( \nN \) (@thm-composition-injective-surjective (a)). The set is countable by @thm-countable-characterizations, (ii) \( \Rightarrow \) (i).
+(a) **True.** The map \( f \mapsto (f(0), f(1)) \) is injective into \( \nN \times \nN \), since two functions on \( \{0, 1\} \) with the same two values are equal (@prp-function-equality). Followed by \( p \) of @thm-product-countable it is an injection into \( \nN \) (@thm-composition-injective-surjective (a)). The set is countable by @thm-countable-characterizations, (ii) \( \imp \) (i).
 
-(b) **True.** Let \( j \colon \nN \to A \) be injective. Then \( \nN \) is equinumerous with \( j(\nN) \subseteq A \). If \( A \) were finite, \( j(\nN) \) would be finite (@prp-subset-finite), and so would \( \nN \) (compose the bijections), against @exm-hilbert-hotel. So \( A \) is countable and not finite, and countably infinite by @thm-countable-characterizations, (i) \( \Rightarrow \) (iii).
+(b) **True.** Let \( j \colon \nN \to A \) be injective. Then \( \nN \) is equinumerous with \( j(\nN) \subseteq A \). If \( A \) were finite, \( j(\nN) \) would be finite (@prp-subset-finite), and so would \( \nN \) (compose the bijections), against @exm-hilbert-hotel. So \( A \) is countable and not finite, and countably infinite by @thm-countable-characterizations, (i) \( \imp \) (iii).
 
 (c) **False.** Take \( A = \{0\} \), \( B = \nN \) and the inclusion: it is injective, \( B \) is countably infinite, and \( A \) is finite.
 
@@ -523,7 +523,7 @@ S_{N+1}(F) \ge 2^{N+1} > 2^{N+1} - 1 \ge S_N(G') = S_{N+1}(G) ,
 \]
 a contradiction; the case \( N + 1 \in G \setminus F \) is the same with \( F \) and \( G \) exchanged. So \( N + 1 \) lies in both or in neither, the last terms in Step 2 agree, and \( S_N(F') = S_N(G') \). By the hypothesis, \( F' = G' \). Since \( \{0, \dots, N + 1\} = \{0, \dots, N\} \cup \{N + 1\} \), it follows that \( F = G \).
 
-*Step 4: the injection.* Every \( F \in \sF \) lies in some \( \{0, \dots, N\} \): if \( F = \emptyset \), take \( N = 0 \); otherwise \( F \) is a non-empty finite set of real numbers, so it has a maximum \( M \in F \subseteq \nN \) (@prp-finite-max, as in the remark at the end of Section 4.1), and \( F \subseteq \{0, \dots, M\} \). Define \( \sigma(F) \coloneqq S_N(F) \) for any such \( N \); by Step 2 this does not depend on \( N \). If \( \sigma(F) = \sigma(G) \), take \( N \) at least as large as a bound for \( F \) and a bound for \( G \); then \( S_N(F) = S_N(G) \), and Step 3 gives \( F = G \). So \( \sigma \) is injective, and \( \sF \) is countable by @thm-countable-characterizations, (ii) \( \Rightarrow \) (i).
+*Step 4: the injection.* Every \( F \in \sF \) lies in some \( \{0, \dots, N\} \): if \( F = \emptyset \), take \( N = 0 \); otherwise \( F \) is a non-empty finite set of real numbers, so it has a maximum \( M \in F \subseteq \nN \) (@prp-finite-max, as in the remark at the end of Section 4.1), and \( F \subseteq \{0, \dots, M\} \). Define \( \sigma(F) \coloneqq S_N(F) \) for any such \( N \); by Step 2 this does not depend on \( N \). If \( \sigma(F) = \sigma(G) \), take \( N \) at least as large as a bound for \( F \) and a bound for \( G \); then \( S_N(F) = S_N(G) \), and Step 3 gives \( F = G \). So \( \sigma \) is injective, and \( \sF \) is countable by @thm-countable-characterizations, (ii) \( \imp \) (i).
 
 For example \( \sigma(\emptyset) = 0 \) (the empty set contributes no terms), \( \sigma(\{0, 2\}) = 1 + 4 = 5 \) and \( \sigma(\{1, 3\}) = 2 + 8 = 10 \): \( \sigma(F) \) is the number whose binary numeral has a \( 1 \) exactly in the places listed in \( F \). Step 3 is the uniqueness of binary numerals, and Step 4 uses no principle of choice: every value is given by a formula.
 
@@ -531,7 +531,7 @@ For example \( \sigma(\emptyset) = 0 \) (the empty set contributes no terms), \(
 - 2: defines a map from the finite subsets to \( \nN \) explicitly, including the value at \( \emptyset \), and checks that its values are natural numbers.
 - 2: makes the map well defined, either by a bound-independent definition (as in Step 2) or by summing over the elements of \( F \) listed in increasing order.
 - 4: proves injectivity, either by comparing the terms at the largest element at which \( F \) and \( G \) differ, using \( \sum_{k=0}^{m-1} 2^k < 2^m \), or by an induction on the bound as in Step 3, or by an equivalent proved uniqueness argument for binary numerals.
-- 2: concludes with @thm-countable-characterizations, (ii) \( \Rightarrow \) (i).
+- 2: concludes with @thm-countable-characterizations, (ii) \( \imp \) (i).
 - Route by surjection: an explicit map \( \nN \to \sF \) that reads off binary digits (for example, \( D(n) \) is the set of \( k \le n \) for which the quotient of \( n \) by \( 2^k \) in @thm-division-algorithm is odd) earns the same points: 2 for defining the map, 2 for checking that each value is a finite subset of \( \nN \), 4 for a proof that every \( F \in \sF \) is a value, and 2 for concluding by @def-countable.
 Fatal errors (0 for the step): writing \( \sF \) as the union over \( n \) of the sets of \( n \)-element subsets and citing a result on countable unions (the task excludes it); asserting injectivity, or surjectivity on the second route, "by uniqueness of binary expansions" with no proof.
 :::

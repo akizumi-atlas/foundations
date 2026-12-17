@@ -80,9 +80,9 @@ We use the ring laws of \( F[x] \) (@thm-polynomial-ring-laws (a)) and @fd3:prp-
 
 (e) By @prp-polynomial-units, applied to the integral domain \( F \) (@exm-integral-domains), the units of \( F[x] \) are the constants that are units of \( F \). In a field every non-zero \( a \) is a unit, by (F8), and \( 0 \) is not, since \( 0 \cdot v = 0 \ne 1 \) for every \( v \) (@thm-field-basic-properties (d) and (F7) of @def-field). So the units of \( F[x] \) are the non-zero constants.
 
-(f) \( (\Leftarrow) \) Let \( f = cg \) with \( c \ne 0 \) a constant. Then \( g \mid f \), and \( g = c^{-1} f \), so \( f \mid g \).
+(f) \( (\impby) \) Let \( f = cg \) with \( c \ne 0 \) a constant. Then \( g \mid f \), and \( g = c^{-1} f \), so \( f \mid g \).
 
-\( (\Rightarrow) \) Let \( f \mid g \) and \( g \mid f \). If \( f = 0 \), then \( 0 \mid g \), so \( g = 0 \) by (a), and \( f = 1 \cdot g \). Otherwise write \( g = fu \) and \( f = gv \). Then \( f = fuv \), so \( f(1 - uv) = 0 \). Since \( f \ne 0 \), @cor-polynomial-no-zero-divisors (a) gives \( 1 - uv = 0 \), that is, \( uv = 1 \). So \( v \) is a unit of \( F[x] \), hence a non-zero constant by (e), and \( f = vg \): \( f \) and \( g \) are associates.
+\( (\imp) \) Let \( f \mid g \) and \( g \mid f \). If \( f = 0 \), then \( 0 \mid g \), so \( g = 0 \) by (a), and \( f = 1 \cdot g \). Otherwise write \( g = fu \) and \( f = gv \). Then \( f = fuv \), so \( f(1 - uv) = 0 \). Since \( f \ne 0 \), @cor-polynomial-no-zero-divisors (a) gives \( 1 - uv = 0 \), that is, \( uv = 1 \). So \( v \) is a unit of \( F[x] \), hence a non-zero constant by (e), and \( f = vg \): \( f \) and \( g \) are associates.
 
 *The monic associate.* Let \( f \ne 0 \) and \( a \coloneqq \operatorname{lc}(f) \ne 0 \). The polynomial \( a^{-1} f \) has the coefficients \( a^{-1} f_k \) (@thm-polynomial-ring-laws (d)). These vanish exactly where the \( f_k \) do, since \( a^{-1} \ne 0 \) (as \( a \cdot 0 = 0 \ne 1 = a a^{-1} \), by @thm-field-basic-properties (d), (F7), (F8)) and \( F \) has no zero divisors, so \( \deg(a^{-1} f) = \deg f \) and \( \operatorname{lc}(a^{-1} f) = a^{-1} a = 1 \). If also \( cf \) is monic for a constant \( c \ne 0 \), the same computation gives \( \operatorname{lc}(cf) = ca = 1 \), so \( c = a^{-1} \) (uniqueness of inverses, @thm-field-basic-properties (c)). So \( a^{-1} f \) is the only monic associate of \( f \).
 
@@ -148,7 +148,7 @@ an element of \( S \). By @thm-degree-of-sum (with \( \deg(-p) = \deg p \) for e
 \]
 and \( \deg(r' - r) \le \max(\deg r', \deg r) < m \) by @thm-degree-of-sum (using \( \deg(-r) = \deg r \) as above). If \( q \ne q' \), then @thm-degree-of-product (b) gives \( \deg\bigl((q - q')g\bigr) = \deg(q - q') + m \ge m \), a contradiction. So \( q = q' \), hence \( r' - r = 0 \cdot g = 0 \) and \( r = r' \).
 
-(b) \( (\Leftarrow) \) If \( r = 0 \), then \( f = qg \), so \( g \mid f \). \( (\Rightarrow) \) If \( f = hg \), then \( f = hg + 0 \) with \( \deg 0 < \deg g \) is a division with remainder; by the uniqueness in (a), \( r = 0 \). This proves the theorem.
+(b) \( (\impby) \) If \( r = 0 \), then \( f = qg \), so \( g \mid f \). \( (\imp) \) If \( f = hg \), then \( f = hg + 0 \) with \( \deg 0 < \deg g \) is a division with remainder; by the uniqueness in (a), \( r = 0 \). This proves the theorem.
 :::
 
 The field is used in two places. The first is the inverse \( b^{-1} \) of the leading coefficient of \( g \), which builds the monomial \( t \). The second is the degree of a product, in \( \deg(tg) = n \) and in the uniqueness: @thm-degree-of-product (b) needs the product of the leading coefficients to be non-zero, and a field has no zero divisors. The hypothesis \( g \ne 0 \) is needed as well: for \( g = 0 \) no \( r \) has \( \deg r < -\infty \).
@@ -228,7 +228,7 @@ f(c) = q(c) \cdot (c - c) + r = q(c) \cdot 0 + r = r .
 
 (b) By (a), \( f = q \cdot (x - c) + f(c) \) is the division of \( f \) by \( x - c \). By @thm-polynomial-division-remainder (b), \( x - c \mid f \) if and only if this remainder is \( 0 \), that is, \( f(c) = 0 \).
 
-(c) \( (\Leftarrow) \) If \( f(c) = 0 \), then \( x - c \mid f \) by (b), and \( x - c \) has degree \( 1 \). \( (\Rightarrow) \) Let \( ax + b \mid f \) with \( a, b \in F \), \( a \ne 0 \). Then \( ax + b = a\bigl(x - (-a^{-1}b)\bigr) \), so \( x - (-a^{-1}b) \mid ax + b \), and by @prp-polynomial-divisibility-rules (b), \( x - (-a^{-1}b) \mid f \). By (b), \( -a^{-1}b \) is a root of \( f \).
+(c) \( (\impby) \) If \( f(c) = 0 \), then \( x - c \mid f \) by (b), and \( x - c \) has degree \( 1 \). \( (\imp) \) Let \( ax + b \mid f \) with \( a, b \in F \), \( a \ne 0 \). Then \( ax + b = a\bigl(x - (-a^{-1}b)\bigr) \), so \( x - (-a^{-1}b) \mid ax + b \), and by @prp-polynomial-divisibility-rules (b), \( x - (-a^{-1}b) \mid f \). By (b), \( -a^{-1}b \) is a root of \( f \).
 :::
 
 Part (b) is the **factor theorem**, and it turns a question about values (is \( f(c) = 0 \)?) into a question about divisibility. Part (c) turns the search for factors of degree \( 1 \) into a search for roots.

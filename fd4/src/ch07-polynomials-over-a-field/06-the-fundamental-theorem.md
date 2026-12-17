@@ -379,9 +379,9 @@ An irreducible real polynomial has a complex root \( z \) by the theorem. A real
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) A polynomial of degree \( 1 \) is irreducible, and one of degree \( 2 \) without a root in \( \nR \) is irreducible by @prp-irreducible-low-degree (b).
+\( (\impby) \) A polynomial of degree \( 1 \) is irreducible, and one of degree \( 2 \) without a root in \( \nR \) is irreducible by @prp-irreducible-low-degree (b).
 
-\( (\Rightarrow) \) Let \( p \) be irreducible over \( \nR \). Then \( \deg p \ge 1 \), and by @thm-fundamental-theorem-algebra, \( p \), as an element of \( \nC[x] \), has a root \( z \in \nC \).
+\( (\imp) \) Let \( p \) be irreducible over \( \nR \). Then \( \deg p \ge 1 \), and by @thm-fundamental-theorem-algebra, \( p \), as an element of \( \nC[x] \), has a root \( z \in \nC \).
 
 *Case 1: \( z \in \nR \).* Then \( x - z \mid p \) in \( \nR[x] \) (@thm-polynomial-remainder-factor (b), over \( \nR \)), so \( p = (x - z)h \) with \( h \in \nR[x] \); since \( x - z \) is not constant, \( h \) is constant, and \( \deg p = 1 \).
 

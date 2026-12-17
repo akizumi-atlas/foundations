@@ -49,7 +49,7 @@ The first schema is the rule \( \rulename{{\leftrightarrow}I} \) (**iff-introduc
 
 As in every schema (@def-rule-schema), \( \varphi \) and \( \psi \) stand for any statements, replaced consistently, and \( i, j, k, l, m \) for line numbers. Read the rules clause by clause.
 
-1. **Two boxes.** \( \rulename{{\leftrightarrow}I} \) needs two available boxes: one opened by \( \varphi \) and ending in \( \psi \), the other opened by \( \psi \) and ending in \( \varphi \), each last line a line of its own box. Each is exactly the box \( \rulename{{\to}I} \) would need for one direction. Their order does not matter, but both must be there: a single box from \( \varphi \) to \( \psi \) proves \( \varphi \to \psi \) and nothing more. Each box's assumption is printed "asm, for \( \rulename{{\leftrightarrow}I} \)"; in a written proof the two boxes are the paragraphs \( (\Rightarrow) \) and \( (\Leftarrow) \).
+1. **Two boxes.** \( \rulename{{\leftrightarrow}I} \) needs two available boxes: one opened by \( \varphi \) and ending in \( \psi \), the other opened by \( \psi \) and ending in \( \varphi \), each last line a line of its own box. Each is exactly the box \( \rulename{{\to}I} \) would need for one direction. Their order does not matter, but both must be there: a single box from \( \varphi \) to \( \psi \) proves \( \varphi \to \psi \) and nothing more. Each box's assumption is printed "asm, for \( \rulename{{\leftrightarrow}I} \)"; in a written proof the two boxes are the paragraphs \( (\imp) \) and \( (\impby) \).
 2. **Separate boxes.** The boxes are siblings, not nested, so nothing in the second may cite a line of the first (the scope rule of @def-derivation). Each direction is a proof on its own.
 3. **Citation.** The justification cites both boxes as ranges, as in \( \rulename{{\leftrightarrow}I}\ \lines{2}{4}, \lines{5}{7} \).
 4. **Elimination, either way.** From \( \varphi \leftrightarrow \psi \) and \( \varphi \) on available lines, \( \rulename{{\leftrightarrow}E} \) writes \( \psi \); from \( \varphi \leftrightarrow \psi \) and \( \psi \), it writes \( \varphi \). It is modus ponens in whichever direction we need, citing the biconditional first.
@@ -489,9 +489,9 @@ Everything here moves whole derivations around. To prove \( \vdash P \leftrighta
 ::: {.proof}
 We use one observation twice. Let \( D \) be a derivation, and copy its lines, in order and with their numbers shifted, to some place in another derivation. Every line of the copy lies inside the same boxes as that place. Then every citation inside the copy is still available. Indeed, if line \( i \) of \( D \) is available at line \( k \) of \( D \), every box of \( D \) containing line \( i \) contains line \( k \). The boxes added around the copy contain both lines. Closed boxes cited in \( D \) are handled the same way. So each copied line is justified by the same rule as before.
 
-\( (\Rightarrow) \) in (a). Suppose \( P \vdash Q \) and \( Q \vdash P \), by derivations \( D_1 \) and \( D_2 \). Build a derivation with no premises as follows. Open a box with the assumption \( P \) and, below it, copy \( D_1 \). Each of its premise lines \( P \) becomes a repetition of the assumption, by the clause of @def-derivation that copies an available line, (D3). By the observation, the copy is justified, and its last line \( Q \) is a line of the box itself, since the last line of \( D_1 \) lies in none of \( D_1 \)'s boxes. Close the box. Open a second box with \( Q \), copy \( D_2 \) in the same way, and close it on \( P \). Then \( \rulename{{\leftrightarrow}I} \) on the two boxes gives \( P \leftrightarrow Q \). So \( \vdash P \leftrightarrow Q \).
+\( (\imp) \) in (a). Suppose \( P \vdash Q \) and \( Q \vdash P \), by derivations \( D_1 \) and \( D_2 \). Build a derivation with no premises as follows. Open a box with the assumption \( P \) and, below it, copy \( D_1 \). Each of its premise lines \( P \) becomes a repetition of the assumption, by the clause of @def-derivation that copies an available line, (D3). By the observation, the copy is justified, and its last line \( Q \) is a line of the box itself, since the last line of \( D_1 \) lies in none of \( D_1 \)'s boxes. Close the box. Open a second box with \( Q \), copy \( D_2 \) in the same way, and close it on \( P \). Then \( \rulename{{\leftrightarrow}I} \) on the two boxes gives \( P \leftrightarrow Q \). So \( \vdash P \leftrightarrow Q \).
 
-\( (\Leftarrow) \) in (a). Suppose \( \vdash P \leftrightarrow Q \), by a derivation \( D \) with no premises. For \( P \vdash Q \), start with the premise \( P \), copy \( D \) below it, and write \( Q \) by \( \rulename{{\leftrightarrow}E} \) from the last line of the copy, \( P \leftrightarrow Q \), and line 1. Both cited lines lie in no box, so both are available. For \( Q \vdash P \), do the same with premise \( Q \), using the other form of \( \rulename{{\leftrightarrow}E} \). So \( P \dashv\vdash Q \).
+\( (\impby) \) in (a). Suppose \( \vdash P \leftrightarrow Q \), by a derivation \( D \) with no premises. For \( P \vdash Q \), start with the premise \( P \), copy \( D \) below it, and write \( Q \) by \( \rulename{{\leftrightarrow}E} \) from the last line of the copy, \( P \leftrightarrow Q \), and line 1. Both cited lines lie in no box, so both are available. For \( Q \vdash P \), do the same with premise \( Q \), using the other form of \( \rulename{{\leftrightarrow}E} \). So \( P \dashv\vdash Q \).
 
 (b) The one-line derivation consisting of the premise \( P \) shows \( P \vdash P \), in both directions, so \( P \dashv\vdash P \). Symmetry holds because @def-provable-equivalence says the same thing about \( P, Q \) as about \( Q, P \). For transitivity it is enough to show that \( P \vdash Q \) and \( Q \vdash R \) give \( P \vdash R \), since the reverse direction is the same statement with \( P \) and \( R \) exchanged. Take a derivation \( D_1 \) of \( Q \) from \( P \), and below its last line copy a derivation \( D_2 \) of \( R \) from \( Q \). Each premise line \( Q \) of \( D_2 \) becomes a repetition of the last line of \( D_1 \). That line lies in no box, so it is available everywhere below it, and by the observation the rest of the copy is justified. The result has premise \( P \) and last line \( R \). This proves the proposition.
 :::
@@ -518,7 +518,7 @@ A sequent in one direction is not an equivalence. \( P \wedge Q \vdash P \) hold
 
 ## Proving an iff: two directions
 
-In a written proof, the two boxes of \( \rulename{{\leftrightarrow}I} \) become two paragraphs: \( (\Rightarrow) \) assumes the left side and reaches the right, \( (\Leftarrow) \) the reverse. Neither may borrow the other's assumption: they are two separate boxes.
+In a written proof, the two boxes of \( \rulename{{\leftrightarrow}I} \) become two paragraphs: \( (\imp) \) assumes the left side and reaches the right, \( (\impby) \) the reverse. Neither may borrow the other's assumption: they are two separate boxes.
 
 The first example completes the story of parity. We use three facts about integers from Section 2.1:
 
@@ -537,14 +537,14 @@ Two boxes. Forwards is (E3), the fact about odd squares. Backwards, "\( n^2 \) i
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) This is (E3).
+\( (\imp) \) This is (E3).
 
-\( (\Leftarrow) \) Suppose \( n^2 \) is odd \( [\text{assumption for the second box}] \). By (E1), \( n \) is even or odd, and we argue by cases \( [\rulename{\vee E}] \). If \( n \) is odd, we are done. If \( n \) is even, say \( n = 2k \) with \( k \) an integer, then \( n^2 = 2(2k^2) \) is even; so \( n^2 \) is both even and odd \( [\rulename{\wedge I}] \), which contradicts (E2) \( [\rulename{\neg E}] \). So this case cannot occur, and \( n \) is odd in it too \( [\rulename{\bot E}] \). In both cases \( n \) is odd.
+\( (\impby) \) Suppose \( n^2 \) is odd \( [\text{assumption for the second box}] \). By (E1), \( n \) is even or odd, and we argue by cases \( [\rulename{\vee E}] \). If \( n \) is odd, we are done. If \( n \) is even, say \( n = 2k \) with \( k \) an integer, then \( n^2 = 2(2k^2) \) is even; so \( n^2 \) is both even and odd \( [\rulename{\wedge I}] \), which contradicts (E2) \( [\rulename{\neg E}] \). So this case cannot occur, and \( n \) is odd in it too \( [\rulename{\bot E}] \). In both cases \( n \) is odd.
 
 This proves the theorem \( [\rulename{{\leftrightarrow}I}] \).
 :::
 
-With the derived rules of Section 2.3, \( (\Leftarrow) \) takes one sentence: "\( n \) cannot be even, since then \( n^2 \) would be even; so \( n \) is odd". Its steps are \( \rulename{\neg I} \) with (E2), then \( \rulename{MT} \), then \( \rulename{DS} \) on (E1).
+With the derived rules of Section 2.3, \( (\impby) \) takes one sentence: "\( n \) cannot be even, since then \( n^2 \) would be even; so \( n \) is odd". Its steps are \( \rulename{\neg I} \) with (E2), then \( \rulename{MT} \), then \( \rulename{DS} \) on (E1).
 
 The next example is about real numbers, and its two directions do different work. Each hypothesis is needed: dropping either one breaks one of the two directions.
 
@@ -553,7 +553,7 @@ The next example is about real numbers, and its two directions do different work
 
 Let \( x \) and \( y \) be real numbers with \( x \ge 0 \) and \( y \ge 0 \). Then
 \[
-x \le y \iff x^2 \le y^2 .
+x \le y \eqv x^2 \le y^2 .
 \]
 :::
 
@@ -562,15 +562,15 @@ Forwards, multiply \( x \le y \) by \( x \ge 0 \) and by \( y \ge 0 \), and chai
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( x \le y \). Multiplying by \( x \ge 0 \) gives \( x^2 \le xy \), and multiplying by \( y \ge 0 \) gives \( xy \le y^2 \). Hence \( x^2 \le y^2 \).
+\( (\imp) \) Suppose \( x \le y \). Multiplying by \( x \ge 0 \) gives \( x^2 \le xy \), and multiplying by \( y \ge 0 \) gives \( xy \le y^2 \). Hence \( x^2 \le y^2 \).
 
-\( (\Leftarrow) \) Suppose \( x^2 \le y^2 \). For real numbers, \( x \le y \) or \( y < x \), and we argue by cases \( [\rulename{\vee E}] \). If \( x \le y \), we are done. If \( y < x \), then \( x > y \ge 0 \), so \( x > 0 \). Multiplying \( y < x \) by \( x > 0 \) gives \( xy < x^2 \), and multiplying \( y < x \) by \( y \ge 0 \) gives \( y^2 \le xy \). Hence \( y^2 < x^2 \), which contradicts \( x^2 \le y^2 \) \( [\rulename{\neg E}] \); so this case cannot occur, and \( x \le y \) holds in it \( [\rulename{\bot E}] \). In both cases \( x \le y \).
+\( (\impby) \) Suppose \( x^2 \le y^2 \). For real numbers, \( x \le y \) or \( y < x \), and we argue by cases \( [\rulename{\vee E}] \). If \( x \le y \), we are done. If \( y < x \), then \( x > y \ge 0 \), so \( x > 0 \). Multiplying \( y < x \) by \( x > 0 \) gives \( xy < x^2 \), and multiplying \( y < x \) by \( y \ge 0 \) gives \( y^2 \le xy \). Hence \( y^2 < x^2 \), which contradicts \( x^2 \le y^2 \) \( [\rulename{\neg E}] \); so this case cannot occur, and \( x \le y \) holds in it \( [\rulename{\bot E}] \). In both cases \( x \le y \).
 
 This proves the theorem \( [\rulename{{\leftrightarrow}I}] \).
 :::
 
 ::: {.remark}
-Each hypothesis has a job. The direction \( (\Rightarrow) \) needs \( x \ge 0 \), and fails without it: \( x = -2 \), \( y = 1 \) gives \( x \le y \) but \( x^2 = 4 > 1 = y^2 \). (Its proof also multiplied by \( y \ge 0 \), but there \( y \ge 0 \) already follows from \( y \ge x \ge 0 \).) The direction \( (\Leftarrow) \) used only \( y \ge 0 \), and fails without it: \( x = 1 \), \( y = -2 \) gives \( x^2 = 1 \le 4 = y^2 \) but \( x > y \).
+Each hypothesis has a job. The direction \( (\imp) \) needs \( x \ge 0 \), and fails without it: \( x = -2 \), \( y = 1 \) gives \( x \le y \) but \( x^2 = 4 > 1 = y^2 \). (Its proof also multiplied by \( y \ge 0 \), but there \( y \ge 0 \) already follows from \( y \ge x \ge 0 \).) The direction \( (\impby) \) used only \( y \ge 0 \), and fails without it: \( x = 1 \), \( y = -2 \) gives \( x^2 = 1 \le 4 = y^2 \) but \( x > y \).
 :::
 
 One consequence follows at once. For \( a, b \ge 0 \), apply @thm-squares-order to \( x = \sqrt{a} \) and \( y = \sqrt{b} \): \( \sqrt{a} \le \sqrt{b} \) if and only if \( a \le b \). Taking square roots preserves order, a fact used constantly in estimates. (That square roots of non-negative numbers exist is a school fact here.)
@@ -584,13 +584,13 @@ Which direction has been proved, and which is missing? Supply the missing one.
 :::
 
 ::: {.solution}
-The proof assumes the right side, "\( x = 1 \) or \( x = -1 \)", splits it into its two cases, and reaches \( x^2 = 1 \) in both. So it proves \( (\Leftarrow) \), by \( \rulename{\vee E} \). The direction \( (\Rightarrow) \) is missing.
+The proof assumes the right side, "\( x = 1 \) or \( x = -1 \)", splits it into its two cases, and reaches \( x^2 = 1 \) in both. So it proves \( (\impby) \), by \( \rulename{\vee E} \). The direction \( (\imp) \) is missing.
 
-\( (\Rightarrow) \) Suppose \( x^2 = 1 \). Then \( (x - 1)(x + 1) = x^2 - 1 = 0 \). A product of real numbers is zero only if one of the factors is zero, so \( x - 1 = 0 \) or \( x + 1 = 0 \), that is, \( x = 1 \) or \( x = -1 \).
+\( (\imp) \) Suppose \( x^2 = 1 \). Then \( (x - 1)(x + 1) = x^2 - 1 = 0 \). A product of real numbers is zero only if one of the factors is zero, so \( x - 1 = 0 \) or \( x + 1 = 0 \), that is, \( x = 1 \) or \( x = -1 \).
 :::
 
 ::: {.warning}
-A proof of an iff can prove one direction twice and look complete. Take "\( n \) is odd if and only if \( n^2 \) is odd". Suppose a proof shows "if \( n \) is odd, then \( n^2 \) is odd" and then "if \( n^2 \) is not odd, then \( n \) is not odd". It has proved \( (\Rightarrow) \) and its contrapositive (@prp-contrapositive), which is \( (\Rightarrow) \) again. The direction \( (\Leftarrow) \), "if \( n^2 \) is odd, then \( n \) is odd", is still missing; its contrapositive would be "if \( n \) is not odd, then \( n^2 \) is not odd". Before writing "this proves the theorem", check that one paragraph assumes each side.
+A proof of an iff can prove one direction twice and look complete. Take "\( n \) is odd if and only if \( n^2 \) is odd". Suppose a proof shows "if \( n \) is odd, then \( n^2 \) is odd" and then "if \( n^2 \) is not odd, then \( n \) is not odd". It has proved \( (\imp) \) and its contrapositive (@prp-contrapositive), which is \( (\imp) \) again. The direction \( (\impby) \), "if \( n^2 \) is odd, then \( n \) is odd", is still missing; its contrapositive would be "if \( n \) is not odd, then \( n^2 \) is not odd". Before writing "this proves the theorem", check that one paragraph assumes each side.
 :::
 
 ## What a definition says
@@ -603,7 +603,7 @@ Grammatically the sentence is an implication, "\( f \) is strictly increasing **
 
 *In a definition, "if" means "if and only if".*
 
-This is a convention of mathematical language, not a rule of logic. This book writes "if" and puts the term defined in **bold**; the bold signals that the "if" is an "iff". You may also meet definitions written with "iff" or \( :\Leftrightarrow \). Here it is used three ways.
+This is a convention of mathematical language, not a rule of logic. This book writes "if" and puts the term defined in **bold**; the bold signals that the "if" is an "iff". You may also meet definitions written with "iff" or \( :\eqv \). Here it is used three ways.
 
 ::: {#exm-strictly-increasing-both-ways}
 [A definition used in both directions]
@@ -645,7 +645,7 @@ The converse is "if \( x^2 > 4 \), then \( x > 2 \)". The value \( x = -3 \) bre
 
 "The following are equivalent: (a), (b), (c)" means that any two of the three are equivalent: three iff statements, or six implications. Three implications suffice, if they go round in a cycle:
 \[
-\text{(a)} \Rightarrow \text{(b)} \Rightarrow \text{(c)} \Rightarrow \text{(a)} .
+\text{(a)} \imp \text{(b)} \imp \text{(c)} \imp \text{(a)} .
 \]
 Once the cycle is proved, any condition leads to any other by following the arrows round. The next proposition proves this with a derivation.
 
@@ -720,7 +720,7 @@ Now replace \( P \), \( Q \), \( R \) throughout by \( Q \), \( R \), \( P \) re
 In a cycle every condition reaches every other along the arrows; longer cycles work the same way, with longer chains of \( \rulename{{\to}E} \) in the boxes.
 
 ::: {.warning}
-Two arrows back and forth are not a cycle through three conditions. Proving (a) \( \Rightarrow \) (b) and (b) \( \Rightarrow \) (a) shows that (a) and (b) are equivalent and says nothing about (c): no arrow enters or leaves it. For a real number \( x \), take (a) "\( x > 0 \)", (b) "\( 2x > 0 \)", and (c) "\( x > 1 \)". Both arrows between (a) and (b) are true, and (c) is not equivalent to them: \( x = \frac{1}{2} \) satisfies (a) and (b) but not (c). Every condition in the list must lie on the cycle.
+Two arrows back and forth are not a cycle through three conditions. Proving (a) \( \imp \) (b) and (b) \( \imp \) (a) shows that (a) and (b) are equivalent and says nothing about (c): no arrow enters or leaves it. For a real number \( x \), take (a) "\( x > 0 \)", (b) "\( 2x > 0 \)", and (c) "\( x > 1 \)". Both arrows between (a) and (b) are true, and (c) is not equivalent to them: \( x = \frac{1}{2} \) satisfies (a) and (b) but not (c). Every condition in the list must lie on the cycle.
 :::
 
 ::: {#exm-unit-interval-tfae}
@@ -736,16 +736,16 @@ Let \( x \) be a real number. Prove that the following are equivalent.
 :::
 
 ::: {.solution}
-By @prp-equivalence-cycle it suffices to prove (a) \( \Rightarrow \) (b) \( \Rightarrow \) (c) \( \Rightarrow \) (a).
+By @prp-equivalence-cycle it suffices to prove (a) \( \imp \) (b) \( \imp \) (c) \( \imp \) (a).
 
-*(a) \( \Rightarrow \) (b).* Suppose \( 0 < x < 1 \). Multiplying \( x < 1 \) by \( x > 0 \) gives \( x^2 < x \).
+*(a) \( \imp \) (b).* Suppose \( 0 < x < 1 \). Multiplying \( x < 1 \) by \( x > 0 \) gives \( x^2 < x \).
 
-*(b) \( \Rightarrow \) (c).* Suppose \( x^2 < x \). First, \( x > 0 \): otherwise \( x \le 0 \), and then \( x \le 0 \le x^2 \), so \( x \le x^2 \), which contradicts \( x^2 < x \). In rules: we have \( x \le 0 \) or \( x > 0 \). The first is refuted by a \( \rulename{\neg I} \) box, and disjunctive syllogism, \( \rulename{DS} \), leaves the second (@prp-disjunctive-syllogism). Since \( x > 0 \), we may divide \( x^2 < x \) by \( x \), which gives \( x < 1 \), and then divide \( x < 1 \) by \( x \), which gives \( 1 < 1/x \). So \( x > 0 \) and \( 1/x > 1 \).
+*(b) \( \imp \) (c).* Suppose \( x^2 < x \). First, \( x > 0 \): otherwise \( x \le 0 \), and then \( x \le 0 \le x^2 \), so \( x \le x^2 \), which contradicts \( x^2 < x \). In rules: we have \( x \le 0 \) or \( x > 0 \). The first is refuted by a \( \rulename{\neg I} \) box, and disjunctive syllogism, \( \rulename{DS} \), leaves the second (@prp-disjunctive-syllogism). Since \( x > 0 \), we may divide \( x^2 < x \) by \( x \), which gives \( x < 1 \), and then divide \( x < 1 \) by \( x \), which gives \( 1 < 1/x \). So \( x > 0 \) and \( 1/x > 1 \).
 
-*(c) \( \Rightarrow \) (a).* Suppose \( x > 0 \) and \( 1/x > 1 \). Multiplying \( 1 < 1/x \) by \( x > 0 \) gives \( x < 1 \). So \( 0 < x < 1 \).
+*(c) \( \imp \) (a).* Suppose \( x > 0 \) and \( 1/x > 1 \). Multiplying \( 1 < 1/x \) by \( x > 0 \) gives \( x < 1 \). So \( 0 < x < 1 \).
 :::
 
-The order of the cycle was a choice, made so that each arrow was short: (b) \( \Rightarrow \) (c) carried the only case split. The reverse cycle would also do, with different arrows to prove.
+The order of the cycle was a choice, made so that each arrow was short: (b) \( \imp \) (c) carried the only case split. The reverse cycle would also do, with different arrows to prove.
 
 ## The rule card
 
@@ -773,7 +773,7 @@ Chapter 1's seven rules are listed at the end of Section 1.6. Here are this chap
 | \( \rulename{MT} \) | \( \varphi \to \psi \), \( \neg\psi \) \( \Longrightarrow \) \( \neg\varphi \) (derived) | "Since \( Q \) fails, so does \( P \)." |
 | \( \rulename{CP} \) | \( \varphi \to \psi \) \( \Longrightarrow \) \( \neg\psi \to \neg\varphi \) (derived) | "We prove the contrapositive: suppose not \( Q \); … so not \( P \)." |
 | \( \rulename{DS} \) | \( \varphi \vee \psi \), \( \neg\varphi \) \( \Longrightarrow \) \( \psi \) (derived) | "\( P \) is impossible, so \( Q \)." |
-| \( \rulename{{\leftrightarrow}I} \) | box \( \varphi \) … \( \psi \), box \( \psi \) … \( \varphi \) \( \Longrightarrow \) \( \varphi \leftrightarrow \psi \) | "\( (\Rightarrow) \) Suppose \( P \). … so \( Q \). \( (\Leftarrow) \) Suppose \( Q \). … so \( P \)." |
+| \( \rulename{{\leftrightarrow}I} \) | box \( \varphi \) … \( \psi \), box \( \psi \) … \( \varphi \) \( \Longrightarrow \) \( \varphi \leftrightarrow \psi \) | "\( (\imp) \) Suppose \( P \). … so \( Q \). \( (\impby) \) Suppose \( Q \). … so \( P \)." |
 | \( \rulename{{\leftrightarrow}E} \) | \( \varphi \leftrightarrow \psi \), \( \varphi \) \( \Longrightarrow \) \( \psi \) (or with \( \psi \), \( \varphi \)) | "Since \( P \) holds if and only if \( Q \) does, and \( P \) holds, so does \( Q \)." |
 
 The rows for this section's rules complete the table for the connectives.
@@ -861,7 +861,7 @@ Chapter 5 uses the lemma \( \neg(P \leftrightarrow \neg P) \) to show that no ba
 
 ::: {.enumerate options="label=(\alph*)"}
 1. State the rules \( \rulename{{\leftrightarrow}I} \) and \( \rulename{{\leftrightarrow}E} \), and the definition of \( P \dashv\vdash Q \).
-2. For a real number \( x \ge 0 \), consider "\( x^2 = x \) if and only if \( x = 0 \) or \( x = 1 \)". Write the directions \( (\Rightarrow) \) and \( (\Leftarrow) \) as implications. Which one would a proof begin with "Suppose \( x^2 = x \)"?
+2. For a real number \( x \ge 0 \), consider "\( x^2 = x \) if and only if \( x = 0 \) or \( x = 1 \)". Write the directions \( (\imp) \) and \( (\impby) \) as implications. Which one would a proof begin with "Suppose \( x^2 = x \)"?
 3. Recall the definition: an integer \( n \) is **even** if there is an integer \( k \) with \( n = 2k \). True or false, with a reason: from this definition and the fact that \( 10 \) is even, we may conclude that \( 10 = 2k \) for some integer \( k \).
 4. True or false, with a reason: from the theorem "if \( x > 1 \), then \( x^2 > 1 \)" and the fact that \( x^2 > 1 \), we may conclude that \( x > 1 \).
 :::
@@ -870,7 +870,7 @@ Chapter 5 uses the lemma \( \neg(P \leftrightarrow \neg P) \) to show that no ba
 ::: {.solution}
 (a) \( \rulename{{\leftrightarrow}I} \): from a box \( \varphi \dots \psi \) and a box \( \psi \dots \varphi \), both available, write \( \varphi \leftrightarrow \psi \). \( \rulename{{\leftrightarrow}E} \): from \( \varphi \leftrightarrow \psi \) and either side, write the other (@def-rules-biconditional). \( P \dashv\vdash Q \) means \( P \vdash Q \) and \( Q \vdash P \) (@def-provable-equivalence).
 
-(b) \( (\Rightarrow) \): if \( x^2 = x \), then \( x = 0 \) or \( x = 1 \). \( (\Leftarrow) \): if \( x = 0 \) or \( x = 1 \), then \( x^2 = x \). The direction \( (\Rightarrow) \) begins "Suppose \( x^2 = x \)", since it assumes the left side.
+(b) \( (\imp) \): if \( x^2 = x \), then \( x = 0 \) or \( x = 1 \). \( (\impby) \): if \( x = 0 \) or \( x = 1 \), then \( x^2 = x \). The direction \( (\imp) \) begins "Suppose \( x^2 = x \)", since it assumes the left side.
 
 (c) True. A definition's "if" means "if and only if", so the definition may be used from the term "even" to the condition, by \( \rulename{{\leftrightarrow}E} \). (Indeed \( k = 5 \).)
 
@@ -910,7 +910,7 @@ The parts run from one step, through a missing line, a justification column and 
 9. A box \( \lines{2}{4} \) runs from \( P \) to \( Q \); a box \( \lines{5}{7} \) from \( Q \) to \( P \), and line 6 cites line 3. Is "\( P \leftrightarrow Q \) — \( \rulename{{\leftrightarrow}I} \) 2–4, 5–7" correct?
 10. One box runs from \( P \) to \( Q \). What does it prove?
 11. True or false: \( P \dashv\vdash Q \) says no more than \( \vdash P \to Q \).
-12. A proof that (a), (b), (c) are equivalent proves (a) \( \Rightarrow \) (b), (b) \( \Rightarrow \) (a) and (b) \( \Rightarrow \) (c). Is it complete?
+12. A proof that (a), (b), (c) are equivalent proves (a) \( \imp \) (b), (b) \( \imp \) (a) and (b) \( \imp \) (c). Is it complete?
 13. Derive \( P \leftrightarrow Q, \ P \vdash Q \wedge P \).
 14. Derive \( P \leftrightarrow Q, \ Q \leftrightarrow R, \ R \vdash P \).
 15. Derive \( P \leftrightarrow Q, \ \neg P \vdash \neg Q \).
@@ -922,7 +922,7 @@ The parts run from one step, through a missing line, a justification column and 
 
 (b) \( (P \vee Q) \leftrightarrow \neg R \): the first box's assumption on the left, its last line on the right.
 
-(c) \( (\Rightarrow) \) if \( x^2 = 4 \), then \( x = 2 \) or \( x = -2 \); \( (\Leftarrow) \) the converse. The direction \( (\Rightarrow) \) begins "Suppose \( x^2 = 4 \)".
+(c) \( (\imp) \) if \( x^2 = 4 \), then \( x = 2 \) or \( x = -2 \); \( (\impby) \) the converse. The direction \( (\imp) \) begins "Suppose \( x^2 = 4 \)".
 
 (d) \( 12 \) is a multiple of \( 3 \), reading the definition from the condition to the term (\( \rulename{{\leftrightarrow}E} \)).
 
@@ -940,7 +940,7 @@ The parts run from one step, through a missing line, a justification column and 
 
 (k) False: it says \( P \vdash Q \) and \( Q \vdash P \), two derivations (equivalently \( \vdash P \leftrightarrow Q \)); \( \vdash P \to Q \) is only half of it.
 
-(l) No: no arrow leaves (c). Add (c) \( \Rightarrow \) (a) or (c) \( \Rightarrow \) (b).
+(l) No: no arrow leaves (c). Add (c) \( \imp \) (a) or (c) \( \imp \) (b).
 
 (m) 3 \( Q \), \( \rulename{{\leftrightarrow}E} \) 1, 2; 4 \( Q \wedge P \), \( \rulename{\wedge I} \) 3, 2.
 
@@ -990,9 +990,9 @@ Let \( n \) be an integer. Prove that \( n \) is even if and only if \( n + 3 \)
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Suppose \( n \) is even, say \( n = 2k \) with \( k \) an integer. Then \( n + 3 = 2k + 2 + 1 = 2(k + 1) + 1 \), and \( k + 1 \) is an integer, so \( n + 3 \) is odd.
+\( (\imp) \) Suppose \( n \) is even, say \( n = 2k \) with \( k \) an integer. Then \( n + 3 = 2k + 2 + 1 = 2(k + 1) + 1 \), and \( k + 1 \) is an integer, so \( n + 3 \) is odd.
 
-\( (\Leftarrow) \) Suppose \( n + 3 \) is odd, say \( n + 3 = 2j + 1 \) with \( j \) an integer. Then \( n = 2j - 2 = 2(j - 1) \), and \( j - 1 \) is an integer, so \( n \) is even.
+\( (\impby) \) Suppose \( n + 3 \) is odd, say \( n + 3 = 2j + 1 \) with \( j \) an integer. Then \( n = 2j - 2 = 2(j - 1) \), and \( j - 1 \) is an integer, so \( n \) is even.
 
 This proves the equivalence.
 :::
@@ -1101,9 +1101,9 @@ For real numbers \( a \), \( b \), \( x \), we want to define "\( x \) lies **st
 
 (v) This is (i) in negative dress: by the convention of Section 2.1, "\( x \le a \) fails" is \( a < x \) and "\( b \le x \) fails" is \( x < b \). So it is too narrow, by the same triple as (i), and needlessly negative.
 
-(b) \( (\Rightarrow) \) In the case \( a < x < b \), \( x - a > 0 \) and \( x - b < 0 \), so the product is negative. In the case \( b < x < a \), \( x - a < 0 \) and \( x - b > 0 \), so again the product is negative. The two cases are \( \rulename{\vee E} \) on (iii).
+(b) \( (\imp) \) In the case \( a < x < b \), \( x - a > 0 \) and \( x - b < 0 \), so the product is negative. In the case \( b < x < a \), \( x - a < 0 \) and \( x - b > 0 \), so again the product is negative. The two cases are \( \rulename{\vee E} \) on (iii).
 
-\( (\Leftarrow) \) Suppose the product is negative. Then neither factor is \( 0 \), and the two factors cannot have the same sign, since a product of two positive or of two negative numbers is positive. So \( x - a > 0 > x - b \), that is \( a < x < b \), or \( x - a < 0 < x - b \), that is \( b < x < a \).
+\( (\impby) \) Suppose the product is negative. Then neither factor is \( 0 \), and the two factors cannot have the same sign, since a product of two positive or of two negative numbers is positive. So \( x - a > 0 > x - b \), that is \( a < x < b \), or \( x - a < 0 < x - b \), that is \( b < x < a \).
 
 (c) (i), (ii) and (v). With \( a = 2 \), \( b = 5 \), \( x = 3 \), each holds for the ends \( 2, 5 \) and fails for the ends \( 5, 2 \). For (ii), this is because \( 2 < 3 \), while neither \( 5 < 3 \) nor \( 3 < 2 \). A definition of "between" should not depend on the order of the two ends. Candidates (iii) and (iv) do not, since exchanging \( a \) and \( b \) exchanges the two disjuncts of (iii) and the two factors of (iv).
 
@@ -1127,30 +1127,30 @@ Let \( n \) be an integer. Prove by one cycle of four implications that the foll
 4. \( n^2 \) is odd.
 :::
 
-You may use @thm-odd-iff-square-odd and the fact that \( k(k - 1) \) is even for every integer \( k \). Then: a proof that proved only (i) \( \Leftrightarrow \) (ii) and (iii) \( \Leftrightarrow \) (iv) would be incomplete; which two implications would complete it most cheaply?
+You may use @thm-odd-iff-square-odd and the fact that \( k(k - 1) \) is even for every integer \( k \). Then: a proof that proved only (i) \( \eqv \) (ii) and (iii) \( \eqv \) (iv) would be incomplete; which two implications would complete it most cheaply?
 :::
 
 ::: {.solution}
-We prove the cycle (i) \( \Rightarrow \) (ii) \( \Rightarrow \) (iii) \( \Rightarrow \) (iv) \( \Rightarrow \) (i). It suffices by the argument of @prp-equivalence-cycle: for any two conditions, each reaches the other by a chain of \( \rulename{{\to}E} \) along the arrows, inside the two boxes of \( \rulename{{\leftrightarrow}I} \).
+We prove the cycle (i) \( \imp \) (ii) \( \imp \) (iii) \( \imp \) (iv) \( \imp \) (i). It suffices by the argument of @prp-equivalence-cycle: for any two conditions, each reaches the other by a chain of \( \rulename{{\to}E} \) along the arrows, inside the two boxes of \( \rulename{{\leftrightarrow}I} \).
 
-*(i) \( \Rightarrow \) (ii).* If \( n = 2k + 1 \), then \( n + 1 = 2(k + 1) \).
+*(i) \( \imp \) (ii).* If \( n = 2k + 1 \), then \( n + 1 = 2(k + 1) \).
 
-*(ii) \( \Rightarrow \) (iii).* If \( n + 1 = 2j \), then \( n - 1 = 2(j - 1) \), so \( n^2 - 1 = (n - 1)(n + 1) = 4j(j - 1) \). By the fact quoted, \( j(j - 1) = 2m \) for an integer \( m \), so \( n^2 - 1 = 8m \).
+*(ii) \( \imp \) (iii).* If \( n + 1 = 2j \), then \( n - 1 = 2(j - 1) \), so \( n^2 - 1 = (n - 1)(n + 1) = 4j(j - 1) \). By the fact quoted, \( j(j - 1) = 2m \) for an integer \( m \), so \( n^2 - 1 = 8m \).
 
-*(iii) \( \Rightarrow \) (iv).* If \( n^2 - 1 = 8m \), then \( n^2 = 2(4m) + 1 \), which is odd.
+*(iii) \( \imp \) (iv).* If \( n^2 - 1 = 8m \), then \( n^2 = 2(4m) + 1 \), which is odd.
 
-*(iv) \( \Rightarrow \) (i).* This is the direction \( (\Leftarrow) \) of @thm-odd-iff-square-odd.
+*(iv) \( \imp \) (i).* This is the direction \( (\impby) \) of @thm-odd-iff-square-odd.
 
-Exercise B3 of Section 1.6 reached the fact (i) \( \Rightarrow \) (iii) by another route.
+Exercise B3 of Section 1.6 reached the fact (i) \( \imp \) (iii) by another route.
 
-For the second question: (i) \( \Rightarrow \) (iv) and (iv) \( \Rightarrow \) (i). Both are @thm-odd-iff-square-odd, so they cost nothing. Any two implications joining the two pairs, one in each direction, would do, for instance (ii) \( \Rightarrow \) (iii) and (iv) \( \Rightarrow \) (i); with them every condition reaches every other.
+For the second question: (i) \( \imp \) (iv) and (iv) \( \imp \) (i). Both are @thm-odd-iff-square-odd, so they cost nothing. Any two implications joining the two pairs, one in each direction, would do, for instance (ii) \( \imp \) (iii) and (iv) \( \imp \) (i); with them every condition reaches every other.
 
 **What a complete answer needs.** (10 points)
 - 1: a cycle through all four conditions, citing the argument of @prp-equivalence-cycle or arguing that it suffices.
 - 8: 2 for each of the four arrows.
 - 1: the completion question.
 
-Slips that lose the step (0 points for it): a "cycle" that omits a condition; (iii) \( \Rightarrow \) (iv) or (iv) \( \Rightarrow \) (i) argued by examples.
+Slips that lose the step (0 points for it): a "cycle" that omits a condition; (iii) \( \imp \) (iv) or (iv) \( \imp \) (i) argued by examples.
 :::
 
 ::: {#exr-biconditional-and-definitions-b7}
@@ -1324,23 +1324,23 @@ Choose the order of the cycle so that each arrow is short. The two results you m
 ::: {.solution}
 [Hint 2]
 
-Try (i) \( \Rightarrow \) (iii) \( \Rightarrow \) (ii) \( \Rightarrow \) (i). The last arrow is the one that needs an idea: the two halves of (ii) must be used together, not one at a time.
+Try (i) \( \imp \) (iii) \( \imp \) (ii) \( \imp \) (i). The last arrow is the one that needs an idea: the two halves of (ii) must be used together, not one at a time.
 :::
 
 ::: {.solution}
-We prove (i) \( \Rightarrow \) (iii) \( \Rightarrow \) (ii) \( \Rightarrow \) (i), which suffices by @prp-equivalence-cycle.
+We prove (i) \( \imp \) (iii) \( \imp \) (ii) \( \imp \) (i), which suffices by @prp-equivalence-cycle.
 
-*(i) \( \Rightarrow \) (iii).* Suppose \( n = 6k \). Then \( n^2 = 36k^2 = 6(6k^2) \), so \( 6 \mid n^2 \).
+*(i) \( \imp \) (iii).* Suppose \( n = 6k \). Then \( n^2 = 36k^2 = 6(6k^2) \), so \( 6 \mid n^2 \).
 
-*(iii) \( \Rightarrow \) (ii).* Suppose \( n^2 = 6j \). Then \( n^2 = 2(3j) \) is even, so \( n \) is even by @thm-square-even-implies-even, that is, \( 2 \mid n \). Also \( n^2 = 3(2j) \), so \( 3 \mid n^2 \), and by part (a) of @exr-negation-and-contradiction-b3, \( 3 \mid n \). Hence \( 2 \mid n \) and \( 3 \mid n \) \( [\rulename{\wedge I}] \).
+*(iii) \( \imp \) (ii).* Suppose \( n^2 = 6j \). Then \( n^2 = 2(3j) \) is even, so \( n \) is even by @thm-square-even-implies-even, that is, \( 2 \mid n \). Also \( n^2 = 3(2j) \), so \( 3 \mid n^2 \), and by part (a) of @exr-negation-and-contradiction-b3, \( 3 \mid n \). Hence \( 2 \mid n \) and \( 3 \mid n \) \( [\rulename{\wedge I}] \).
 
-*(ii) \( \Rightarrow \) (i).* Suppose \( 2 \mid n \) and \( 3 \mid n \), and write \( n = 3b \) with \( b \) an integer. The integer \( b \) is odd or even. If \( b \) were odd, then \( n = 3b \) would be odd: writing \( b = 2c + 1 \) gives \( 3b = 6c + 3 = 2(3c + 1) + 1 \). But \( n \) is even, and no integer is both, so this case cannot occur \( [\rulename{\neg E}, \rulename{\bot E}] \). Hence \( b \) is even, say \( b = 2c \), and \( n = 6c \), so \( 6 \mid n \).
+*(ii) \( \imp \) (i).* Suppose \( 2 \mid n \) and \( 3 \mid n \), and write \( n = 3b \) with \( b \) an integer. The integer \( b \) is odd or even. If \( b \) were odd, then \( n = 3b \) would be odd: writing \( b = 2c + 1 \) gives \( 3b = 6c + 3 = 2(3c + 1) + 1 \). But \( n \) is even, and no integer is both, so this case cannot occur \( [\rulename{\neg E}, \rulename{\bot E}] \). Hence \( b \) is even, say \( b = 2c \), and \( n = 6c \), so \( 6 \mid n \).
 
 **What a complete answer needs.** (10 points)
 - 1: names a cycle through all three conditions and cites @prp-equivalence-cycle, or proves the needed implications explicitly.
-- 2: (i) \( \Rightarrow \) (iii) by computation.
-- 3: (iii) \( \Rightarrow \) (ii). It cites @thm-square-even-implies-even for the factor \( 2 \). It cites part (a) of @exr-negation-and-contradiction-b3 for the factor \( 3 \).
-- 4: (ii) \( \Rightarrow \) (i), combining the two factors correctly: by ruling out \( b \) odd, by \( n = 3n - 2n \), or otherwise.
+- 2: (i) \( \imp \) (iii) by computation.
+- 3: (iii) \( \imp \) (ii). It cites @thm-square-even-implies-even for the factor \( 2 \). It cites part (a) of @exr-negation-and-contradiction-b3 for the factor \( 3 \).
+- 4: (ii) \( \imp \) (i), combining the two factors correctly: by ruling out \( b \) odd, by \( n = 3n - 2n \), or otherwise.
 
 Any other cycle through the three conditions earns full marks if each of its arrows is proved: 1 point for the cycle and its citation, and 3 points for each of its three arrows.
 
@@ -1351,7 +1351,7 @@ Slips that lose the step (0 points for it): a "cycle" that omits a condition; us
 [C2: Dropping a hypothesis, and repairing the statement]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Suppose only \( y \ge 0 \) is assumed in @thm-squares-order, and \( x \) is an arbitrary real number. The remark after it says that \( (\Leftarrow) \) survives. Which steps of its proof use \( y \ge 0 \), and why is \( x \ge 0 \) never needed? Refute \( (\Rightarrow) \) with a new pair.
+1. Suppose only \( y \ge 0 \) is assumed in @thm-squares-order, and \( x \) is an arbitrary real number. The remark after it says that \( (\impby) \) survives. Which steps of its proof use \( y \ge 0 \), and why is \( x \ge 0 \) never needed? Refute \( (\imp) \) with a new pair.
 2. Prove that for **all** real numbers \( x \) and \( y \), \( \abs{x} \le \abs{y} \) if and only if \( x^2 \le y^2 \).
 :::
 
@@ -1359,7 +1359,7 @@ Slips that lose the step (0 points for it): a "cycle" that omits a condition; us
 :::
 
 ::: {.solution}
-(a) The proof of \( (\Leftarrow) \) uses \( y \ge 0 \) twice: for \( x > 0 \) from \( x > y \), and for \( y^2 \le xy \). Its other multiplication is by the derived \( x > 0 \), so \( x \ge 0 \) is never used. For \( (\Rightarrow) \), take \( x = -3 \), \( y = 1 \): \( x \le y \) and \( y \ge 0 \), but \( x^2 = 9 > 1 = y^2 \).
+(a) The proof of \( (\impby) \) uses \( y \ge 0 \) twice: for \( x > 0 \) from \( x > y \), and for \( y^2 \le xy \). Its other multiplication is by the derived \( x > 0 \), so \( x \ge 0 \) is never used. For \( (\imp) \), take \( x = -3 \), \( y = 1 \): \( x \le y \) and \( y \ge 0 \), but \( x^2 = 9 > 1 = y^2 \).
 
 (b) Let \( x \) and \( y \) be real numbers. Then \( \abs{x} \ge 0 \) and \( \abs{y} \ge 0 \), so @thm-squares-order applies to the pair \( \abs{x} \), \( \abs{y} \) and gives \( \abs{x} \le \abs{y} \) if and only if \( \abs{x}^2 \le \abs{y}^2 \). Finally \( \abs{x}^2 = x^2 \), since \( \abs{x} \) is \( x \) or \( -x \) and \( (-x)^2 = x^2 \), and likewise \( \abs{y}^2 = y^2 \). This proves that \( \abs{x} \le \abs{y} \) if and only if \( x^2 \le y^2 \).
 :::

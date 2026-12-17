@@ -38,13 +38,13 @@ Here \( \rho = \abs{c} > 0 \) by @prp-polar-form (a), so \( \sqrt[n]{\rho} \ge 0
 
 (a) Let \( z \in \nC \). If \( z = 0 \), then \( z^n = 0^{n-1} \cdot 0 = 0 \ne c \) (@fd3:prp-ring-algebra (b)), and \( z \) is no \( z_k \), since every \( z_k \) has modulus \( \sqrt[n]{\rho} > 0 \). So let \( z \ne 0 \), and fix a polar form \( z = r e^{i\theta} \) (@prp-polar-form (a)). By @thm-de-moivre, \( z^n = r^n e^{in\theta} \), a polar form with \( r^n > 0 \). By @prp-polar-form (b),
 \[
-z^n = c \iff r^n = \rho \ \text{ and } \ n\theta - \alpha \in 2\pi\nZ .
+z^n = c \eqv r^n = \rho \ \text{ and } \ n\theta - \alpha \in 2\pi\nZ .
 \]
-Since \( r > 0 \), the uniqueness in @lem-reals-nth-root (b) gives \( r^n = \rho \iff r = \sqrt[n]{\rho} \). And \( n\theta - \alpha = 2\pi k \) holds for a given \( k \in \nZ \) exactly when \( \theta = (\alpha + 2\pi k)/n \).
+Since \( r > 0 \), the uniqueness in @lem-reals-nth-root (b) gives \( r^n = \rho \eqv r = \sqrt[n]{\rho} \). And \( n\theta - \alpha = 2\pi k \) holds for a given \( k \in \nZ \) exactly when \( \theta = (\alpha + 2\pi k)/n \).
 
-\( (\Rightarrow) \) If \( z^n = c \), then \( r = \sqrt[n]{\rho} \) and \( \theta = (\alpha + 2\pi k)/n \) for some \( k \in \nZ \), so \( z = z_k \).
+\( (\imp) \) If \( z^n = c \), then \( r = \sqrt[n]{\rho} \) and \( \theta = (\alpha + 2\pi k)/n \) for some \( k \in \nZ \), so \( z = z_k \).
 
-\( (\Leftarrow) \) If \( z = z_k \), use the polar form \( r \coloneqq \sqrt[n]{\rho} \), \( \theta \coloneqq (\alpha + 2\pi k)/n \) of \( z \) in the equivalence above. Both conditions on the right hold, so \( z^n = c \).
+\( (\impby) \) If \( z = z_k \), use the polar form \( r \coloneqq \sqrt[n]{\rho} \), \( \theta \coloneqq (\alpha + 2\pi k)/n \) of \( z \) in the equivalence above. Both conditions on the right hold, so \( z^n = c \).
 
 (b) The numbers \( z_k \) and \( z_l \) are given in polar form with the same modulus. By @prp-polar-form (b), \( z_k = z_l \) if and only if
 \[
@@ -142,7 +142,7 @@ Put \( \zeta \coloneqq \omega^m \). The sum in (c) is \( 1 + \zeta + \dots + \ze
 ::: {.proof}
 We use the notation of @exm-roots-of-unity: \( z_k = e^{2\pi i k/n} \) are the roots of \( c = 1 \) in @thm-complex-nth-roots, and \( \omega^m = z_m \) for \( m \in \nN \) (@thm-de-moivre).
 
-(a) Since \( 1 = z_0 \), @thm-complex-nth-roots (b) gives \( \omega^m = 1 \iff z_m = z_0 \iff n \mid m \). For \( m = 1 \): if \( n \mid 1 \), then \( n \le 1 \) by @fd3:prp-divisibility-rules-integers (e), against \( n \ge 2 \). So \( \omega \ne 1 \).
+(a) Since \( 1 = z_0 \), @thm-complex-nth-roots (b) gives \( \omega^m = 1 \eqv z_m = z_0 \eqv n \mid m \). For \( m = 1 \): if \( n \mid 1 \), then \( n \le 1 \) by @fd3:prp-divisibility-rules-integers (e), against \( n \ge 2 \). So \( \omega \ne 1 \).
 
 (c) Let \( \zeta \coloneqq \omega^m \). By @prp-power-laws-commutative-ring (b), \( \omega^{mk} = \zeta^k \) for each \( k \), and \( \zeta^n = \omega^{mn} = (\omega^n)^m = 1^m = 1 \), since \( \omega^n = z_n = z_0 = 1 \) by @thm-complex-nth-roots (b).
 
@@ -290,7 +290,7 @@ Here \( \rho = \abs{c} > 0 \) (@prp-polar-form (a)). The number \( 0 \) is not a
 - 2: writes \( z \) (and \( c \)) in polar form and applies De Moivre's formula to get \( z^n = r^n e^{in\theta} \).
 - 3: splits \( z^n = c \) into \( r^n = \rho \) and \( n\theta - \alpha \in 2\pi\nZ \), citing the uniqueness of polar form, and states both directions (every \( z_k \) is a solution, every solution is some \( z_k \)).
 - 1: \( r = \sqrt[n]{\rho} \), with both existence and uniqueness of the real \( n \)-th root cited (the point is lost if either is assumed without citation).
-- 3: (b), \( z_k = z_l \iff n \mid k - l \), both directions.
+- 3: (b), \( z_k = z_l \eqv n \mid k - l \), both directions.
 Fatal errors (0 for the step): concluding \( n\theta = \alpha \), or \( \theta = \alpha/n \), from \( e^{in\theta} = e^{i\alpha} \) (dropping \( 2\pi\nZ \)); writing \( \sqrt[n]{c} \) for a complex \( c \). Second route: find one root \( z_0 \) and show that \( z^n = c \) if and only if \( (z/z_0)^n = 1 \), then solve \( w^n = 1 \) by polar form. The same points apply, with the 3 points of the third line awarded for the roots of unity, and (b) replaced by the distinctness of \( 1, \omega, \dots, \omega^{n-1} \) and the periodicity \( \omega^{k+n} = \omega^k \).
 :::
 

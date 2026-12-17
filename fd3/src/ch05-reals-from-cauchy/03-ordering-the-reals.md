@@ -41,7 +41,7 @@ We look for a property of a single sequence \( a \in \sC \) that says "the numbe
 
 A sequence \( a \in \sC \) is **positive** if **there exist** \( \delta \in \nQ_{>0} \) and \( N \in \nN \) such that \( a_n \ge \delta \) **for every** \( n \in \nN \) with \( n \ge N \). In symbols,
 \[
-\exists \delta \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ ( n \ge N \Rightarrow a_n \ge \delta ) .
+\exists \delta \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ ( n \ge N \imp a_n \ge \delta ) .
 \]
 :::
 
@@ -49,7 +49,7 @@ In words: the first quantifier names a margin \( \delta \), a positive rational,
 
 Compare the weaker condition
 \[
-\exists N \in \nN \ \ \forall n \in \nN \ \ ( n \ge N \Rightarrow a_n > 0 ) .
+\exists N \in \nN \ \ \forall n \in \nN \ \ ( n \ge N \imp a_n > 0 ) .
 \]
 There each late term clears \( 0 \) by its own amount, which may shrink with \( n \); in the definition one margin is named before \( n \), and that order of the quantifiers is the whole point.
 
@@ -142,9 +142,9 @@ P \coloneqq \{ [a] : a \in \sC \text{ and } a \text{ is positive} \} \subseteq \
 \]
 Chapters 2 and 3 built the positive sets \( P_{\nZ} \) and \( P_{\nQ} \); \( P \) is the same step for \( \nR \). For \( x \in \nR \):
 \[
-x \in P \iff \text{some representative of } x \text{ is positive} \iff \text{every representative of } x \text{ is positive} .
+x \in P \eqv \text{some representative of } x \text{ is positive} \eqv \text{every representative of } x \text{ is positive} .
 \]
-The first equivalence is the definition of \( P \). For the second, every class has a representative (@fd2:thm-classes-partition (a)), which gives "every \( \Rightarrow \) some". Conversely, if \( x = [a] \) with \( a \) positive and \( b \in x \), then \( b \sim a \) (@fd2:def-equivalence-class), so \( b \) is positive by @prp-positivity-well-defined. Membership in \( P \) can therefore be tested on **any** representative we like. This is the well-definedness the termwise rule lacked.
+The first equivalence is the definition of \( P \). For the second, every class has a representative (@fd2:thm-classes-partition (a)), which gives "every \( \imp \) some". Conversely, if \( x = [a] \) with \( a \) positive and \( b \in x \), then \( b \sim a \) (@fd2:def-equivalence-class), so \( b \) is positive by @prp-positivity-well-defined. Membership in \( P \) can therefore be tested on **any** representative we like. This is the well-definedness the termwise rule lacked.
 
 ## The positive classes
 
@@ -231,7 +231,7 @@ a_n - 1 = \frac{n - 2}{n + 3} = 1 - \frac{5}{n + 3} .
 
 *Then the index.* Multiplying by \( 2(n + 3) > 0 \), or by its reciprocal (@prp-ordered-ring-rules (c), with equality as the other case),
 \[
-\frac{n - 2}{n + 3} \ge \frac{1}{2} \iff 2(n - 2) \ge n + 3 \iff n \ge 7 .
+\frac{n - 2}{n + 3} \ge \frac{1}{2} \eqv 2(n - 2) \ge n + 3 \eqv n \ge 7 .
 \]
 So \( \delta = 1/2 \) and \( N = 7 \) work, and \( [a] > 1_{\nR} \). No smaller threshold works with this margin, since \( a_6 - 1 = 4/9 < 1/2 \).
 

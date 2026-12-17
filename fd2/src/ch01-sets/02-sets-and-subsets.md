@@ -165,9 +165,9 @@ Unwind all three definitions. \( A = B \) is \( \forall x\, (x \in A \leftrighta
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( A = B \). Let \( x \) be arbitrary. By @def-set-equality, \( x \in A \leftrightarrow x \in B \), so by the first half of @fd1:prp-iff-two-implications (with \( P \) the statement \( x \in A \) and \( Q \) the statement \( x \in B \), used as a derived rule, @fd1:def-derived-rule), \( x \in A \to x \in B \) and \( x \in B \to x \in A \). Since \( x \) was arbitrary, \( \forall x\, (x \in A \to x \in B) \) and \( \forall x\, (x \in B \to x \in A) \); by @def-subset, \( A \subseteq B \) and \( B \subseteq A \).
+\( (\imp) \) Suppose \( A = B \). Let \( x \) be arbitrary. By @def-set-equality, \( x \in A \leftrightarrow x \in B \), so by the first half of @fd1:prp-iff-two-implications (with \( P \) the statement \( x \in A \) and \( Q \) the statement \( x \in B \), used as a derived rule, @fd1:def-derived-rule), \( x \in A \to x \in B \) and \( x \in B \to x \in A \). Since \( x \) was arbitrary, \( \forall x\, (x \in A \to x \in B) \) and \( \forall x\, (x \in B \to x \in A) \); by @def-subset, \( A \subseteq B \) and \( B \subseteq A \).
 
-\( (\Leftarrow) \) Suppose \( A \subseteq B \) and \( B \subseteq A \). Let \( x \) be arbitrary. By @def-subset, \( x \in A \to x \in B \) and \( x \in B \to x \in A \), so by the second half of @fd1:prp-iff-two-implications, \( x \in A \leftrightarrow x \in B \). Since \( x \) was arbitrary, \( A = B \) by @def-set-equality.
+\( (\impby) \) Suppose \( A \subseteq B \) and \( B \subseteq A \). Let \( x \) be arbitrary. By @def-subset, \( x \in A \to x \in B \) and \( x \in B \to x \in A \), so by the second half of @fd1:prp-iff-two-implications, \( x \in A \leftrightarrow x \in B \). Since \( x \) was arbitrary, \( A = B \) by @def-set-equality.
 :::
 
 The name of the proposition in words is **antisymmetry** of \( \subseteq \): as for \( \le \) on numbers, \( A \subseteq B \) and \( B \subseteq A \) together force equality. It licenses the move that proves almost every set identity in this chapter.
@@ -273,7 +273,7 @@ Let \( A \) be a set and \( P(x) \) a property of objects \( x \). Then there is
 \]
 whose elements are exactly the elements of \( A \) that have the property \( P \): for every \( y \),
 \[
-y \in \{ x \in A : P(x) \} \iff y \in A \text{ and } P(y).
+y \in \{ x \in A : P(x) \} \eqv y \in A \text{ and } P(y).
 \]
 :::
 
@@ -398,7 +398,7 @@ We do not need to split into the two answers. The first answer is refuted outrig
 ::: {.proof}
 Let \( A \) be a set, and write \( R \) for \( R_A \). By @def-set-builder, for every \( y \),
 \[
-y \in R \iff y \in A \text{ and } y \notin y. \tag{$\ast$}
+y \in R \eqv y \in A \text{ and } y \notin y. \tag{$\ast$}
 \]
 Suppose \( R \in A \), for \( \rulename{\neg I} \). We first show \( R \notin R \). Suppose \( R \in R \). Then by \( (\ast) \) at \( y = R \), \( R \in A \) and \( R \notin R \); in particular \( R \notin R \), which contradicts \( R \in R \). Hence \( R \notin R \), by \( \rulename{\neg I} \). Now \( R \in A \) and \( R \notin R \), so \( R \in R \) by \( (\ast) \) read from right to left. This contradicts \( R \notin R \). Hence \( R \notin A \), by \( \rulename{\neg I} \).
 

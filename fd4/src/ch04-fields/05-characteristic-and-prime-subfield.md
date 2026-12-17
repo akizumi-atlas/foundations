@@ -147,13 +147,13 @@ For \( c > 0 \), divide \( n \) by \( c \) with remainder, \( n = qc + r \). The
 ::: {.proof}
 (a) *Case \( c = 0 \).* We show \( n \cdot 1 = 0 \) iff \( n = 0 \), which is the claim since \( 0 \mid n \) iff \( n = 0 \) (@fd3:prp-divisibility-rules-integers (a)). If \( n = 0 \), \( n \cdot 1 = 0 \). If \( n > 0 \), then \( n \cdot 1 \ne 0 \) by @def-characteristic, since \( c = 0 \) means no positive multiple vanishes. If \( n < 0 \), then \( n \cdot 1 = -((-n) \cdot 1) \) with \( (-n) \cdot 1 \ne 0 \); and \( -x = 0 \) would give \( x = -(-x) = -0 = 0 \) (@fd3:prp-ring-algebra (a)), so \( n \cdot 1 \ne 0 \).
 
-*Case \( c > 0 \).* (\( \Leftarrow \)) If \( c \mid n \), say \( n = qc \) with \( q \in \nZ \), then by @lem-integer-multiples (b), which holds for integers by part (d),
+*Case \( c > 0 \).* (\( \impby \)) If \( c \mid n \), say \( n = qc \) with \( q \in \nZ \), then by @lem-integer-multiples (b), which holds for integers by part (d),
 \[
 n \cdot 1 = (qc) \cdot 1 = (q \cdot 1)(c \cdot 1) = (q \cdot 1) \, 0 = 0 ,
 \]
 the last step by @thm-field-basic-properties (d) and (F6).
 
-(\( \Rightarrow \)) Suppose \( n \cdot 1 = 0 \). By @fd3:thm-integers-division-remainder there are \( q, r \in \nZ \) with \( n = qc + r \) and \( 0 \le r < c \). By the sum rule of @lem-integer-multiples (d) and the computation just made,
+(\( \imp \)) Suppose \( n \cdot 1 = 0 \). By @fd3:thm-integers-division-remainder there are \( q, r \in \nZ \) with \( n = qc + r \) and \( 0 \le r < c \). By the sum rule of @lem-integer-multiples (d) and the computation just made,
 \[
 0 = n \cdot 1 = (qc) \cdot 1 + r \cdot 1 = 0 + r \cdot 1 = r \cdot 1 ,
 \]
@@ -522,7 +522,7 @@ Using only @def-characteristic, @lem-integer-multiples, division with remainder 
 
 - 2: the case \( c = 0 \), including negative \( n \) (a negative multiple is the negative of a non-zero element, hence non-zero).
 - 3: division of \( n \) by \( c \) with remainder, and \( n \cdot 1 = r \cdot 1 \) justified by the rules for multiples and \( c \cdot 1 = 0 \).
-- 2: minimality of \( c \) forces \( r = 0 \); the converse \( c \mid n \Rightarrow n \cdot 1 = 0 \).
+- 2: minimality of \( c \) forces \( r = 0 \); the converse \( c \mid n \imp n \cdot 1 = 0 \).
 - 1: \( c \ne 1 \) from \( 1 \ne 0 \).
 - 2: a factorization \( c = rs \) with \( 1 < r, s < c \), bounds justified, gives \( (r \cdot 1)(s \cdot 1) = 0 \), and the absence of zero divisors contradicts minimality.
 

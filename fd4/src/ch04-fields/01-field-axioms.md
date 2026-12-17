@@ -163,9 +163,9 @@ Move everything to one side and factor: \( x^2 - y^2 = (x - y)(x + y) \), the sc
 ::: {.proof}
 First, \( (x - y)(x + y) = x^2 - y^2 \). Indeed, by (F9) and (F6), \( (x + (-y))(x + y) = xx + xy + (-y)x + (-y)y \), and @fd3:prp-ring-algebra (c) turns the last two terms into \( -(yx) \) and \( -(yy) \). Since \( yx = xy \) by (F6), the terms \( xy \) and \( -(xy) \) add to \( 0 \) by (F4), and what is left is \( x^2 - y^2 \).
 
-\( (\Rightarrow) \) If \( x^2 = y^2 \), then \( x^2 - y^2 = y^2 + (-y^2) = 0 \) by (F4), so \( (x - y)(x + y) = 0 \). By @thm-field-basic-properties (f), \( x - y = 0 \) or \( x + y = 0 \). In the first case, adding \( y \) to both sides gives \( x = y \), by (F2), (F1), (F4) and (F3). In the second, \( y \) satisfies the defining equation of \( -x \), so \( y = -x \) by @thm-field-basic-properties (c), and then \( x = -(-x) = -y \) by @fd3:prp-ring-algebra (a).
+\( (\imp) \) If \( x^2 = y^2 \), then \( x^2 - y^2 = y^2 + (-y^2) = 0 \) by (F4), so \( (x - y)(x + y) = 0 \). By @thm-field-basic-properties (f), \( x - y = 0 \) or \( x + y = 0 \). In the first case, adding \( y \) to both sides gives \( x = y \), by (F2), (F1), (F4) and (F3). In the second, \( y \) satisfies the defining equation of \( -x \), so \( y = -x \) by @thm-field-basic-properties (c), and then \( x = -(-x) = -y \) by @fd3:prp-ring-algebra (a).
 
-\( (\Leftarrow) \) If \( x = y \), there is nothing to prove. If \( x = -y \), then \( x^2 = (-y)(-y) = yy = y^2 \) by @fd3:prp-ring-algebra (c).
+\( (\impby) \) If \( x = y \), there is nothing to prove. If \( x = -y \), then \( x^2 = (-y)(-y) = yy = y^2 \) by @fd3:prp-ring-algebra (c).
 
 For the last sentence take \( y = 1 \), with \( 1^2 = 1 \) by (F7).
 :::
@@ -377,9 +377,9 @@ Let \( F \) be a field and \( a, b, c, d \in F \) with \( b \ne 0 \) and \( d \n
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Multiply both sides of \( a b^{-1} = c d^{-1} \) by \( bd \). Reordering with (F5) and (F6), and using (F8) and (F7), the left side becomes \( a (b^{-1} b) d = ad \) and the right side \( c (d^{-1} d) b = cb = bc \). So \( ad = bc \).
+\( (\imp) \) Multiply both sides of \( a b^{-1} = c d^{-1} \) by \( bd \). Reordering with (F5) and (F6), and using (F8) and (F7), the left side becomes \( a (b^{-1} b) d = ad \) and the right side \( c (d^{-1} d) b = cb = bc \). So \( ad = bc \).
 
-\( (\Leftarrow) \) By @thm-field-basic-properties (g), \( bd \ne 0 \) and \( (bd)^{-1} = b^{-1} d^{-1} \). Multiply both sides of \( ad = bc \) by \( b^{-1} d^{-1} \): reordering as before, the left side becomes \( a b^{-1} (d d^{-1}) = a b^{-1} \) and the right side \( (b b^{-1}) c d^{-1} = c d^{-1} \). So \( a / b = c / d \).
+\( (\impby) \) By @thm-field-basic-properties (g), \( bd \ne 0 \) and \( (bd)^{-1} = b^{-1} d^{-1} \). Multiply both sides of \( ad = bc \) by \( b^{-1} d^{-1} \): reordering as before, the left side becomes \( a b^{-1} (d d^{-1}) = a b^{-1} \) and the right side \( (b b^{-1}) c d^{-1} = c d^{-1} \). So \( a / b = c / d \).
 :::
 
 ::: {#exr-field-axioms-b3}
@@ -436,9 +436,9 @@ the last step by (a).
 \]
 using \( yx = xy \) by (F6). By (F2), (F4) and (F3) the middle terms cancel, so \( (x - y)(x + y) = x^2 - y^2 \).
 
-\( (\Rightarrow) \) If \( x^2 = y^2 \), then \( x^2 - y^2 = 0 \) by (F4), so \( (x - y)(x + y) = 0 \), and (b) gives \( x - y = 0 \) or \( x + y = 0 \). From \( x - y = 0 \), adding \( y \) and using (F2), (F1), (F4), (F3) gives \( x = y \). From \( x + y = 0 \), \( x \) satisfies the defining equation of \( -y \) (with (F1)), so \( x = -y \) by part (c).
+\( (\imp) \) If \( x^2 = y^2 \), then \( x^2 - y^2 = 0 \) by (F4), so \( (x - y)(x + y) = 0 \), and (b) gives \( x - y = 0 \) or \( x + y = 0 \). From \( x - y = 0 \), adding \( y \) and using (F2), (F1), (F4), (F3) gives \( x = y \). From \( x + y = 0 \), \( x \) satisfies the defining equation of \( -y \) (with (F1)), so \( x = -y \) by part (c).
 
-\( (\Leftarrow) \) If \( x = y \) there is nothing to prove; if \( x = -y \), then \( x^2 = (-y)(-y) = y^2 \) by the sign rules.
+\( (\impby) \) If \( x = y \) there is nothing to prove; if \( x = -y \), then \( x^2 = (-y)(-y) = y^2 \) by the sign rules.
 
 **Marking scheme.** (10 points)
 

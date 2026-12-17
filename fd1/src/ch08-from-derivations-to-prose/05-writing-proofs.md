@@ -465,13 +465,13 @@ and \( 3k + 4 \) is an integer, so \( 3n + 5 \) is even.
 
 *(c)* Let \( x \) be real.
 
-\( (\Rightarrow) \) Suppose \( x^3 = x \). Then \( (x + 1)\,x\,(x - 1) = x^3 - x = 0 \). A product of real numbers is zero only if a factor is zero, so \( x + 1 = 0 \), \( x = 0 \) or \( x - 1 = 0 \); that is, \( x = -1 \), \( x = 0 \) or \( x = 1 \).
+\( (\imp) \) Suppose \( x^3 = x \). Then \( (x + 1)\,x\,(x - 1) = x^3 - x = 0 \). A product of real numbers is zero only if a factor is zero, so \( x + 1 = 0 \), \( x = 0 \) or \( x - 1 = 0 \); that is, \( x = -1 \), \( x = 0 \) or \( x = 1 \).
 
-\( (\Leftarrow) \) Suppose \( x = -1 \), \( x = 0 \) or \( x = 1 \). In the three cases, \( x^3 = -1 = x \), \( x^3 = 0 = x \) and \( x^3 = 1 = x \).
+\( (\impby) \) Suppose \( x = -1 \), \( x = 0 \) or \( x = 1 \). In the three cases, \( x^3 = -1 = x \), \( x^3 = 0 = x \) and \( x^3 = 1 = x \).
 
 This proves the equivalence.
 
-Both directions are written, and the citation in line 3 is visible. The two splits of \( (\Leftarrow) \) are merged into "in the three cases"; the disjunction split is the hypothesis itself, and the closing lines 12 and 13 are silent.
+Both directions are written, and the citation in line 3 is visible. The two splits of \( (\impby) \) are merged into "in the three cases"; the disjunction split is the hypothesis itself, and the closing lines 12 and 13 are silent.
 :::
 
 ::: {#exr-writing-proofs-b2}

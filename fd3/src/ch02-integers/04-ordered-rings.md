@@ -89,7 +89,7 @@ For \( x, y \in \nZ \), define \( x < y \) to mean \( y - x \in P_{\nZ} \).
 
 **Well-definedness.** By @thm-well-defined-on-classes (c), with \( X = \nN \times \nN \), it suffices that \( (a, b) \sim (a', b') \) and \( b < a \) imply \( b' < a' \). Write \( a = b + k \) with \( k \ne 0 \) (@prp-omega-order-arithmetic (a)). Then \( a + b' = b + a' \) reads \( (b' + k) + b = a' + b \) (@thm-omega-arithmetic-laws (b), (c)), and canceling \( b \) (@prp-omega-order-arithmetic (b)) gives \( a' = b' + k \), so \( b' < a' \). Hence, for **every** pair,
 \[
-[(a, b)] \in P_{\nZ} \iff b < a .
+[(a, b)] \in P_{\nZ} \eqv b < a .
 \]
 So "positive" may be tested on any representative, as Section 2.1's warning required.
 
@@ -122,7 +122,7 @@ By @prp-order-from-positives it is enough to check (P1) and (P2) for \( P_{\nZ} 
 :::
 
 ::: {.proof}
-By @thm-integers-commutative-ring, \( \nZ \) is a commutative ring. We check (P1) and (P2) of @prp-order-from-positives for \( P = P_{\nZ} \), using the criterion \( [(a, b)] \in P_{\nZ} \iff b < a \).
+By @thm-integers-commutative-ring, \( \nZ \) is a commutative ring. We check (P1) and (P2) of @prp-order-from-positives for \( P = P_{\nZ} \), using the criterion \( [(a, b)] \in P_{\nZ} \eqv b < a \).
 
 (P1), sums. Let \( x = [(a, b)] \) and \( y = [(c, d)] \) with \( b < a \) and \( d < c \). Then \( x + y = [(a + c, b + d)] \), and
 \[
@@ -215,7 +215,7 @@ Part (d) is (c) with \( -c \) in place of \( c \); (e) and (f) apply (O4) to whi
 
 (f) Contrapositive: let \( a, b \ne 0 \). By (O1) and (a), some \( a' \in \{ a, -a \} \) and \( b' \in \{ b, -b \} \) are positive, so \( a'b' > 0 \) by (O4). By @prp-ring-algebra (c), \( a'b' \) is \( ab \) or \( -(ab) \); if \( ab = 0 \), both are \( 0 \), against (O1). So \( ab \ne 0 \).
 
-(g) Let \( a, b \ge 0 \). (\( \Rightarrow \)) If \( a < b \), then \( b > 0 \) by (i), and (c) gives \( ab < b^2 \). Also \( a^2 \le ab \): by (c) if \( a > 0 \), and by @prp-ring-algebra (b) if \( a = 0 \). So \( a^2 < b^2 \) by (i). (\( \Leftarrow \)) If \( a^2 < b^2 \) but not \( a < b \), then \( b = a \) or \( b < a \) by (O1), giving \( a^2 = b^2 \) or, by (\( \Rightarrow \)), \( b^2 < a^2 \); both contradict (O1).
+(g) Let \( a, b \ge 0 \). (\( \imp \)) If \( a < b \), then \( b > 0 \) by (i), and (c) gives \( ab < b^2 \). Also \( a^2 \le ab \): by (c) if \( a > 0 \), and by @prp-ring-algebra (b) if \( a = 0 \). So \( a^2 < b^2 \) by (i). (\( \impby \)) If \( a^2 < b^2 \) but not \( a < b \), then \( b = a \) or \( b < a \) by (O1), giving \( a^2 = b^2 \) or, by (\( \imp \)), \( b^2 < a^2 \); both contradict (O1).
 
 (h) Fix \( m \in \nN \). We prove the sum law by @thm-omega-induction (b) on \( k \), for \( P(k) \): "\( (m + k) \cdot a = m \cdot a + k \cdot a \)". The base case is \( (m + 0) \cdot a = m \cdot a + 0 \cdot a \), by @def-omega-arithmetic (a), (F3) and \( 0 \cdot a = 0 \). For the step, \( P(k) \) gives \( (m + (k + 1)) \cdot a = (m + k) \cdot a + a = (m \cdot a + k \cdot a) + a = m \cdot a + (k + 1) \cdot a \), by associativity in \( \nN \) (@thm-omega-arithmetic-laws (c)) with the definition of multiples, \( P(k) \), and (F2) with the definition of multiples again.
 

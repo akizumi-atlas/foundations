@@ -8,7 +8,7 @@ Two fields are in play throughout, so every proof here keeps \( \iota_F \) and \
 
 Suppose \( \varphi \colon F \to L \) is an order-preserving field map (@def-cof-order-preserving-map). By @prp-cof-map-fixes-rationals it fixes the rationals, \( \varphi(\iota_F(q)) = \iota_L(q) \), and it preserves and reflects order. So for \( q \in \nQ \) and \( x \in F \),
 \[
-\iota_F(q) < x \iff \varphi\bigl(\iota_F(q)\bigr) < \varphi(x) \iff \iota_L(q) < \varphi(x) .
+\iota_F(q) < x \eqv \varphi\bigl(\iota_F(q)\bigr) < \varphi(x) \eqv \iota_L(q) < \varphi(x) .
 \]
 In the notation of Section 6.1: \( \nQ_L(\varphi(x)) = \nQ_F(x) \). *The image of \( x \) has exactly the rationals below it that \( x \) has.*
 
@@ -35,7 +35,7 @@ Let \( F \) be an Archimedean ordered field, \( a, b \in F \) and \( q \in \nQ \
 \[
 \iota_F(r) < a \qquad \text{and} \qquad \iota_F(q - r) < b .
 \]
-In other words, \( q \in \nQ_F(a + b) \iff \exists r \in \nQ \ \bigl( r \in \nQ_F(a) \wedge q - r \in \nQ_F(b) \bigr) \).
+In other words, \( q \in \nQ_F(a + b) \eqv \exists r \in \nQ \ \bigl( r \in \nQ_F(a) \wedge q - r \in \nQ_F(b) \bigr) \).
 :::
 
 ::: {.idea}
@@ -45,9 +45,9 @@ One direction is addition of inequalities. For the other, split \( q \) as \( r 
 ::: {.proof}
 We write \( q \) for \( \iota_F(q) \); since \( \iota_F \) preserves sums, it preserves differences, so \( \iota_F(q - r) = q - r \) in \( F \).
 
-\( (\Leftarrow) \) If \( r < a \) and \( q - r < b \), then \( q = r + (q - r) < a + b \) by @prp-ordered-ring-rules (b).
+\( (\impby) \) If \( r < a \) and \( q - r < b \), then \( q = r + (q - r) < a + b \) by @prp-ordered-ring-rules (b).
 
-\( (\Rightarrow) \) Let \( q < a + b \). Then \( q - b < a \) (@prp-ordered-ring-rules (a)). By @thm-rationals-dense-ordered-field there is \( r \in \nQ \) with \( q - b < r < a \). Then \( r < a \), and \( q - r < b \) by the same rule.
+\( (\imp) \) Let \( q < a + b \). Then \( q - b < a \) (@prp-ordered-ring-rules (a)). By @thm-rationals-dense-ordered-field there is \( r \in \nQ \) with \( q - b < r < a \). Then \( r < a \), and \( q - r < b \) by the same rule.
 :::
 
 For products the same idea works for positive elements and positive rationals, with \( q/r \) in place of \( q - r \).
@@ -74,9 +74,9 @@ We write \( q \) for \( \iota_F(q) \); since \( \iota_F \) preserves products an
 
 If \( q \le 0 \), then \( q \le 0 < ab \) by (O4). Let \( q > 0 \).
 
-\( (\Leftarrow) \) Let \( r > 0 \) with \( r < a \) and \( q/r < b \). Since \( q/r > 0 \) (@prp-reciprocal-order (a), (O4)), @prp-ordered-ring-rules (c) gives \( q = r \cdot (q/r) < a \cdot (q/r) \); since \( a > 0 \), it gives \( a \cdot (q/r) < ab \). So \( q < ab \).
+\( (\impby) \) Let \( r > 0 \) with \( r < a \) and \( q/r < b \). Since \( q/r > 0 \) (@prp-reciprocal-order (a), (O4)), @prp-ordered-ring-rules (c) gives \( q = r \cdot (q/r) < a \cdot (q/r) \); since \( a > 0 \), it gives \( a \cdot (q/r) < ab \). So \( q < ab \).
 
-\( (\Rightarrow) \) Let \( q < ab \). Multiplying by \( b^{-1} > 0 \) (by the same two rules) gives \( q/b < a \), and \( q/b > 0 \) by (O4). By @thm-rationals-dense-ordered-field there is \( r \in \nQ \) with \( q/b < r < a \). Then \( r > q/b > 0 \), so \( r > 0 \) in \( \nQ \), since \( \iota_F \) reflects order. Multiplying \( q/b < r \) by \( b > 0 \) gives \( q < rb \), and multiplying by \( r^{-1} > 0 \) gives \( q/r < b \).
+\( (\imp) \) Let \( q < ab \). Multiplying by \( b^{-1} > 0 \) (by the same two rules) gives \( q/b < a \), and \( q/b > 0 \) by (O4). By @thm-rationals-dense-ordered-field there is \( r \in \nQ \) with \( q/b < r < a \). Then \( r > q/b > 0 \), so \( r > 0 \) in \( \nQ \), since \( \iota_F \) reflects order. Multiplying \( q/b < r \) by \( b > 0 \) gives \( q < rb \), and multiplying by \( r^{-1} > 0 \) gives \( q/r < b \).
 :::
 :::
 
@@ -136,10 +136,10 @@ By @lem-cof-rationals-separate in \( L \), \( \varphi(\iota_F(r)) = \iota_L(r) \
 \[
 \begin{aligned}
 q \in \nQ_L\bigl(\varphi(x + y)\bigr)
-&\iff q \in \nQ_F(x + y) \\
-&\iff \exists r \in \nQ \ \bigl( r \in \nQ_F(x) \wedge q - r \in \nQ_F(y) \bigr) \\
-&\iff \exists r \in \nQ \ \bigl( r \in \nQ_L(\varphi(x)) \wedge q - r \in \nQ_L(\varphi(y)) \bigr) \\
-&\iff q \in \nQ_L\bigl(\varphi(x) + \varphi(y)\bigr) ,
+&\eqv q \in \nQ_F(x + y) \\
+&\eqv \exists r \in \nQ \ \bigl( r \in \nQ_F(x) \wedge q - r \in \nQ_F(y) \bigr) \\
+&\eqv \exists r \in \nQ \ \bigl( r \in \nQ_L(\varphi(x)) \wedge q - r \in \nQ_L(\varphi(y)) \bigr) \\
+&\eqv q \in \nQ_L\bigl(\varphi(x) + \varphi(y)\bigr) ,
 \end{aligned}
 \]
 by \( (\star) \), @lem-cof-below-sum in \( F \), \( (\star) \) twice, and @lem-cof-below-sum in \( L \). By @lem-cof-rationals-separate in \( L \), \( \varphi(x + y) = \varphi(x) + \varphi(y) \).
@@ -148,10 +148,10 @@ by \( (\star) \), @lem-cof-below-sum in \( F \), \( (\star) \) twice, and @lem-c
 \[
 \begin{aligned}
 q \in \nQ_L\bigl(\varphi(xy)\bigr)
-&\iff q \in \nQ_F(xy) \\
-&\iff \exists r \in \nQ_{>0} \ \bigl( r \in \nQ_F(x) \wedge q/r \in \nQ_F(y) \bigr) \\
-&\iff \exists r \in \nQ_{>0} \ \bigl( r \in \nQ_L(\varphi(x)) \wedge q/r \in \nQ_L(\varphi(y)) \bigr) \\
-&\iff q \in \nQ_L\bigl(\varphi(x)\varphi(y)\bigr) ,
+&\eqv q \in \nQ_F(xy) \\
+&\eqv \exists r \in \nQ_{>0} \ \bigl( r \in \nQ_F(x) \wedge q/r \in \nQ_F(y) \bigr) \\
+&\eqv \exists r \in \nQ_{>0} \ \bigl( r \in \nQ_L(\varphi(x)) \wedge q/r \in \nQ_L(\varphi(y)) \bigr) \\
+&\eqv q \in \nQ_L\bigl(\varphi(x)\varphi(y)\bigr) ,
 \end{aligned}
 \]
 by \( (\star) \), @lem-cof-below-product in \( F \), \( (\star) \) twice, and @lem-cof-below-product in \( L \) (with \( \varphi(x), \varphi(y) > 0 \)). By @lem-cof-rationals-separate in \( L \), \( \varphi(xy) = \varphi(x)\varphi(y) \) for \( x, y > 0 \).
@@ -233,9 +233,9 @@ Write \( q \) for \( \iota_F(q) \). Since \( \iota_F \) preserves products, \( \
 
 If \( q \le 0 \), then \( q \le 0 < ab \) by (O4).
 
-Let \( q > 0 \). \( (\Leftarrow) \) Let \( r > 0 \), \( r < a \), \( q/r < b \). Then \( q/r > 0 \) (@prp-reciprocal-order (a), (O4)), so @prp-ordered-ring-rules (c) gives \( q = r(q/r) < a(q/r) \), and, as \( a > 0 \), \( a(q/r) < ab \). Hence \( q < ab \).
+Let \( q > 0 \). \( (\impby) \) Let \( r > 0 \), \( r < a \), \( q/r < b \). Then \( q/r > 0 \) (@prp-reciprocal-order (a), (O4)), so @prp-ordered-ring-rules (c) gives \( q = r(q/r) < a(q/r) \), and, as \( a > 0 \), \( a(q/r) < ab \). Hence \( q < ab \).
 
-\( (\Rightarrow) \) Let \( q < ab \). Since \( b^{-1} > 0 \), @prp-ordered-ring-rules (c) gives \( q/b < a \), and \( q/b > 0 \). By @thm-rationals-dense-ordered-field there is \( r \in \nQ \) with \( q/b < \iota_F(r) < a \). Then \( \iota_F(r) > 0 = \iota_F(0) \), so \( r > 0 \) since \( \iota_F \) reflects order. From \( q/b < r \) and \( b > 0 \), \( q < rb \); multiplying by \( r^{-1} > 0 \), \( q/r < b \). This \( r \) is as required.
+\( (\imp) \) Let \( q < ab \). Since \( b^{-1} > 0 \), @prp-ordered-ring-rules (c) gives \( q/b < a \), and \( q/b > 0 \). By @thm-rationals-dense-ordered-field there is \( r \in \nQ \) with \( q/b < \iota_F(r) < a \). Then \( \iota_F(r) > 0 = \iota_F(0) \), so \( r > 0 \) since \( \iota_F \) reflects order. From \( q/b < r \) and \( b > 0 \), \( q < rb \); multiplying by \( r^{-1} > 0 \), \( q/r < b \). This \( r \) is as required.
 :::
 
 ::: {#exr-measuring-by-rationals-b2}
@@ -245,7 +245,7 @@ Let \( F \) be a complete ordered field and \( a \in F \) with \( a > 0 \). Let 
 
 ::: {.enumerate options="label=(\arabic*)"}
 1. \( S \) is non-empty (\( 0 \in S \)) and bounded above by \( 1 + a \): if \( y > 1 + a \), then \( y > 1 \), so \( y^3 > y > a \). Let \( s \coloneqq \sup S \). Then \( s > 0 \), since \( m \coloneqq \min\{1, a/2\} \) has \( 0 < m \le 1 \), so \( m^3 \le m \le a/2 < a \), and \( m \in S \).
-2. For \( y, z \in F \), \( z^3 - y^3 = (z - y)(z^2 + zy + y^2) \) and \( z^2 + zy + y^2 = (z + y/2)^2 + (3/4)y^2 \), which is \( > 0 \) unless \( y = z = 0 \) (if \( y \ne 0 \), then \( (3/4)y^2 > 0 \) by @prp-ordered-ring-rules (e), (c) and the square is \( \ge 0 \), so the sum is positive by (b); if \( y = 0 \) and \( z \ne 0 \), the expression is \( z^2 > 0 \) by (e)). Hence \( y < z \iff y^3 < z^3 \), for all \( y, z \in F \).
+2. For \( y, z \in F \), \( z^3 - y^3 = (z - y)(z^2 + zy + y^2) \) and \( z^2 + zy + y^2 = (z + y/2)^2 + (3/4)y^2 \), which is \( > 0 \) unless \( y = z = 0 \) (if \( y \ne 0 \), then \( (3/4)y^2 > 0 \) by @prp-ordered-ring-rules (e), (c) and the square is \( \ge 0 \), so the sum is positive by (b); if \( y = 0 \) and \( z \ne 0 \), the expression is \( z^2 > 0 \) by (e)). Hence \( y < z \eqv y^3 < z^3 \), for all \( y, z \in F \).
 3. The case \( s^3 < a \) is impossible. Let \( h \coloneqq \min\{1, (a - s^3)/(2(3s^2 + 3s + 1))\} > 0 \). Since \( 0 < h \le 1 \) and \( s \ge 0 \), \( (s + h)^3 = s^3 + 3s^2h + 3sh^2 + h^3 \le s^3 + h(3s^2 + 3s + 1) \le s^3 + (a - s^3)/2 < a \), so \( s + h \in S \), against \( s \) being an upper bound.
 4. The case \( s^3 > a \) is impossible. *Name the move, then complete it.*
 5. Hence \( s^3 = a \).
@@ -291,7 +291,7 @@ By @prp-cof-map-fixes-rationals, \( \chi_i(\iota_F(q)) = \iota_L(q) \) for \( i 
 ::: {.solution}
 Let \( x \in F \) and \( i \in \{1, 2\} \). By @prp-cof-map-fixes-rationals (which needs no order hypothesis), \( \chi_i(\iota_F(q)) = \iota_L(q) \) for every \( q \in \nQ \). Since \( \chi_i \) is strictly increasing and reflects order (the remark after @def-cof-order-preserving-map),
 \[
-\iota_F(q) < x \iff \chi_i\bigl(\iota_F(q)\bigr) < \chi_i(x) \iff \iota_L(q) < \chi_i(x) .
+\iota_F(q) < x \eqv \chi_i\bigl(\iota_F(q)\bigr) < \chi_i(x) \eqv \iota_L(q) < \chi_i(x) .
 \]
 So \( \nQ_L(\chi_1(x)) = \nQ_F(x) = \nQ_L(\chi_2(x)) \). Since \( L \) is Archimedean, @lem-cof-rationals-separate gives \( \chi_1(x) = \chi_2(x) \). As \( x \) was arbitrary, \( \chi_1 = \chi_2 \). (This is Step 7 of @thm-cof-embedding-into-complete with \( \chi_2 \) in place of \( \varphi \); completeness of \( L \) is not needed, and neither is the Archimedean property of \( F \).)
 
@@ -299,7 +299,7 @@ So \( \nQ_L(\chi_1(x)) = \nQ_F(x) = \nQ_L(\chi_2(x)) \). Since \( L \) is Archim
 
 **Marking scheme.** (10 points)
 - 2: each \( \chi_i \) fixes \( \nQ \), with the reason (@prp-cof-map-fixes-rationals, or directly: induction for \( \nN \), then negatives and quotients).
-- 3: links the rationals below \( x \) to those below \( \chi_i(x) \), using that \( \chi_i \) fixes \( \nQ \) and reflects order. Either gives the full equivalence \( \iota_F(q) < x \iff \iota_L(q) < \chi_i(x) \), or, for the squeeze route of the next item, applies reflection by \( \chi_1 \) and \( \chi_2 \) to a rational strictly between \( \chi_1(x) \) and \( \chi_2(x) \).
+- 3: links the rationals below \( x \) to those below \( \chi_i(x) \), using that \( \chi_i \) fixes \( \nQ \) and reflects order. Either gives the full equivalence \( \iota_F(q) < x \eqv \iota_L(q) < \chi_i(x) \), or, for the squeeze route of the next item, applies reflection by \( \chi_1 \) and \( \chi_2 \) to a rational strictly between \( \chi_1(x) \) and \( \chi_2(x) \).
 - 3: concludes \( \chi_1(x) = \chi_2(x) \) by rationals separating, or by a rational strictly between the two, invoking the Archimedean property **of \( L \)**.
 - 2: states the conclusion for every \( x \in F \).
 Fatal errors (0 for the step): using density in \( L \) without a hypothesis that gives it; assuming \( \chi_i \) surjective.

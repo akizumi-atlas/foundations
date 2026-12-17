@@ -71,7 +71,7 @@ The raw material is every sequence that behaves as if it had a limit.
 \[
 \begin{aligned}
 &\forall \varepsilon \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall m \in \nN \ \ \forall n \in \nN \\
-&\qquad \bigl( (m \ge N \wedge n \ge N) \Rightarrow \abs{a_m - a_n} < \varepsilon \bigr) .
+&\qquad \bigl( (m \ge N \wedge n \ge N) \imp \abs{a_m - a_n} < \varepsilon \bigr) .
 \end{aligned}
 \]
 A sequence \( a \) of rationals is **null** if \( a_n \to 0 \) in \( \nQ \) (@def-null-sequence-ordered-field, \( F = \nQ \)).
@@ -103,7 +103,7 @@ The Newton sequence and the truncations should name one number, yet they share n
 
 For \( a, b \in \sC \), we write \( a \sim b \), and say that \( a \) is **equivalent** to \( b \), if the sequence \( a - b = (a_n - b_n)_n \) is null. In symbols, \( a \sim b \) means
 \[
-\forall \varepsilon \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ \bigl( n \ge N \Rightarrow \abs{a_n - b_n} < \varepsilon \bigr) .
+\forall \varepsilon \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ \bigl( n \ge N \imp \abs{a_n - b_n} < \varepsilon \bigr) .
 \]
 :::
 

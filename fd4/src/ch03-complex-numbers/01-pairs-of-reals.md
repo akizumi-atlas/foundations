@@ -37,7 +37,7 @@ In words: addition is coordinate by coordinate, as for points of the plane. Mult
 
 There is nothing to check for well-definedness: a pair determines its coordinates, by the characteristic property of ordered pairs (@fd2:def-ordered-pair),
 \[
-(a, b) = (c, d) \iff a = c \text{ and } b = d .
+(a, b) = (c, d) \eqv a = c \text{ and } b = d .
 \]
 In the language of the definition: two complex numbers \( z \) and \( w \) are equal **if and only if** \( \operatorname{Re} z = \operatorname{Re} w \) **and** \( \operatorname{Im} z = \operatorname{Im} w \). So one equation between complex numbers is two equations between real numbers. This is the first named move of the chapter, **compare real and imaginary parts**, and the proofs of @prp-reals-embed-complex and @prp-complex-arithmetic-laws below rest on it.
 
@@ -89,7 +89,7 @@ With this convention the proposition reads
 \]
 So the notation \( a + bi \) is honest: it is a computation with the definitions, not a new symbol. Comparing real and imaginary parts now reads: for \( a, b, c, d \in \nR \),
 \[
-a + bi = c + di \iff a = c \text{ and } b = d .
+a + bi = c + di \eqv a = c \text{ and } b = d .
 \]
 For \( z = a + bi \) with \( a, b \in \nR \) we have \( \operatorname{Re} z = a \) and \( \operatorname{Im} z = b \). A real number \( a = a + 0i \) is a complex number whose imaginary part is \( 0 \), and \( 0 = 0 + 0i \) is the only complex number with both parts \( 0 \). The point \( i = 0 + 1i \) has real part \( 0 \) and imaginary part \( 1 \).
 
@@ -310,9 +310,9 @@ First, for any real \( t \),
 \]
 If \( a^2 \ne b^2 \), then \( a^2 - b^2 \ne 0 \) has an inverse in \( \nR \), and \( t \coloneqq (a^2 - b^2)^{-1} \) gives \( (1, 0) \).
 
-\( (\Leftarrow) \) Let \( (a, b) \ne (0, 0) \) with \( a^2 = b^2 \). Then \( (a - b)(a + b) = a^2 - b^2 = 0 \), so \( b = a \) or \( b = -a \) (@fd3:lem-field-fraction-rules (d) in \( \nR \)). If \( b = a \), then \( (a, a) * (1, -1) = (a - a, \; -a + a) = (0, 0) \); if \( b = -a \), then \( (a, -a) * (1, 1) = (a - a, \; a - a) = (0, 0) \). In both cases the second factor is non-zero, so \( (a, b) \) is a zero divisor. Such an element also has no inverse: \( (a, a) * (c, d) = \bigl(a(c + d), \; a(c + d)\bigr) \) has equal coordinates and \( (a, -a) * (c, d) = \bigl(a(c - d), \; -a(c - d)\bigr) \) has opposite coordinates, while \( (1, 0) \) has neither, since \( 1 \ne 0 \) and \( 1 \ne -0 = 0 \).
+\( (\impby) \) Let \( (a, b) \ne (0, 0) \) with \( a^2 = b^2 \). Then \( (a - b)(a + b) = a^2 - b^2 = 0 \), so \( b = a \) or \( b = -a \) (@fd3:lem-field-fraction-rules (d) in \( \nR \)). If \( b = a \), then \( (a, a) * (1, -1) = (a - a, \; -a + a) = (0, 0) \); if \( b = -a \), then \( (a, -a) * (1, 1) = (a - a, \; a - a) = (0, 0) \). In both cases the second factor is non-zero, so \( (a, b) \) is a zero divisor. Such an element also has no inverse: \( (a, a) * (c, d) = \bigl(a(c + d), \; a(c + d)\bigr) \) has equal coordinates and \( (a, -a) * (c, d) = \bigl(a(c - d), \; -a(c - d)\bigr) \) has opposite coordinates, while \( (1, 0) \) has neither, since \( 1 \ne 0 \) and \( 1 \ne -0 = 0 \).
 
-\( (\Rightarrow) \) We prove the contrapositive (@fd1:prp-contrapositive). Let \( a^2 \ne b^2 \), and suppose \( (a, b) * (c, d) = (0, 0) \), that is, \( ac + bd = 0 \) and \( ad + bc = 0 \). Multiply the first equation by \( a \) and the second by \( b \), and subtract: \( a^2 c + abd - abd - b^2 c = 0 \), that is, \( (a^2 - b^2) c = 0 \). Multiply the first by \( b \) and the second by \( a \), and subtract: \( (b^2 - a^2) d = 0 \). Since \( a^2 - b^2 \ne 0 \) and \( \nR \) has no zero divisors, \( c = 0 \) and \( d = 0 \). So the only \( q \) with \( (a, b) * q = (0, 0) \) is \( q = (0, 0) \), and \( (a, b) \) is not a zero divisor. No associativity of \( * \) was needed.
+\( (\imp) \) We prove the contrapositive (@fd1:prp-contrapositive). Let \( a^2 \ne b^2 \), and suppose \( (a, b) * (c, d) = (0, 0) \), that is, \( ac + bd = 0 \) and \( ad + bc = 0 \). Multiply the first equation by \( a \) and the second by \( b \), and subtract: \( a^2 c + abd - abd - b^2 c = 0 \), that is, \( (a^2 - b^2) c = 0 \). Multiply the first by \( b \) and the second by \( a \), and subtract: \( (b^2 - a^2) d = 0 \). Since \( a^2 - b^2 \ne 0 \) and \( \nR \) has no zero divisors, \( c = 0 \) and \( d = 0 \). So the only \( q \) with \( (a, b) * q = (0, 0) \) is \( q = (0, 0) \), and \( (a, b) \) is not a zero divisor. No associativity of \( * \) was needed.
 
 For example, \( (1, 1) \) is a zero divisor, as in the text, and \( (2, 1) \) is not: \( (2, 1) * (2/3, -1/3) = (4/3 - 1/3, \; -2/3 + 2/3) = (1, 0) \).
 :::

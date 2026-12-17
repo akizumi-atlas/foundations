@@ -16,8 +16,8 @@ Section 3.3 found a gap in \( \nQ \) without any sequence: the set \( A = \{ x \
 An ordered field \( F \) is **complete** if **every non-empty** subset \( A \subseteq F \) that is **bounded above** in \( (F, \le) \) (@fd2:def-order-bounds) has a supremum in \( F \) (@fd2:def-order-supremum). In symbols, writing \( \mathrm{ub}(u) \) for \( \forall a \in A \ \ a \le u \),
 \[
 \begin{aligned}
-&\forall A \subseteq F \ \ \bigl( (A \ne \emptyset \wedge \exists u \in F \ \mathrm{ub}(u)) \Rightarrow \\
-&\qquad \exists s \in F \ \bigl( \mathrm{ub}(s) \wedge \forall u \in F \ (\mathrm{ub}(u) \Rightarrow s \le u) \bigr) \bigr) .
+&\forall A \subseteq F \ \ \bigl( (A \ne \emptyset \wedge \exists u \in F \ \mathrm{ub}(u)) \imp \\
+&\qquad \exists s \in F \ \bigl( \mathrm{ub}(s) \wedge \forall u \in F \ (\mathrm{ub}(u) \imp s \le u) \bigr) \bigr) .
 \end{aligned}
 \]
 An ordered field in which every Cauchy sequence (@def-cauchy-sequence-ordered-field) converges is called **Cauchy-complete**.
@@ -194,13 +194,13 @@ Let \( A \) and \( (l_k, u_k) \) be as in the Quick check, and let \( r \) be th
 ::: {.solution}
 Recall \( r > 0 \) and \( r^2 = 2 \) (@exm-sqrt2-class).
 
-\( (\Leftarrow) \) Let \( c \ge r \), and suppose some \( q \in A \) has \( q > c \). Then \( q > r > 0 \), so \( q^2 > r^2 = 2 \) (@prp-ordered-ring-rules (g) in \( \nR \)), against \( q^2 < 2 \). So \( c \) is an upper bound.
+\( (\impby) \) Let \( c \ge r \), and suppose some \( q \in A \) has \( q > c \). Then \( q > r > 0 \), so \( q^2 > r^2 = 2 \) (@prp-ordered-ring-rules (g) in \( \nR \)), against \( q^2 < 2 \). So \( c \) is an upper bound.
 
-\( (\Rightarrow) \) Let \( 0 \le c < r \). By @thm-constructed-rationals-dense there is \( q \in \nQ \) with \( c < q < r \). Then \( 0 < q < r \) gives \( q^2 < r^2 = 2 \), so \( q \in A \), and \( q > c \): \( c \) is not an upper bound.
+\( (\imp) \) Let \( 0 \le c < r \). By @thm-constructed-rationals-dense there is \( q \in \nQ \) with \( c < q < r \). Then \( 0 < q < r \) gives \( q^2 < r^2 = 2 \), so \( q \in A \), and \( q > c \): \( c \) is not an upper bound.
 
 Every end is \( \ge 0 \): \( l_0 = 0 \), the left ends never decrease, and \( u_k > l_k \). So (I1) and (I2) read \( r \le u_k \) and \( l_k < r \).
 
-By Steps 3–5 of the proof of @thm-reals-complete-ordered-field, which apply to this start by the remark after the proof, \( [(u_k)] = \sup A \). And \( r = \sup A \): it is an upper bound, by the \( (\Leftarrow) \) argument with \( c \) replaced by \( r \); and if \( t < r \), density gives \( q \in \nQ \) with \( \max\{t, 0\} < q < r \), so \( q \in A \) and \( q > t \), and \( t \) is not an upper bound. A set has at most one supremum, so \( [(u_k)] = r \).
+By Steps 3–5 of the proof of @thm-reals-complete-ordered-field, which apply to this start by the remark after the proof, \( [(u_k)] = \sup A \). And \( r = \sup A \): it is an upper bound, by the \( (\impby) \) argument with \( c \) replaced by \( r \); and if \( t < r \), density gives \( q \in \nQ \) with \( \max\{t, 0\} < q < r \), so \( q \in A \) and \( q > t \), and \( t \) is not an upper bound. A set has at most one supremum, so \( [(u_k)] = r \).
 :::
 
 So the bisection and the Newton sequence, two unrelated Cauchy sequences of rationals, name one real number, as the truncations did in Section 5.1.
@@ -485,9 +485,9 @@ S_k(s) - S_k(t) &= \frac{2}{3^{j+1}} + \bigl( S_k(s) - S_j(s) \bigr) - \bigl( S_
 \]
 So \( S(s) - S(t) \) is eventually \( \ge \delta \coloneqq 1/3^{j+1} \in \nQ_{>0} \): it is positive (@def-positive-cauchy-sequence), so \( [S(t)] < [S(s)] \) (@def-reals-order, @def-reals-operations), and in particular \( [S(s)] \ne [S(t)] \). The map \( \Phi \colon s \mapsto [(S_k(s))_k] \) is injective.
 
-*(iv) Uncountable.* If \( \nR \) were countable, there would be an injection \( g \colon \nR \to \nN \) (@fd2:thm-countable-characterizations, (i) \( \Rightarrow \) (ii)). Then \( g \circ \Phi \colon \{0, 1\}^{\nN} \to \nN \) would be injective (@fd2:thm-composition-injective-surjective (a)), so \( \{0, 1\}^{\nN} \) would be countable ((ii) \( \Rightarrow \) (i)), against @fd2:thm-binary-sequences-uncountable.
+*(iv) Uncountable.* If \( \nR \) were countable, there would be an injection \( g \colon \nR \to \nN \) (@fd2:thm-countable-characterizations, (i) \( \imp \) (ii)). Then \( g \circ \Phi \colon \{0, 1\}^{\nN} \to \nN \) would be injective (@fd2:thm-composition-injective-surjective (a)), so \( \{0, 1\}^{\nN} \) would be countable ((ii) \( \imp \) (i)), against @fd2:thm-binary-sequences-uncountable.
 
-The method is that of *Sets and Functions*, Chapter 4: an injection from a set known to be uncountable. (The route through @fd2:prp-card-le-surjection is not taken: its (\( \Leftarrow \)) direction uses choice.)
+The method is that of *Sets and Functions*, Chapter 4: an injection from a set known to be uncountable. (The route through @fd2:prp-card-le-surjection is not taken: its (\( \impby \)) direction uses choice.)
 :::
 
 ::: {#exr-the-least-upper-bound-property-r4}

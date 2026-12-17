@@ -70,11 +70,11 @@ Each of these floors was found the same way: name a candidate integer and verify
 **How it goes.** To show \( \floor{A} = m \) for a real expression \( A \), use one of two forms.
 
 - *First form.* Check that \( m \) is an integer and that \( m \le A < m + 1 \). Uniqueness in @def-floor-ceiling does the rest.
-- *Second form.* Check that \( m \) is an integer and that **every** \( j \in \nZ \) satisfies \( j \le A \iff j \le m \). This form rests on rule (g) of @prp-floor-rules, which turns \( j \le A \) into a statement about \( \floor{A} \).
+- *Second form.* Check that \( m \) is an integer and that **every** \( j \in \nZ \) satisfies \( j \le A \eqv j \le m \). This form rests on rule (g) of @prp-floor-rules, which turns \( j \le A \) into a statement about \( \floor{A} \).
 
 | We know | We want |
 |---|---|
-| an expression \( A \); a candidate integer \( m \) | \( m \le A < m + 1 \) (first form), or \( \forall j \in \nZ \colon j \le A \iff j \le m \) (second form) |
+| an expression \( A \); a candidate integer \( m \) | \( m \le A < m + 1 \) (first form), or \( \forall j \in \nZ \colon j \le A \eqv j \le m \) (second form) |
 
 **When to use it.** Every identity with a floor on one side. The first form suits a candidate given by a formula; the second suits an \( A \) built from floors and divisions, where each step of the argument is an equivalence.
 
@@ -95,7 +95,7 @@ Let \( x, y \in \nR \), \( n \in \nZ \) and \( k \in \nZ_{>0} \).
 4. \( \floor{x} + \floor{y} \le \floor{x + y} \le \floor{x} + \floor{y} + 1 \).
 5. \( \floor{-x} = -\floor{x} \) if \( x \in \nZ \), and \( \floor{-x} = -\floor{x} - 1 \) if \( x \notin \nZ \).
 6. \( \ceil{x} \) is the unique \( m \in \nZ \) with \( m - 1 < x \le m \).
-7. For every \( j \in \nZ \): \( j \le x \iff j \le \floor{x} \).
+7. For every \( j \in \nZ \): \( j \le x \eqv j \le \floor{x} \).
 8. \( \floor{\floor{x}/k} = \floor{x/k} \).
 :::
 :::
@@ -117,7 +117,7 @@ Write \( m \coloneqq \floor{x} \), so \( m \in \nZ \) and \( m \le x < m + 1 \).
 
 (f) Let \( k' \coloneqq \floor{-x} \), so \( k' \le -x < k' + 1 \). Negating gives \( -k' - 1 < x \le -k' \), that is, \( \ceil{x} = -k' \) satisfies \( \ceil{x} - 1 < x \le \ceil{x} \). If also \( m' \in \nZ \) satisfies \( m' - 1 < x \le m' \), then negating gives \( -m' \le -x < -m' + 1 \), so \( -m' = \floor{-x} = k' \) by the definition of the floor, and \( m' = \ceil{x} \).
 
-(g) Let \( j \in \nZ \). \( (\Leftarrow) \) If \( j \le m \), then \( j \le m \le x \). \( (\Rightarrow) \) We prove the contrapositive. If \( j \le m \) fails, then \( m < j \), by totality of the order. Discreteness of \( \nZ \) (@fd3:thm-integers-ordered-ring (c)) then gives \( m + 1 \le j \). Then \( x < m + 1 \le j \), so \( j \le x \) fails.
+(g) Let \( j \in \nZ \). \( (\impby) \) If \( j \le m \), then \( j \le m \le x \). \( (\imp) \) We prove the contrapositive. If \( j \le m \) fails, then \( m < j \), by totality of the order. Discreteness of \( \nZ \) (@fd3:thm-integers-ordered-ring (c)) then gives \( m + 1 \le j \). Then \( x < m + 1 \le j \), so \( j \le x \) fails.
 
 (c) Let \( x \le y \). Then \( \floor{x} \le x \le y \) by (a), and \( \floor{x} \in \nZ \), so (g) for \( y \), with \( j = \floor{x} \), gives \( \floor{x} \le \floor{y} \). Hence the floor is increasing on \( \nR \) (@def-monotone-function).
 
@@ -126,7 +126,7 @@ Write \( m \coloneqq \floor{x} \), so \( m \in \nZ \) and \( m \le x < m + 1 \).
 :::
 :::
 
-Rule (g) justifies the second form of the method. Suppose \( m \in \nZ \) and every \( j \in \nZ \) satisfies \( j \le A \iff j \le m \). By (g), every \( j \in \nZ \) then satisfies \( j \le \floor{A} \iff j \le m \). The choice \( j = m \) gives \( m \le \floor{A} \), and the choice \( j = \floor{A} \) gives \( \floor{A} \le m \). So \( m = \floor{A} \).
+Rule (g) justifies the second form of the method. Suppose \( m \in \nZ \) and every \( j \in \nZ \) satisfies \( j \le A \eqv j \le m \). By (g), every \( j \in \nZ \) then satisfies \( j \le \floor{A} \eqv j \le m \). The choice \( j = m \) gives \( m \le \floor{A} \), and the choice \( j = \floor{A} \) gives \( \floor{A} \le m \). So \( m = \floor{A} \).
 
 Part (h) is the rule behind dividing in stages: \( \floor{\floor{17/3}/2} = \floor{5/2} = 2 = \floor{17/6} \).
 
@@ -150,10 +150,10 @@ Both halves go through. But the lower half is just rule (g) again, and every ste
 \[
 \begin{aligned}
 j \le \frac{\floor{x}}{k}
-&\iff jk \le \floor{x}
-\iff jk \le x \\
-&\iff j \le \frac{x}{k}
-\iff j \le \floor{x/k} ,
+&\eqv jk \le \floor{x}
+\eqv jk \le x \\
+&\eqv j \le \frac{x}{k}
+\eqv j \le \floor{x/k} ,
 \end{aligned}
 \]
 where the second and the last equivalence are (g), applied to \( x \) with the integer \( jk \) and to \( x/k \) with \( j \). So the integer \( \floor{x/k} \) satisfies the second form for \( A = \floor{x}/k \), and \( \floor{\floor{x}/k} = \floor{x/k} \).
@@ -392,11 +392,11 @@ Prove each true statement for all real \( x \), and refute each false one with a
 
 (b) False: for \( x = 0 \), \( \ceil{0} - \floor{0} = 0 \). (For \( x \notin \nZ \) it is true, by @prp-floor-rules (e).)
 
-(c) True, by the second form. Since \( 0 \le x \), \( 0 \le \floor{x} \) by @prp-floor-rules (g), so both square roots exist. First, for \( u, v \ge 0 \): \( u \le \sqrt v \iff u^2 \le v \). Indeed, if \( u \le \sqrt v \), then \( u^2 \le (\sqrt v)^2 = v \) by @lem-reals-nth-root (a) with \( n = 2 \), with equality when \( u = \sqrt v \). If \( u > \sqrt v \), then \( u^2 > v \) by the same part. Now let \( j \in \nZ \). If \( j \ge 0 \),
+(c) True, by the second form. Since \( 0 \le x \), \( 0 \le \floor{x} \) by @prp-floor-rules (g), so both square roots exist. First, for \( u, v \ge 0 \): \( u \le \sqrt v \eqv u^2 \le v \). Indeed, if \( u \le \sqrt v \), then \( u^2 \le (\sqrt v)^2 = v \) by @lem-reals-nth-root (a) with \( n = 2 \), with equality when \( u = \sqrt v \). If \( u > \sqrt v \), then \( u^2 > v \) by the same part. Now let \( j \in \nZ \). If \( j \ge 0 \),
 \[
-j \le \sqrt{\floor{x}} \iff j^2 \le \floor{x} \iff j^2 \le x \iff j \le \sqrt x ,
+j \le \sqrt{\floor{x}} \eqv j^2 \le \floor{x} \eqv j^2 \le x \eqv j \le \sqrt x ,
 \]
-the middle step by @prp-floor-rules (g), since \( j^2 \in \nZ \). If \( j < 0 \), then \( j \) lies below both square roots, which are \( \ge 0 \), so both sides hold. Rule (g) rewrites \( j \le \sqrt x \) as \( j \le \floor{\sqrt x} \). So every \( j \in \nZ \) satisfies \( j \le \sqrt{\floor{x}} \iff j \le \floor{\sqrt x} \), and the second form gives \( \floor{\sqrt{\floor{x}}} = \floor{\sqrt x} \).
+the middle step by @prp-floor-rules (g), since \( j^2 \in \nZ \). If \( j < 0 \), then \( j \) lies below both square roots, which are \( \ge 0 \), so both sides hold. Rule (g) rewrites \( j \le \sqrt x \) as \( j \le \floor{\sqrt x} \). So every \( j \in \nZ \) satisfies \( j \le \sqrt{\floor{x}} \eqv j \le \floor{\sqrt x} \), and the second form gives \( \floor{\sqrt{\floor{x}}} = \floor{\sqrt x} \).
 
 (d) False: for \( x = \tfrac12 \), \( \floor{\tfrac12} + \floor{-\tfrac12} = 0 + (-1) = -1 \). It holds exactly for \( x \in \nZ \), by @prp-floor-rules (e).
 :::
@@ -410,7 +410,7 @@ Let \( N, k \in \nZ_{>0} \). Prove that the number of multiples of \( k \) in \(
 ::: {.solution}
 The multiples of \( k \) are the numbers \( jk \) with \( j \in \nZ \). Since \( k > 0 \), \( jk \ge 1 \) holds exactly when \( j \ge 1 \): for \( j \ge 1 \), \( jk \ge k \ge 1 \), and for \( j \le 0 \), \( jk \le 0 \). Also
 \[
-jk \le N \iff j \le N/k \iff j \le \floor{N/k} .
+jk \le N \eqv j \le N/k \eqv j \le \floor{N/k} .
 \]
 The first step multiplies or divides by \( k > 0 \), which keeps the direction of \( \le \). The second step is rule (g) of @prp-floor-rules. So the multiples of \( k \) in \( \{1, \dots, N\} \) are exactly \( jk \) with \( j \in \{1, \dots, \floor{N/k}\} \); here \( \floor{N/k} \ge 0 \), since \( N/k > 0 \), and the set is empty when \( \floor{N/k} = 0 \). The map \( j \mapsto jk \) from \( \{1, \dots, \floor{N/k}\} \) onto this set is injective, since \( jk = j'k \) and \( k \ne 0 \) give \( j = j' \). So it is a bijection, and the set has \( \floor{N/k} \) elements (@fd2:def-finite). This number of elements is unique (@fd2:cor-finite-size-unique).
 

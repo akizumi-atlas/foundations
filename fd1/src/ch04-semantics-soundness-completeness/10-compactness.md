@@ -353,14 +353,14 @@ Prove the \( \to \) clause of @lem-maximal-consistent (c) in full. Use parts (a)
 :::
 
 ::: {.solution}
-(\( \Rightarrow \)) Let \( \varphi \to \psi \in \Delta \). If \( \varphi \in \Delta \), the two-premise list \( \varphi \to \psi, \ \varphi \) of members of \( \Delta \) derives \( \psi \) by one \( \rulename{{\to}E} \) line, so \( \Delta \vdash \psi \), and \( \psi \in \Delta \) by (a). So either \( \varphi \notin \Delta \) or \( \psi \in \Delta \).
+(\( \imp \)) Let \( \varphi \to \psi \in \Delta \). If \( \varphi \in \Delta \), the two-premise list \( \varphi \to \psi, \ \varphi \) of members of \( \Delta \) derives \( \psi \) by one \( \rulename{{\to}E} \) line, so \( \Delta \vdash \psi \), and \( \psi \in \Delta \) by (a). So either \( \varphi \notin \Delta \) or \( \psi \in \Delta \).
 
-(\( \Leftarrow \)) If \( \varphi \notin \Delta \), then \( \neg\varphi \in \Delta \) by (b), and \( ({\to}1) \), \( \neg\varphi \vdash \varphi \to \psi \), shows \( \Delta \vdash \varphi \to \psi \); so \( \varphi \to \psi \in \Delta \) by (a). If \( \psi \in \Delta \), then \( ({\to}2) \), \( \psi \vdash \varphi \to \psi \), does the same.
+(\( \impby \)) If \( \varphi \notin \Delta \), then \( \neg\varphi \in \Delta \) by (b), and \( ({\to}1) \), \( \neg\varphi \vdash \varphi \to \psi \), shows \( \Delta \vdash \varphi \to \psi \); so \( \varphi \to \psi \in \Delta \) by (a). If \( \psi \in \Delta \), then \( ({\to}2) \), \( \psi \vdash \varphi \to \psi \), does the same.
 
 **What a complete answer needs.** (6 points)
 
-- 3: (\( \Rightarrow \)), with (a) cited.
-- 3: (\( \Leftarrow \)), both cases, with (b) used in the first.
+- 3: (\( \imp \)), with (a) cited.
+- 3: (\( \impby \)), both cases, with (b) used in the first.
 :::
 
 ### C. Going deeper

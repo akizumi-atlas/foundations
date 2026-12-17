@@ -209,9 +209,9 @@ Injectivity compares two elements \( a, b \) with the same image; the kernel loo
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Suppose \( \varphi \) is injective. By @thm-homomorphism-basic-properties (a), \( e_G \in \ker \varphi \). If \( g \in \ker \varphi \), then \( \varphi(g) = e_H = \varphi(e_G) \), so \( g = e_G \) by injectivity. Hence \( \ker \varphi = \{e_G\} \).
+\( (\imp) \) Suppose \( \varphi \) is injective. By @thm-homomorphism-basic-properties (a), \( e_G \in \ker \varphi \). If \( g \in \ker \varphi \), then \( \varphi(g) = e_H = \varphi(e_G) \), so \( g = e_G \) by injectivity. Hence \( \ker \varphi = \{e_G\} \).
 
-\( (\Leftarrow) \) Suppose \( \ker \varphi = \{e_G\} \), and let \( a, b \in G \) with \( \varphi(a) = \varphi(b) \). By the homomorphism property and @thm-homomorphism-basic-properties (b),
+\( (\impby) \) Suppose \( \ker \varphi = \{e_G\} \), and let \( a, b \in G \) with \( \varphi(a) = \varphi(b) \). By the homomorphism property and @thm-homomorphism-basic-properties (b),
 \[
 \varphi(ab^{-1}) = \varphi(a)\varphi(b)^{-1} = \varphi(b)\varphi(b)^{-1} = e_H .
 \]
@@ -302,7 +302,7 @@ In the terms of Chapter 4 (no proof in this chapter rests on this remark): a fie
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. In the proof of \( (\Leftarrow) \) of @prp-homomorphism-injective-iff-kernel-trivial, where is it used that \( \varphi \) is a homomorphism?
+1. In the proof of \( (\impby) \) of @prp-homomorphism-injective-iff-kernel-trivial, where is it used that \( \varphi \) is a homomorphism?
 2. The map \( \nZ \to \nZ/6\nZ \times \nZ/4\nZ \), \( a \mapsto ([a], [a]) \), is a homomorphism of additive groups. Find its kernel.
 3. True or false: a homomorphism \( \varphi \colon G \to H \) sends every subgroup \( K \) of \( G \) onto a subgroup \( \varphi(K) \) of \( H \). Justify your answer.
 4. The map \( x \mapsto x + 1 \) on \( (\nZ, +) \) sends \( 0 \) to \( 1 \). Could it become a homomorphism \( (\nZ,+) \to (\nZ,+) \) if \( 1 \) were declared the identity of the target, keeping its operation \( + \)? Explain.
@@ -421,20 +421,20 @@ Let \( \varphi \colon G \to H \) be a homomorphism and \( a, b \in G \).
 :::
 
 ::: {.solution}
-(a) (i) \( \Rightarrow \) (ii): as in the proof of @prp-homomorphism-injective-iff-kernel-trivial, \( \varphi(ab^{-1}) = \varphi(a)\varphi(b)^{-1} = \varphi(b)\varphi(b)^{-1} = e_H \).
+(a) (i) \( \imp \) (ii): as in the proof of @prp-homomorphism-injective-iff-kernel-trivial, \( \varphi(ab^{-1}) = \varphi(a)\varphi(b)^{-1} = \varphi(b)\varphi(b)^{-1} = e_H \).
 
-(ii) \( \Rightarrow \) (i): if \( \varphi(ab^{-1}) = e_H \), then \( \varphi(a)\varphi(b)^{-1} = e_H \); multiplying on the right by \( \varphi(b) \), \( \varphi(a) = \varphi(b) \).
+(ii) \( \imp \) (i): if \( \varphi(ab^{-1}) = e_H \), then \( \varphi(a)\varphi(b)^{-1} = e_H \); multiplying on the right by \( \varphi(b) \), \( \varphi(a) = \varphi(b) \).
 
-(i) \( \Leftrightarrow \) (iii): the same two arguments with \( a^{-1}b \): \( \varphi(a^{-1}b) = \varphi(a)^{-1}\varphi(b) \) (@thm-homomorphism-basic-properties (b)), which is \( e_H \) exactly when \( \varphi(b) = \varphi(a) \), multiplying on the left by \( \varphi(a) \) or by \( \varphi(a)^{-1} \).
+(i) \( \eqv \) (iii): the same two arguments with \( a^{-1}b \): \( \varphi(a^{-1}b) = \varphi(a)^{-1}\varphi(b) \) (@thm-homomorphism-basic-properties (b)), which is \( e_H \) exactly when \( \varphi(b) = \varphi(a) \), multiplying on the left by \( \varphi(a) \) or by \( \varphi(a)^{-1} \).
 
 (b) \( (\subseteq) \) Let \( b \) lie in the fiber, so \( \varphi(b) = \varphi(a) \). By (a), \( k \coloneqq a^{-1}b \in \ker \varphi \), and \( b = a(a^{-1}b) = ak \). \( (\supseteq) \) If \( k \in \ker \varphi \), then \( \varphi(ak) = \varphi(a)e_H = \varphi(a) \).
 
 (c) The kernel is \( 5\nZ \) (@exm-group-homomorphisms (a)), so by (b) the fiber of \( 7 \) is \( \{ 7 + 5j : j \in \nZ \} = \{ \dots, -3, 2, 7, 12, \dots \} \), the class \( [7] = [2] \) itself. The sets \( \{ ak : k \in \ker \varphi \} \) are the **cosets** of the kernel, which *Groups*, the chapter "Cosets and Lagrange's Theorem", studies for every subgroup.
 
 **Marking scheme.** (10 points)
-- 2: (a) (i) \( \Rightarrow \) (ii), using \( \varphi(b^{-1}) = \varphi(b)^{-1} \), cited.
-- 2: (a) (ii) \( \Rightarrow \) (i), multiplying by \( \varphi(b) \) on the right.
-- 2: (a) (i) \( \Leftrightarrow \) (iii), both directions, by the mirror argument.
+- 2: (a) (i) \( \imp \) (ii), using \( \varphi(b^{-1}) = \varphi(b)^{-1} \), cited.
+- 2: (a) (ii) \( \imp \) (i), multiplying by \( \varphi(b) \) on the right.
+- 2: (a) (i) \( \eqv \) (iii), both directions, by the mirror argument.
 - 2: (b) both inclusions, with \( k \coloneqq a^{-1}b \) for \( (\subseteq) \).
 - 2: (c) kernel \( 5\nZ \), and the fiber \( \{ 7 + 5j : j \in \nZ \} \).
 Fatal errors (0 for the step): (a) "divides" by \( \varphi(b) \), or uses commutativity of \( H \); (b) proves one inclusion and calls it equality.

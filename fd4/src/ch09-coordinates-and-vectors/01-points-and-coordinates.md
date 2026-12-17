@@ -24,7 +24,7 @@ it is the set \( X^n \) of @fd2:def-cartesian-product with \( X = \nR \). The re
 
 In words: a point of \( \nR^n \) is an ordered list of \( n \) real numbers, and nothing more. Two points are equal **if and only if** they agree in **every** place:
 \[
-x = y \iff x_k = y_k \text{ for every } k \in \{1, \dots, n\} .
+x = y \eqv x_k = y_k \text{ for every } k \in \{1, \dots, n\} .
 \]
 *Sets and Functions*, Section 1.4, defined this equality of \( n \)-tuples, just after ordered pairs (@fd2:def-ordered-pair). For \( n = 1 \) it says only that \( x_1 = y_1 \). So one equation between points of \( \nR^n \) is \( n \) equations between real numbers. For \( n = 2 \) the definition gives \( \nR^2 = \nR \times \nR \). This is also the underlying set of the complex numbers: \( \nC \coloneqq \nR^2 \) in @def-complex-numbers. A complex number and a point of the plane are the same object; Section 9.4 compares what the two readings do with it.
 
@@ -165,11 +165,11 @@ Let \( P = [a_1, b_1] \times \dots \times [a_n, b_n] \) and \( Q = [c_1, d_1] \t
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) Let \( x \in P \) and fix \( k \). Then \( c_k \le a_k \le x_k \le b_k \le d_k \), so \( c_k \le x_k \le d_k \) by transitivity. As \( k \) was arbitrary, \( x \in Q \). Hence \( P \subseteq Q \).
+\( (\impby) \) Let \( x \in P \) and fix \( k \). Then \( c_k \le a_k \le x_k \le b_k \le d_k \), so \( c_k \le x_k \le d_k \) by transitivity. As \( k \) was arbitrary, \( x \in Q \). Hence \( P \subseteq Q \).
 
-\( (\Rightarrow) \) Suppose \( P \subseteq Q \). The corner \( a \) lies in \( P \), because \( a_k \le a_k \le b_k \) for every \( k \), so \( a \in Q \): reading coordinate \( k \), \( c_k \le a_k \). Likewise \( b \in P \), so \( b \in Q \) and \( b_k \le d_k \). This holds for every \( k \).
+\( (\imp) \) Suppose \( P \subseteq Q \). The corner \( a \) lies in \( P \), because \( a_k \le a_k \le b_k \) for every \( k \), so \( a \in Q \): reading coordinate \( k \), \( c_k \le a_k \). Likewise \( b \in P \), so \( b \in Q \) and \( b_k \le d_k \). This holds for every \( k \).
 
-The hypothesis \( a_k \le b_k \) of @def-box-rn was used in \( (\Rightarrow) \), to put the corners in \( P \). Without it the claim fails: the "box" \( \{ x \in \nR : 1 \le x \le 0 \} \) is empty, so it lies in every \( Q \), including \( Q = [5, 6] \), although \( 5 \le 1 \) is false.
+The hypothesis \( a_k \le b_k \) of @def-box-rn was used in \( (\imp) \), to put the corners in \( P \). Without it the claim fails: the "box" \( \{ x \in \nR : 1 \le x \le 0 \} \) is empty, so it lies in every \( Q \), including \( Q = [5, 6] \), although \( 5 \le 1 \) is false.
 :::
 
 ::: {#exr-points-and-coordinates-b2}
@@ -186,7 +186,7 @@ Let \( P = [a_1, b_1] \times \dots \times [a_n, b_n] \) and \( Q = [c_1, d_1] \t
 ::: {.solution}
 (a) Fix \( k \) and a real \( t \). Since \( \le \) is a total order on \( \nR \) (@fd3:prp-ordered-ring-rules (i)), \( \max\{a_k, c_k\} \) is one of \( a_k \), \( c_k \) and is \( \ge \) both, so \( a_k \le t \) and \( c_k \le t \) hold together exactly when \( \max\{a_k, c_k\} \le t \). In the same way \( t \le b_k \) and \( t \le d_k \) hold together exactly when \( t \le \min\{b_k, d_k\} \). Now \( x \in P \cap Q \) means \( a_k \le x_k \le b_k \) and \( c_k \le x_k \le d_k \) for every \( k \), which by the two equivalences, with \( t = x_k \), is the displayed condition.
 
-If \( \max\{a_k, c_k\} \le \min\{b_k, d_k\} \) for every \( k \), the displayed set is the closed box with corners \( u \) and \( v \), where \( u_k \coloneqq \max\{a_k, c_k\} \) and \( v_k \coloneqq \min\{b_k, d_k\} \); the hypothesis is the condition \( u_k \le v_k \) that @def-box-rn requires. If \( \max\{a_k, c_k\} > \min\{b_k, d_k\} \) for some \( k \), no real \( x_k \) satisfies \( \max\{a_k, c_k\} \le x_k \le \min\{b_k, d_k\} \), by transitivity, so \( P \cap Q = \varnothing \).
+If \( \max\{a_k, c_k\} \le \min\{b_k, d_k\} \) for every \( k \), the displayed set is the closed box with corners \( u \) and \( v \), where \( u_k \coloneqq \max\{a_k, c_k\} \) and \( v_k \coloneqq \min\{b_k, d_k\} \); the hypothesis is the condition \( u_k \le v_k \) that @def-box-rn requires. If \( \max\{a_k, c_k\} > \min\{b_k, d_k\} \) for some \( k \), no real \( x_k \) satisfies \( \max\{a_k, c_k\} \le x_k \le \min\{b_k, d_k\} \), by transitivity, so \( P \cap Q = \emptyset \).
 
 (b) Call the union \( U \) and suppose \( U = [p_1, q_1] \times [p_2, q_2] \). The points \( (0, 0) \) and \( (3, 0) \) lie in \( U \), so \( p_1 \le 0 \) and \( 3 \le q_1 \), and \( p_2 \le 0 \le q_2 \). Then \( (3/2, 0) \) lies in the box, since \( p_1 \le 0 \le 3/2 \le 3 \le q_1 \) and \( p_2 \le 0 \le q_2 \). But \( (3/2, 0) \) lies in neither square: \( 3/2 > 1 \) and \( 3/2 < 2 \). So \( (3/2, 0) \notin U \), a contradiction. Hence \( U \) is not a closed box. The argument is the one used above to show that the triangle \( T \) is not a box.
 :::

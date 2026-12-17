@@ -160,7 +160,7 @@ Then @exm-method-archimedes-squeeze finishes, with \( C \coloneqq (x^2 + 1)\exp 
 :::
 
 ::: {.proof}
-Fix \( x \in \nR \). By the Archimedean property there is \( N_0 \in \nZ_{>0} \) with \( N_0 > \abs{x} \), so \( S_x \ne \varnothing \). Let \( n \in \nZ_{>0} \) with \( n > \abs{x} \). Then \( \abs{x/n} < 1 \), so \( 1 + x/n > 0 \) and \( 1 - x/n > 0 \) (@fd3:prp-absolute-value-ordered-field (d)).
+Fix \( x \in \nR \). By the Archimedean property there is \( N_0 \in \nZ_{>0} \) with \( N_0 > \abs{x} \), so \( S_x \ne \emptyset \). Let \( n \in \nZ_{>0} \) with \( n > \abs{x} \). Then \( \abs{x/n} < 1 \), so \( 1 + x/n > 0 \) and \( 1 - x/n > 0 \) (@fd3:prp-absolute-value-ordered-field (d)).
 
 *Upper bound.* By the tangent-line bound at \( x/n \), \( 0 < 1 + x/n \le \exp(x/n) \). Raising to the \( n \)-th power keeps an inequality between non-negative numbers, so \( (1 + x/n)^n \le \exp(x/n)^n \). And \( \exp(x/n)^n = \exp(n \cdot x/n) = \exp x \) by @prp-exp-first-consequences (e). So \( \exp x \) is an upper bound of \( S_x \), and \( \sup S_x \) exists.
 

@@ -26,7 +26,7 @@ It is **monotone on \( A \)** if it is increasing on \( A \) or decreasing on \(
 \]
 :::
 
-In words: we pick two points of \( A \), name the smaller one \( x \), and ask that the values come in the same order (\( \le \) or \( < \)) or in the reverse order (\( \ge \) or \( > \)). Since \( x \le y \) means \( x < y \) or \( x = y \), an increasing function also satisfies \( x \le y \Rightarrow f(x) \le f(y) \), and a decreasing one satisfies \( x \le y \Rightarrow f(x) \ge f(y) \). A strictly monotone function satisfies the same non-strict forms; the strict inequality fails at \( x = y \).
+In words: we pick two points of \( A \), name the smaller one \( x \), and ask that the values come in the same order (\( \le \) or \( < \)) or in the reverse order (\( \ge \) or \( > \)). Since \( x \le y \) means \( x < y \) or \( x = y \), an increasing function also satisfies \( x \le y \imp f(x) \le f(y) \), and a decreasing one satisfies \( x \le y \imp f(x) \ge f(y) \). A strictly monotone function satisfies the same non-strict forms; the strict inequality fails at \( x = y \).
 
 Negating quantifier by quantifier (@fd1:prp-quantifier-negation), "\( f \) is **not** increasing on \( A \)" is
 \[
@@ -191,7 +191,7 @@ In each part let \( x, y \in A \) with \( x < y \).
 
 (d) \( 0 < f(x) \le f(y) \). Taking reciprocals of positive numbers reverses the inequality, so \( 1/f(y) \le 1/f(x) \). The same holds with \( < \): if \( f(x) < f(y) \), then \( 1/f(y) < 1/f(x) \).
 
-(e) The composite is defined on \( A \), since \( f(A) \subseteq B \subseteq E \) (@def-function-algebra). Let \( f \) and \( g \) be increasing. Then \( f(x) \le f(y) \) with both in \( B \). Since \( g \) is increasing on \( B \), it also satisfies \( u \le v \Rightarrow g(u) \le g(v) \) for \( u, v \in B \), so \( g(f(x)) \le g(f(y)) \). If both are strict, \( f(x) < f(y) \) and then \( g(f(x)) < g(f(y)) \). The other three cases are the same argument with the inequality reversed at each decreasing function: two reversals restore the order, one reverses it.
+(e) The composite is defined on \( A \), since \( f(A) \subseteq B \subseteq E \) (@def-function-algebra). Let \( f \) and \( g \) be increasing. Then \( f(x) \le f(y) \) with both in \( B \). Since \( g \) is increasing on \( B \), it also satisfies \( u \le v \imp g(u) \le g(v) \) for \( u, v \in B \), so \( g(f(x)) \le g(f(y)) \). If both are strict, \( f(x) < f(y) \) and then \( g(f(x)) < g(f(y)) \). The other three cases are the same argument with the inequality reversed at each decreasing function: two reversals restore the order, one reverses it.
 
 ::: {.uses}
 @fd3:prp-ordered-ring-rules (a)–(c) (add, negate, scale inequalities); @fd3:prp-ordered-field-halves (c), (d) (reciprocals, products of inequalities); @fd3:prp-reciprocal-order (b) (strict reciprocal inequality); @def-monotone-function (increasing preserves \( \le \)).
@@ -220,37 +220,37 @@ A strictly increasing function carries \( x < y \) to \( f(x) < f(y) \). For the
 Let \( f \colon D \to \nR \), \( A \subseteq D \), and \( x, y \in A \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( f \) is strictly increasing on \( A \), then \( x < y \iff f(x) < f(y) \), and \( x \le y \iff f(x) \le f(y) \).
-2. If \( f \) is strictly decreasing on \( A \), then \( x < y \iff f(x) > f(y) \), and \( x \le y \iff f(x) \ge f(y) \).
+1. If \( f \) is strictly increasing on \( A \), then \( x < y \eqv f(x) < f(y) \), and \( x \le y \eqv f(x) \le f(y) \).
+2. If \( f \) is strictly decreasing on \( A \), then \( x < y \eqv f(x) > f(y) \), and \( x \le y \eqv f(x) \ge f(y) \).
 :::
 :::
 
 ::: {.idea}
-The directions \( (\Rightarrow) \) are the definition. For the way back, suppose the conclusion fails; totality turns "not \( x < y \)" into \( y \le x \), and the forward direction then contradicts the hypothesis.
+The directions \( (\imp) \) are the definition. For the way back, suppose the conclusion fails; totality turns "not \( x < y \)" into \( y \le x \), and the forward direction then contradicts the hypothesis.
 :::
 
 ::: {.proof}
-(a) The direction \( (\Rightarrow) \) of the first equivalence is @def-monotone-function. For \( (\Rightarrow) \) of the second: if \( x \le y \), then \( x = y \) and \( f(x) = f(y) \), or \( x < y \) and \( f(x) < f(y) \); in both cases \( f(x) \le f(y) \).
+(a) The direction \( (\imp) \) of the first equivalence is @def-monotone-function. For \( (\imp) \) of the second: if \( x \le y \), then \( x = y \) and \( f(x) = f(y) \), or \( x < y \) and \( f(x) < f(y) \); in both cases \( f(x) \le f(y) \).
 
-\( (\Leftarrow) \) of the first: let \( f(x) < f(y) \), and suppose \( x < y \) fails. Since \( \le \) is a total order with strict part \( < \) (@fd3:prp-ordered-field-halves (a)), \( y \le x \). By \( (\Rightarrow) \) of the second equivalence, \( f(y) \le f(x) \). With \( f(x) < f(y) \) this gives \( f(x) = f(y) \) by antisymmetry, against \( f(x) \ne f(y) \). So \( x < y \).
+\( (\impby) \) of the first: let \( f(x) < f(y) \), and suppose \( x < y \) fails. Since \( \le \) is a total order with strict part \( < \) (@fd3:prp-ordered-field-halves (a)), \( y \le x \). By \( (\imp) \) of the second equivalence, \( f(y) \le f(x) \). With \( f(x) < f(y) \) this gives \( f(x) = f(y) \) by antisymmetry, against \( f(x) \ne f(y) \). So \( x < y \).
 
-\( (\Leftarrow) \) of the second: let \( f(x) \le f(y) \), and suppose \( x \le y \) fails. By totality, \( y \le x \); and \( y \ne x \), since \( y = x \) would give \( x \le y \). So \( y < x \), and then \( f(y) < f(x) \), against \( f(x) \le f(y) \). So \( x \le y \).
+\( (\impby) \) of the second: let \( f(x) \le f(y) \), and suppose \( x \le y \) fails. By totality, \( y \le x \); and \( y \ne x \), since \( y = x \) would give \( x \le y \). So \( y < x \), and then \( f(y) < f(x) \), against \( f(x) \le f(y) \). So \( x \le y \).
 
-(b) If \( u < v \) in \( A \), then \( f(u) > f(v) \), so \( -f(u) < -f(v) \), since negating reverses inequalities. Thus \( -f \) is strictly increasing on \( A \). By the same rule, \( f(x) > f(y) \iff -f(x) < -f(y) \), and likewise for \( \ge \). Apply (a) to \( -f \).
+(b) If \( u < v \) in \( A \), then \( f(u) > f(v) \), so \( -f(u) < -f(v) \), since negating reverses inequalities. Thus \( -f \) is strictly increasing on \( A \). By the same rule, \( f(x) > f(y) \eqv -f(x) < -f(y) \), and likewise for \( \ge \). Apply (a) to \( -f \).
 
 ::: {.uses}
 @fd3:prp-ordered-ring-rules (a) (negating reverses inequalities).
 :::
 :::
 
-Taking \( x \le y \) and \( y \le x \) together, the second equivalence gives \( f(x) = f(y) \Rightarrow x = y \) again: injectivity, which *Sets and Functions* proved directly (@fd2:prp-strictly-monotone-injective). What is new is the direction \( (\Leftarrow) \), and it rests on totality alone.
+Taking \( x \le y \) and \( y \le x \) together, the second equivalence gives \( f(x) = f(y) \imp x = y \) again: injectivity, which *Sets and Functions* proved directly (@fd2:prp-strictly-monotone-injective). What is new is the direction \( (\impby) \), and it rests on totality alone.
 
 ::: {.check}
 Which half of @prp-strictly-monotone-order-reflecting (a) uses that \( \le \) is total, and how?
 :::
 
 ::: {.solution}
-The directions \( (\Leftarrow) \). From "not \( x < y \)" totality gives \( y \le x \), hence \( f(y) \le f(x) \), against \( f(x) < f(y) \). In a partial order, "not \( x < y \)" would allow \( x \) and \( y \) to be incomparable, and the argument would stop.
+The directions \( (\impby) \). From "not \( x < y \)" totality gives \( y \le x \), hence \( f(y) \le f(x) \), against \( f(x) < f(y) \). In a partial order, "not \( x < y \)" would allow \( x \) and \( y \) to be incomparable, and the argument would stop.
 :::
 
 The converse of @fd2:prp-strictly-monotone-injective is false: an injective function need not be monotone.
@@ -290,7 +290,7 @@ The same holds with "strictly decreasing" in place of "strictly increasing", in 
 *Try it first (ten minutes): take \( u < v \) in \( f(A) \). Why should \( f^{-1}(u) < f^{-1}(v) \)?*
 
 ::: {.idea}
-The direct attempt applies \( f^{-1} \) to \( u < v \), but nothing is known about \( f^{-1} \) yet; that is what we are proving. So name the two preimages, \( x \coloneqq f^{-1}(u) \) and \( y \coloneqq f^{-1}(v) \). Now \( f(x) = u < v = f(y) \), and the question is about \( f \) alone: does \( f(x) < f(y) \) force \( x < y \)? That is the direction \( (\Leftarrow) \) of @prp-strictly-monotone-order-reflecting. Part (a) needs no new idea: \( f(A) \) is chosen so that every point is reached, and strict monotonicity gives injectivity. Part (c) tests membership of a pair, as in @exm-method-graph-pairs, with each pair \( (x, y) \) swapped to \( (y, x) \).
+The direct attempt applies \( f^{-1} \) to \( u < v \), but nothing is known about \( f^{-1} \) yet; that is what we are proving. So name the two preimages, \( x \coloneqq f^{-1}(u) \) and \( y \coloneqq f^{-1}(v) \). Now \( f(x) = u < v = f(y) \), and the question is about \( f \) alone: does \( f(x) < f(y) \) force \( x < y \)? That is the direction \( (\impby) \) of @prp-strictly-monotone-order-reflecting. Part (a) needs no new idea: \( f(A) \) is chosen so that every point is reached, and strict monotonicity gives injectivity. Part (c) tests membership of a pair, as in @exm-method-graph-pairs, with each pair \( (x, y) \) swapped to \( (y, x) \).
 
 *Before reading on: where is the totality of \( \le \) used?*
 :::

@@ -45,7 +45,7 @@ Let \( F \) be a field and \( p \in F[x] \).
 ::: {.proof}
 *(a)* Let \( c \in F \) be a root of \( p \). By @thm-polynomial-remainder-factor (b), \( p = (x - c)q \) for some \( q \in F[x] \). Then \( \deg q = \deg p - 1 \ge 1 \) by @thm-degree-of-product (b), and \( \deg(x - c) = 1 \), so neither factor is a constant and \( p \) is reducible.
 
-*(b)* \( (\Rightarrow) \) is (a), read contrapositively. \( (\Leftarrow) \) Suppose \( p \) is reducible, so \( p = gh \) with \( \deg g, \deg h \ge 1 \) and \( \deg g + \deg h = \deg p \in \{2, 3\} \). Two natural numbers, each at least \( 1 \), with sum \( 2 \) or \( 3 \): one of them is \( 1 \). So \( p \) has a factor of degree \( 1 \), and @thm-polynomial-remainder-factor (c) gives a root of \( p \) in \( F \).
+*(b)* \( (\imp) \) is (a), read contrapositively. \( (\impby) \) Suppose \( p \) is reducible, so \( p = gh \) with \( \deg g, \deg h \ge 1 \) and \( \deg g + \deg h = \deg p \in \{2, 3\} \). Two natural numbers, each at least \( 1 \), with sum \( 2 \) or \( 3 \): one of them is \( 1 \). So \( p \) has a factor of degree \( 1 \), and @thm-polynomial-remainder-factor (c) gives a root of \( p \) in \( F \).
 :::
 
 For \( x^2 + 1 \) over \( \nQ \): for every \( c \in \nQ \), \( c^2 \ge 0 \) (@fd3:prp-ordered-ring-rules (e), with \( 0^2 = 0 \)), so \( c^2 + 1 \ge 1 > 0 \) by (b) and (e) of the same proposition. There is no rational root, and (b) makes \( x^2 + 1 \) irreducible over \( \nQ \). The same lines work in every ordered field, so \( x^2 + 1 \) is irreducible over \( \nR \) as well.

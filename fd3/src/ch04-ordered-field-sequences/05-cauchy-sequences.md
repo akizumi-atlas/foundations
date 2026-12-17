@@ -19,7 +19,7 @@ A sequence \( (a_n)_{n \in \nN} \) in \( F \) is a **Cauchy sequence in \( F \)*
 \[
 \begin{aligned}
 &\forall \varepsilon \in F_{>0} \ \ \exists N \in \nN \ \ \forall m \in \nN \ \ \forall n \in \nN \\
-&\qquad \bigl( (m \ge N \wedge n \ge N) \Rightarrow \abs{a_m - a_n} < \varepsilon \bigr) .
+&\qquad \bigl( (m \ge N \wedge n \ge N) \imp \abs{a_m - a_n} < \varepsilon \bigr) .
 \end{aligned}
 \]
 :::
@@ -442,7 +442,7 @@ Let \( (a_n) \) be a Cauchy sequence in an ordered field \( F \) that is not nul
 :::
 
 ::: {.solution}
-"Null" means \( \forall \varepsilon \in F_{>0} \ \exists N \in \nN \ \forall n \in \nN \ (n \ge N \Rightarrow \abs{a_n} < \varepsilon) \). Its negation (@fd1:prp-bounded-quantifier-negation, @fd1:prp-quantifier-negation (a), @fd1:prp-negated-implication, then (O1)) is
+"Null" means \( \forall \varepsilon \in F_{>0} \ \exists N \in \nN \ \forall n \in \nN \ (n \ge N \imp \abs{a_n} < \varepsilon) \). Its negation (@fd1:prp-bounded-quantifier-negation, @fd1:prp-quantifier-negation (a), @fd1:prp-negated-implication, then (O1)) is
 \[
 \exists \varepsilon \in F_{>0} \ \ \forall N \in \nN \ \ \exists n \in \nN \ \ \bigl( n \ge N \wedge \abs{a_n} \ge \varepsilon \bigr) .
 \]

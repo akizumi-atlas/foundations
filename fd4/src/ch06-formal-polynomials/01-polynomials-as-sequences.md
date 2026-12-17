@@ -240,22 +240,22 @@ For a sequence \( p \colon \nN \to R \), let \( S \coloneqq \{ k \in \nN : p_k \
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Let \( N \) be admissible. If \( k \in S \), then \( p_k \ne 0 \), so \( k \le N \); hence \( S \subseteq \{0, \dots, N\} \). The set \( \{0, \dots, N\} \) has \( N + 1 \) elements (the third example after @fd2:def-finite), so its subset \( S \) is finite by @fd2:prp-subset-finite.
+\( (\imp) \) Let \( N \) be admissible. If \( k \in S \), then \( p_k \ne 0 \), so \( k \le N \); hence \( S \subseteq \{0, \dots, N\} \). The set \( \{0, \dots, N\} \) has \( N + 1 \) elements (the third example after @fd2:def-finite), so its subset \( S \) is finite by @fd2:prp-subset-finite.
 
-\( (\Leftarrow) \) We prove by @fd1:ax-induction on \( n \in \nN \): *every subset \( A \subseteq \nN \) with \( n \) elements has an upper bound \( b \in \nN \)*, that is, \( a \le b \) for every \( a \in A \). For \( n = 0 \), \( A = \emptyset \) (the first example after @fd2:def-finite), and \( b = 0 \) works vacuously. Suppose the statement holds for \( n \), and let \( \varphi \colon \{1, \dots, n + 1\} \to A \) be a bijection. Put \( z \coloneqq \varphi(n + 1) \) and \( A' \coloneqq A \setminus \{z\} \). The restriction of \( \varphi \) to \( \{1, \dots, n\} \) maps into \( A' \) (if \( \varphi(j) = z \) then \( j = n + 1 \), by injectivity), is injective, and is onto \( A' \) (an element of \( A' \) is \( \varphi(j) \) with \( j \ne n + 1 \), so \( j \le n \)). So \( A' \) has \( n \) elements and an upper bound \( b' \). By trichotomy (@fd3:thm-omega-order (a)), the larger \( b \) of \( b' \) and \( z \) is defined, and it bounds every element of \( A = A' \cup \{z\} \).
+\( (\impby) \) We prove by @fd1:ax-induction on \( n \in \nN \): *every subset \( A \subseteq \nN \) with \( n \) elements has an upper bound \( b \in \nN \)*, that is, \( a \le b \) for every \( a \in A \). For \( n = 0 \), \( A = \emptyset \) (the first example after @fd2:def-finite), and \( b = 0 \) works vacuously. Suppose the statement holds for \( n \), and let \( \varphi \colon \{1, \dots, n + 1\} \to A \) be a bijection. Put \( z \coloneqq \varphi(n + 1) \) and \( A' \coloneqq A \setminus \{z\} \). The restriction of \( \varphi \) to \( \{1, \dots, n\} \) maps into \( A' \) (if \( \varphi(j) = z \) then \( j = n + 1 \), by injectivity), is injective, and is onto \( A' \) (an element of \( A' \) is \( \varphi(j) \) with \( j \ne n + 1 \), so \( j \le n \)). So \( A' \) has \( n \) elements and an upper bound \( b' \). By trichotomy (@fd3:thm-omega-order (a)), the larger \( b \) of \( b' \) and \( z \) is defined, and it bounds every element of \( A = A' \cup \{z\} \).
 
 Now let \( S \) be finite, with an upper bound \( N \). If \( k > N \), then \( k \notin S \), that is, \( p_k = 0 \). So \( N \) is admissible.
 
-The proof of \( (\Leftarrow) \) never needed a greatest element of \( S \), only an upper bound. The greatest element exists when \( S \) is non-empty and finite (an upper bound in \( \nN \subseteq \nZ \) gives one by @fd3:prp-integer-least-element), and Section 6.3 calls it the degree.
+The proof of \( (\impby) \) never needed a greatest element of \( S \), only an upper bound. The greatest element exists when \( S \) is non-empty and finite (an upper bound in \( \nN \subseteq \nZ \) gives one by @fd3:prp-integer-least-element), and Section 6.3 calls it the degree.
 
 **Marking scheme.** (10 points)
-- 3: \( (\Rightarrow) \) shows \( S \subseteq \{0, \dots, N\} \) and concludes that \( S \) is finite, citing that \( \{0, \dots, N\} \) is finite and that a subset of a finite set is finite (@fd2:prp-subset-finite).
-- 2: \( (\Leftarrow) \) sets up an induction on the number of elements of a finite \( A \subseteq \nN \), with the claim that \( A \) has an upper bound, and handles \( A = \emptyset \).
+- 3: \( (\imp) \) shows \( S \subseteq \{0, \dots, N\} \) and concludes that \( S \) is finite, citing that \( \{0, \dots, N\} \) is finite and that a subset of a finite set is finite (@fd2:prp-subset-finite).
+- 2: \( (\impby) \) sets up an induction on the number of elements of a finite \( A \subseteq \nN \), with the claim that \( A \) has an upper bound, and handles \( A = \emptyset \).
 - 2: in the step, removes one element \( z \) and shows that the rest \( A' \) has \( n \) elements (by restricting the bijection, or by @fd2:cor-remove-point).
 - 1: takes the larger of \( b' \) and \( z \), by trichotomy, as a bound for \( A = A' \cup \{z\} \).
 - 2: concludes that an upper bound \( N \) of \( S \) is admissible: \( k > N \) implies \( k \notin S \), so \( p_k = 0 \).
 
-Fatal errors (0 for the step): using a greatest element of \( S \) without justification; overlooking \( S = \emptyset \) in \( (\Leftarrow) \).
+Fatal errors (0 for the step): using a greatest element of \( S \) without justification; overlooking \( S = \emptyset \) in \( (\impby) \).
 :::
 
 <!-- dependency ledger

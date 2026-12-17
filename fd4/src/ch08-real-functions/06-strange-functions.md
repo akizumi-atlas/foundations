@@ -204,7 +204,7 @@ Let \( s \colon [0, 1] \to \nR \), \( s(0) \coloneqq 0 \) and \( s(x) \coloneqq 
 ::: {.solution}
 For \( 0 < x \le 1 \) we have \( 1/x \ge 1 \), so \( \floor{1/x} \ge 1 \) by @prp-floor-rules (g), and \( s(x) \) is defined. For \( n \in \nZ_{>0} \),
 \[
-\floor{1/x} = n \iff n \le 1/x < n + 1 \iff \frac{1}{n + 1} < x \le \frac{1}{n} .
+\floor{1/x} = n \eqv n \le 1/x < n + 1 \eqv \frac{1}{n + 1} < x \le \frac{1}{n} .
 \]
 The first equivalence is the definition of the floor. The second takes reciprocals of positive numbers, which reverses inequalities (@fd3:prp-reciprocal-order). So \( s = 1/n \) on \( (1/(n + 1), 1/n] \): a step at height \( 1/n \) whose right end lies on the line \( y = x \).
 

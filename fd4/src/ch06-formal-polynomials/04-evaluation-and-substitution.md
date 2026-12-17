@@ -496,7 +496,7 @@ x^n - c^n = (x - c) \sum_{j=0}^{n-1} c^{\,n-1-j} x^j .
 ::: {.solution}
 [Hint 1]
 
-For (a), compare coefficients: multiplying a polynomial by \( x \) shifts its coefficients up by one place (@lem-monomial-product (a)). For (b) \( (\Rightarrow) \), reduce to (a).
+For (a), compare coefficients: multiplying a polynomial by \( x \) shifts its coefficients up by one place (@lem-monomial-product (a)). For (b) \( (\imp) \), reduce to (a).
 :::
 
 ::: {.solution}
@@ -515,9 +515,9 @@ For (b), let \( N \) be admissible for \( p \) and start from \( p - p(c) = \sum
 
 These are the coefficients of \( x^n - c^n \). This is Chapter 1's difference-of-powers identity (@lem-difference-of-powers), read in the commutative ring \( R[x] \) with \( z = x \) and \( w = c \); the proof above does not use it.
 
-(b) \( (\Leftarrow) \) By @thm-evaluation-respects-operations, \( p(c) = (c - c)\, q(c) = 0 \cdot q(c) = 0 \).
+(b) \( (\impby) \) By @thm-evaluation-respects-operations, \( p(c) = (c - c)\, q(c) = 0 \cdot q(c) = 0 \).
 
-\( (\Rightarrow) \) Let \( N \) be admissible for \( p \). By @prp-polynomial-sum-of-monomials and @thm-polynomial-ring-laws (b), (c), and since the constants respect sums,
+\( (\imp) \) Let \( N \) be admissible for \( p \). By @prp-polynomial-sum-of-monomials and @thm-polynomial-ring-laws (b), (c), and since the constants respect sums,
 \[
 \begin{aligned}
 p - p(c) &= \sum_{k=0}^{N} p_k x^k - \sum_{k=0}^{N} p_k c^k \\

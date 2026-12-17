@@ -11,7 +11,7 @@ What is open: continuity and limits of functions, which *Analysis on the Real Li
 - **Read a graph as a set of pairs** (@exm-method-graph-pairs). To move a graph by a bijection of the plane, fix a point \( (x, y) \) and unwind "\( (x, y) \in \operatorname{graph} g \)" into "\( x \in D_g \) and \( y = g(x) \)". Introduced in Section 8.1.
 - **Factor out \( y - x \)** (@exm-method-factor-difference). To show that \( f \) is strictly increasing, write \( f(y) - f(x) = (y - x)\,Q(x, y) \) and show \( Q > 0 \) for \( x < y \). Introduced in Section 8.2.
 - **Bound every value, then find a witness** (@exm-method-sup-two-halves). To prove \( \sup_A f = M \), show \( f(x) \le M \) for every \( x \in A \). Then for each \( \varepsilon > 0 \) produce \( x \in A \) with \( f(x) > M - \varepsilon \). Introduced in Section 8.3.
-- **Pin the floor by its inequality** (@exm-method-floor-inequality). To show \( \floor{A} = m \), check that \( m \) is an integer with \( m \le A < m + 1 \), or that \( j \le A \iff j \le m \) for every integer \( j \). Introduced in Section 8.4.
+- **Pin the floor by its inequality** (@exm-method-floor-inequality). To show \( \floor{A} = m \), check that \( m \) is an integer with \( m \le A < m + 1 \), or that \( j \le A \eqv j \le m \) for every integer \( j \). Introduced in Section 8.4.
 - **Squeeze, then close the gap by Archimedes** (@exm-method-archimedes-squeeze). To prove \( \sup S = L \), bound the set by \( L \) and find elements within \( C/n \) of it, with \( C \) fixed before \( n \) is chosen. Introduced in Section 8.5, where it proves the two-sided bound for the exponential.
 
 ## Terms

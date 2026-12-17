@@ -591,15 +591,15 @@ Prove that in every Kripke model, for every stage \( w \) and every formula \( \
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) Let \( w \Vdash \neg\varphi \), and let \( w' \) be reachable from \( w \). By @lem-heredity, \( w' \Vdash \neg\varphi \). Since \( w' \) is reachable from itself, \( w' \nVdash \neg\neg\varphi \) (K6). So no stage reachable from \( w \) forces \( \neg\neg\varphi \), and \( w \Vdash \neg\neg\neg\varphi \).
+\( (\impby) \) Let \( w \Vdash \neg\varphi \), and let \( w' \) be reachable from \( w \). By @lem-heredity, \( w' \Vdash \neg\varphi \). Since \( w' \) is reachable from itself, \( w' \nVdash \neg\neg\varphi \) (K6). So no stage reachable from \( w \) forces \( \neg\neg\varphi \), and \( w \Vdash \neg\neg\neg\varphi \).
 
-\( (\Rightarrow) \) Let \( w \Vdash \neg\neg\neg\varphi \), and suppose some \( w' \) reachable from \( w \) forces \( \varphi \). Every \( w'' \) reachable from \( w' \) forces \( \varphi \) by @lem-heredity, so no such \( w'' \) forces \( \neg\varphi \) (K6, with \( w'' \) reachable from itself), and \( w' \Vdash \neg\neg\varphi \). But \( w' \) is reachable from \( w \), and \( w \Vdash \neg\neg\neg\varphi \) says no such stage forces \( \neg\neg\varphi \): a contradiction. So no stage reachable from \( w \) forces \( \varphi \), and \( w \Vdash \neg\varphi \).
+\( (\imp) \) Let \( w \Vdash \neg\neg\neg\varphi \), and suppose some \( w' \) reachable from \( w \) forces \( \varphi \). Every \( w'' \) reachable from \( w' \) forces \( \varphi \) by @lem-heredity, so no such \( w'' \) forces \( \neg\varphi \) (K6, with \( w'' \) reachable from itself), and \( w' \Vdash \neg\neg\varphi \). But \( w' \) is reachable from \( w \), and \( w \Vdash \neg\neg\neg\varphi \) says no such stage forces \( \neg\neg\varphi \): a contradiction. So no stage reachable from \( w \) forces \( \varphi \), and \( w \Vdash \neg\varphi \).
 
 The comparison: @exm-triple-negation derives \( \neg\neg\neg P \vdash \neg P \) without \( \rulename{RAA} \). The converse, \( \neg P \vdash \neg\neg\neg P \), is @prp-double-negation (a) for \( \neg P \). By @thm-kripke-soundness both directions hold at every stage. The exercise proves the same fact directly, from the clauses.
 
 **What a complete answer needs.** (10 points)
-- 4: \( (\Leftarrow) \), with heredity and reflexivity named.
-- 5: \( (\Rightarrow) \), with heredity of \( \varphi \) used to get \( w' \Vdash \neg\neg\varphi \).
+- 4: \( (\impby) \), with heredity and reflexivity named.
+- 5: \( (\imp) \), with heredity of \( \varphi \) used to get \( w' \Vdash \neg\neg\varphi \).
 - 1: the comparison.
 - Second route: both directions may come from @thm-kripke-soundness, applied to two derivations without \( \rulename{RAA} \). One is that of @exm-triple-negation, with \( \varphi \) for \( P \). The other is that of @prp-double-negation (a), with \( \neg\varphi \) for \( P \). This earns the 9 points for the two directions. The 1 point for the comparison then goes to naming where the direct proof uses heredity.
 

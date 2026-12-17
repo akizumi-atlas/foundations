@@ -194,7 +194,7 @@ Replacing \( f(x) \) by \( f(x - 1) \) moves a graph; the question is which way.
 
 **How it goes.** To prove that \( \operatorname{graph} g \) is \( \operatorname{graph} f \) moved by a bijection \( M \colon \nR^2 \to \nR^2 \), fix \( (x, y) \in \nR^2 \) and prove
 \[
-(x, y) \in \operatorname{graph} g \iff M^{-1}(x, y) \in \operatorname{graph} f ,
+(x, y) \in \operatorname{graph} g \eqv M^{-1}(x, y) \in \operatorname{graph} f ,
 \]
 by unwinding "\( (x, y) \in \operatorname{graph} g \)" into "\( x \in D_g \) and \( y = g(x) \)". Since \( M \) is a bijection, the right side says exactly that \( (x, y) \in M(\operatorname{graph} f) \).
 
@@ -227,10 +227,10 @@ We plan (a). Write \( g(x) \coloneqq f(x - a) + b \) on \( D + a \).
 
 | We know | We want |
 |---|---|
-| \( f \colon D \to \nR \); \( g(x) = f(x - a) + b \) on \( D + a \) | \( (x, y) \in \operatorname{graph} g \iff (x - a, y - b) \in \operatorname{graph} f \) |
+| \( f \colon D \to \nR \); \( g(x) = f(x - a) + b \) on \( D + a \) | \( (x, y) \in \operatorname{graph} g \eqv (x - a, y - b) \in \operatorname{graph} f \) |
 | \( (x, y) \in \operatorname{graph} g \): \( x \in D + a \), \( y = f(x - a) + b \) | \( x - a \in D \) and \( y - b = f(x - a) \) |
 
-A naive guess first: "\( f(x - a) \) has a minus sign, so the graph moves left by \( a \)". Test it at \( f = \abs{\cdot} \), \( a = 1 \), \( b = 0 \). The vertex of \( \abs{x - 1} \) is where \( x - 1 = 0 \), at \( x = 1 \): the graph moved **right**. The table shows why. The move is \( M(u, v) = (u + a, v + b) \), and the formula evaluates \( f \) at the first coordinate of \( M^{-1}(x, y) = (x - a, y - b) \). The only gap left is \( x \in D + a \iff x - a \in D \), which holds by the definition of \( D + a \).
+A naive guess first: "\( f(x - a) \) has a minus sign, so the graph moves left by \( a \)". Test it at \( f = \abs{\cdot} \), \( a = 1 \), \( b = 0 \). The vertex of \( \abs{x - 1} \) is where \( x - 1 = 0 \), at \( x = 1 \): the graph moved **right**. The table shows why. The move is \( M(u, v) = (u + a, v + b) \), and the formula evaluates \( f \) at the first coordinate of \( M^{-1}(x, y) = (x - a, y - b) \). The only gap left is \( x \in D + a \eqv x - a \in D \), which holds by the definition of \( D + a \).
 :::
 
 ::: {.proof}

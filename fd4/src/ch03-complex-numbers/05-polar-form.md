@@ -180,7 +180,7 @@ Now the freedom in the argument. Every non-zero number has a polar form, and its
 1. Every \( z \in \nC \) with \( z \ne 0 \) has a polar form, and every polar form \( z = r e^{i\theta} \) has \( r = \abs{z} \).
 2. For \( r, s \in \nR \) with \( r, s > 0 \) and \( \theta, \varphi \in \nR \),
 \[
-r e^{i\theta} = s e^{i\varphi} \iff r = s \text{ and } \theta - \varphi \in 2\pi\nZ .
+r e^{i\theta} = s e^{i\varphi} \eqv r = s \text{ and } \theta - \varphi \in 2\pi\nZ .
 \]
 :::
 :::

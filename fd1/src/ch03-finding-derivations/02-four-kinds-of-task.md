@@ -107,7 +107,7 @@ This is how mathematics proves a disjunction: to show that \( ab = 0 \) implies 
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) The goal is an implication, so a box on \( P \wedge \neg Q \). \( \rulename{\wedge E} \) splits it, the premise gives \( Q \vee R \) from \( P \), and \( \rulename{DS} \) removes the refuted side.
+\( (\imp) \) The goal is an implication, so a box on \( P \wedge \neg Q \). \( \rulename{\wedge E} \) splits it, the premise gives \( Q \vee R \) from \( P \), and \( \rulename{DS} \) removes the refuted side.
 
 ```{=latex}
 % schema (partial derivations: the gap is unnumbered, lines carry their final numbers)
@@ -153,7 +153,7 @@ $\begin{nd}
 \end{center}
 ```
 
-\( (\Leftarrow) \) The goal is an implication: a box on \( P \), with the goal \( Q \vee R \). That goal is a disjunction, so the goal-directed step postpones it. The premise needs \( P \wedge \neg Q \): \( P \) is in hand, \( \neg Q \) is not, and nothing clashes. So the search is at the stuck step (step 5). The statement to split on is \( Q \), since the premise needs its negation: \( \rulename{LEM} \) on \( Q \).
+\( (\impby) \) The goal is an implication: a box on \( P \), with the goal \( Q \vee R \). That goal is a disjunction, so the goal-directed step postpones it. The premise needs \( P \wedge \neg Q \): \( P \) is in hand, \( \neg Q \) is not, and nothing clashes. So the search is at the stuck step (step 5). The statement to split on is \( Q \), since the premise needs its negation: \( \rulename{LEM} \) on \( Q \).
 
 ```{=latex}
 % schema (partial derivations: the gap is unnumbered, lines carry their final numbers)
@@ -217,7 +217,7 @@ $\begin{nd}
 ```
 :::
 
-An equivalence is two searches, and they need not be alike. The direction \( (\Rightarrow) \) used a derived rule and no classical step. The direction \( (\Leftarrow) \) reached the stuck step, because its goal was a disjunction with no side in hand. When one direction is easy, do it first: it checks that the statements are worth comparing, and its lines often suggest the other direction's split.
+An equivalence is two searches, and they need not be alike. The direction \( (\imp) \) used a derived rule and no classical step. The direction \( (\impby) \) reached the stuck step, because its goal was a disjunction with no side in hand. When one direction is easy, do it first: it checks that the statements are worth comparing, and its lines often suggest the other direction's split.
 
 ## Inconsistent lists
 
@@ -261,7 +261,7 @@ Without writing a derivation, explain why \( P, \ \neg P \vdash Q \wedge \neg Q 
 :::
 
 ::: {.solution}
-The list \( P, \neg P \) is inconsistent (one \( \rulename{\neg E} \) line), so by @prp-inconsistent-derives-everything, (i) \( \Rightarrow \) (ii), it derives every statement, \( Q \wedge \neg Q \) included.
+The list \( P, \neg P \) is inconsistent (one \( \rulename{\neg E} \) line), so by @prp-inconsistent-derives-everything, (i) \( \imp \) (ii), it derives every statement, \( Q \wedge \neg Q \) included.
 :::
 
 ::: {#exm-inconsistency-search}
@@ -400,17 +400,17 @@ Take \( \Gamma \) empty and \( \varphi \) the statement \( P \leftrightarrow \ne
 
 ::: {.second-reading title="The proofs: append a line, or copy a derivation into a box"}
 ::: {.proof}
-*Proof of @prp-inconsistent-derives-everything.* (i) \( \Rightarrow \) (ii): a derivation of \( \bot \) with premises in \( \Gamma \), followed by the line \( \psi \) by \( \rulename{\bot E} \), is a derivation of \( \psi \). Its last line lies in no box. (ii) \( \Rightarrow \) (iii): apply (ii) to any \( \chi \) and to \( \neg\chi \). (iii) \( \Rightarrow \) (i): the sequent \( \chi, \neg\chi \vdash \bot \) has a one-step derivation (\( \rulename{\neg E} \)), so by @lem-weakening-cut (c), \( \Gamma \vdash \bot \).
+*Proof of @prp-inconsistent-derives-everything.* (i) \( \imp \) (ii): a derivation of \( \bot \) with premises in \( \Gamma \), followed by the line \( \psi \) by \( \rulename{\bot E} \), is a derivation of \( \psi \). Its last line lies in no box. (ii) \( \imp \) (iii): apply (ii) to any \( \chi \) and to \( \neg\chi \). (iii) \( \imp \) (i): the sequent \( \chi, \neg\chi \vdash \bot \) has a one-step derivation (\( \rulename{\neg E} \)), so by @lem-weakening-cut (c), \( \Gamma \vdash \bot \).
 :::
 
 ::: {.proof}
-*Proof of @prp-derivable-iff-negation-inconsistent.* (b), \( (\Rightarrow) \): from \( \Gamma \vdash \varphi \), @lem-weakening-cut (a) gives \( \Gamma, \neg\varphi \vdash \varphi \). The one-line derivation of the premise \( \neg\varphi \) gives \( \Gamma, \neg\varphi \vdash \neg\varphi \). By @lem-weakening-cut (c) with \( \varphi, \neg\varphi \vdash \bot \), we get \( \Gamma, \neg\varphi \vdash \bot \).
+*Proof of @prp-derivable-iff-negation-inconsistent.* (b), \( (\imp) \): from \( \Gamma \vdash \varphi \), @lem-weakening-cut (a) gives \( \Gamma, \neg\varphi \vdash \varphi \). The one-line derivation of the premise \( \neg\varphi \) gives \( \Gamma, \neg\varphi \vdash \neg\varphi \). By @lem-weakening-cut (c) with \( \varphi, \neg\varphi \vdash \bot \), we get \( \Gamma, \neg\varphi \vdash \bot \).
 
-(b), \( (\Leftarrow) \): let \( D \) be a derivation of \( \bot \) with premises in \( \Gamma, \neg\varphi \). If the last line of \( D \) is a premise in \( \Gamma \), then \( \bot \) is a member of \( \Gamma \), and \( \rulename{\bot E} \) gives \( \varphi \). (The last line cannot be the premise \( \neg\varphi \), since \( \neg\varphi \) is not \( \bot \).) Otherwise, write as premises those premises of \( D \) that belong to \( \Gamma \). Open a box with the assumption \( \neg\varphi \). Inside it, copy the lines of \( D \) that are not premises, in order, with their boxes, renumbering citations; a citation of the premise \( \neg\varphi \) now cites the assumption. Close the box after the copy of the last line of \( D \), and write \( \varphi \) by \( \rulename{RAA} \).
+(b), \( (\impby) \): let \( D \) be a derivation of \( \bot \) with premises in \( \Gamma, \neg\varphi \). If the last line of \( D \) is a premise in \( \Gamma \), then \( \bot \) is a member of \( \Gamma \), and \( \rulename{\bot E} \) gives \( \varphi \). (The last line cannot be the premise \( \neg\varphi \), since \( \neg\varphi \) is not \( \bot \).) Otherwise, write as premises those premises of \( D \) that belong to \( \Gamma \). Open a box with the assumption \( \neg\varphi \). Inside it, copy the lines of \( D \) that are not premises, in order, with their boxes, renumbering citations; a citation of the premise \( \neg\varphi \) now cites the assumption. Close the box after the copy of the last line of \( D \), and write \( \varphi \) by \( \rulename{RAA} \).
 
 Every copied citation is still allowed. A cited premise of \( \Gamma \) lies above the box, in no box. The assumption is available throughout the box. The boxes of \( D \) sit inside the new box as they sat in \( D \), so every line and every box that was available at a citing line stays available, by the scope rule for derivations. The last line of \( D \) lies in no box of \( D \), so its copy is a line of the new box itself, as \( \rulename{RAA} \) requires. If \( D \) never cites \( \neg\varphi \), nothing changes.
 
-Part (a) is the same, with \( \varphi \) in place of \( \neg\varphi \) and \( \rulename{\neg I} \) in place of \( \rulename{RAA} \). If the last line of \( D \) is the premise \( \varphi \) itself (possible only when \( \varphi \) is \( \bot \)), nothing is copied: the box is its one assumption line, and \( \rulename{\neg I} \) closes it at once. In \( (\Rightarrow) \), \( \Gamma, \varphi \vdash \varphi \) and, by weakening, \( \Gamma, \varphi \vdash \neg\varphi \); chaining with \( \rulename{\neg E} \) finishes.
+Part (a) is the same, with \( \varphi \) in place of \( \neg\varphi \) and \( \rulename{\neg I} \) in place of \( \rulename{RAA} \). If the last line of \( D \) is the premise \( \varphi \) itself (possible only when \( \varphi \) is \( \bot \)), nothing is copied: the box is its one assumption line, and \( \rulename{\neg I} \) closes it at once. In \( (\imp) \), \( \Gamma, \varphi \vdash \varphi \) and, by weakening, \( \Gamma, \varphi \vdash \neg\varphi \); chaining with \( \rulename{\neg E} \) finishes.
 
 ::: {.uses}
 @def-derivation (the scope rule).
@@ -658,7 +658,7 @@ The parts run from naming the task, through one step and a missing piece, to cla
 
 (i) No: a stalled search proves nothing.
 
-(j) Yes: @prp-inconsistent-derives-everything, (i) \( \Rightarrow \) (ii).
+(j) Yes: @prp-inconsistent-derives-everything, (i) \( \imp \) (ii).
 
 (k) Line 5 is \( Q \), \( \rulename{{\to}E} \) 1, 3. Line 6 is \( R \), \( \rulename{{\to}E} \) 2, 5. Line 7 is \( \bot \), \( \rulename{\neg E} \) 6, 4.
 
@@ -770,8 +770,8 @@ Boxes 1 and 2 come from step 2. Box 3 comes from step 5: the goal \( P \) is a l
 Show that \( (P \wedge Q) \to R \dashv\vdash (P \wedge \neg R) \to \neg Q \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. The search for \( (\Leftarrow) \) has reached the stage below. *Name the step of the method, then complete it.*
-2. Derive \( (\Rightarrow) \).
+1. The search for \( (\impby) \) has reached the stage below. *Name the step of the method, then complete it.*
+2. Derive \( (\imp) \).
 3. Which direction used a classical rule, and why did the other not need one?
 :::
 
@@ -838,7 +838,7 @@ $\begin{nd}
 \end{center}
 ```
 
-(c) \( (\Leftarrow) \) used \( \rulename{RAA} \) at line 9, because its goal \( R \) is a letter. \( (\Rightarrow) \) needed none, because its goal \( \neg Q \) is a negation, which \( \rulename{\neg I} \) builds. This is a claim about our two derivations only.
+(c) \( (\impby) \) used \( \rulename{RAA} \) at line 9, because its goal \( R \) is a letter. \( (\imp) \) needed none, because its goal \( \neg Q \) is a negation, which \( \rulename{\neg I} \) builds. This is a claim about our two derivations only.
 
 In words: to prove "if \( P \) and \( Q \), then \( R \)", it is enough to prove "if \( P \) and not \( R \), then not \( Q \)", a contrapositive in one hypothesis.
 :::

@@ -535,7 +535,7 @@ Fatal errors (0 for the step): concluding \( m' \notin F \) (or applying the ind
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( (1 + x)^n \ge 1 + nx \) holds for \( x = -2 \) and every \( n \in \nN \).
 2. Say which line of the proof of @thm-bernoulli fails at \( x = -2 \), and why the statement survives anyway.
-3. At \( x = -4 \), find the first \( n \) where the inequality fails, and the first \( n \) where the step "\( P(n) \Rightarrow P(n + 1) \)" fails.
+3. At \( x = -4 \), find the first \( n \) where the inequality fails, and the first \( n \) where the step "\( P(n) \imp P(n + 1) \)" fails.
 :::
 :::
 
@@ -544,7 +544,7 @@ Fatal errors (0 for the step): concluding \( m' \notin F \) (or applying the ind
 
 (b) The line "multiplying the induction hypothesis by \( 1 + x \)" fails. At \( x = -2 \) the multiplier is \( 1 + x = -1 < 0 \), and multiplying \( (1 + x)^n \ge 1 + nx \) by a negative number **reverses** it: we get \( (1 + x)^{n+1} \le (1 + nx)(1 + x) \), the wrong direction. The rest of the proof (\( nx^2 \ge 0 \)) still holds. The statement survives because (a) proves it by a different argument, which uses the special values \( (-1)^n = \pm 1 \). A proof that fails does not make its conclusion false.
 
-(c) At \( x = -4 \): \( n = 0 \) gives \( 1 \ge 1 \); \( n = 1 \) gives \( -3 \ge -3 \); \( n = 2 \) gives \( 9 \ge -7 \); \( n = 3 \) gives \( -27 \ge -11 \), false. So the first failure is \( n = 3 \). The step \( P(n) \Rightarrow P(n + 1) \) holds for \( n = 0 \) and \( n = 1 \) (both sides are true) and fails at \( n = 2 \), where \( P(2) \) is true and \( P(3) \) false.
+(c) At \( x = -4 \): \( n = 0 \) gives \( 1 \ge 1 \); \( n = 1 \) gives \( -3 \ge -3 \); \( n = 2 \) gives \( 9 \ge -7 \); \( n = 3 \) gives \( -27 \ge -11 \), false. So the first failure is \( n = 3 \). The step \( P(n) \imp P(n + 1) \) holds for \( n = 0 \) and \( n = 1 \) (both sides are true) and fails at \( n = 2 \), where \( P(2) \) is true and \( P(3) \) false.
 :::
 
 ::: {#exr-recursion-c3}

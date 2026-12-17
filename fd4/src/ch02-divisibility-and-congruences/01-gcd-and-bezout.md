@@ -129,12 +129,12 @@ Let \( a, b \in \nZ \). Then \( a \) and \( b \) are coprime if and only if \( a
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) If \( \gcd(a, b) = 1 \), then \( (a, b) \ne (0, 0) \), since \( \gcd(0, 0) = 0 \ne 1 \), and @thm-integers-bezout (d) gives \( x, y \in \nZ \) with \( ax + by = \gcd(a, b) = 1 \).
+\( (\imp) \) If \( \gcd(a, b) = 1 \), then \( (a, b) \ne (0, 0) \), since \( \gcd(0, 0) = 0 \ne 1 \), and @thm-integers-bezout (d) gives \( x, y \in \nZ \) with \( ax + by = \gcd(a, b) = 1 \).
 
-\( (\Leftarrow) \) Let \( ax + by = 1 \). Then \( (a, b) \ne (0, 0) \), since otherwise \( ax + by = 0 \ne 1 \). So \( g \coloneqq \gcd(a, b) \ge 1 \), and \( g \) divides \( a \) and \( b \), hence divides \( ax + by = 1 \) by @fd3:prp-divisibility-rules-integers (c). By @fd3:prp-divisibility-rules-integers (g), \( g = 1 \) or \( g = -1 \), and \( g \ge 1 \) rules out \( -1 \). So \( \gcd(a, b) = 1 \).
+\( (\impby) \) Let \( ax + by = 1 \). Then \( (a, b) \ne (0, 0) \), since otherwise \( ax + by = 0 \ne 1 \). So \( g \coloneqq \gcd(a, b) \ge 1 \), and \( g \) divides \( a \) and \( b \), hence divides \( ax + by = 1 \) by @fd3:prp-divisibility-rules-integers (c). By @fd3:prp-divisibility-rules-integers (g), \( g = 1 \) or \( g = -1 \), and \( g \ge 1 \) rules out \( -1 \). So \( \gcd(a, b) = 1 \).
 :::
 
-The direction \( (\Leftarrow) \) is how coprimality is usually proved: exhibit one combination equal to \( 1 \). Thus \( 2 \cdot (-1) + 3 \cdot 1 = 1 \) shows again that \( 2 \) and \( 3 \) are coprime, with no list of divisors.
+The direction \( (\impby) \) is how coprimality is usually proved: exhibit one combination equal to \( 1 \). Thus \( 2 \cdot (-1) + 3 \cdot 1 = 1 \) shows again that \( 2 \) and \( 3 \) are coprime, with no list of divisors.
 
 ## The Euclidean algorithm
 

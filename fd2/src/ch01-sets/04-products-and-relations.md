@@ -15,11 +15,11 @@ So we need an object built from two objects \( a \) and \( b \) that remembers *
 
 For any objects \( a \) and \( b \) there is an object \( (a, b) \), the **ordered pair** of \( a \) and \( b \); we call \( a \) its **first coordinate** and \( b \) its **second coordinate**. Ordered pairs have the **characteristic property**: for all \( a, b, c, d \),
 \[
-(a, b) = (c, d) \iff a = c \text{ and } b = d .
+(a, b) = (c, d) \eqv a = c \text{ and } b = d .
 \]
 :::
 
-In words: to decide whether two pairs are equal, compare first coordinates with first coordinates and second with second; nothing else matters, and both comparisons must succeed. The direction \( (\Leftarrow) \) is nothing new: equal inputs give equal pairs, as for any construction (\( \rulename{=E} \), @fd1:def-rules-equality). The direction \( (\Rightarrow) \) is the content. It says that from the pair we can read off its coordinates, each in its place.
+In words: to decide whether two pairs are equal, compare first coordinates with first coordinates and second with second; nothing else matters, and both comparisons must succeed. The direction \( (\impby) \) is nothing new: equal inputs give equal pairs, as for any construction (\( \rulename{=E} \), @fd1:def-rules-equality). The direction \( (\imp) \) is the content. It says that from the pair we can read off its coordinates, each in its place.
 
 We do not say here **what** the object \( (a, b) \) is. Besides the characteristic property, we use one working convention: pairs and \( n \)-tuples are a different kind of object from numbers, just as sets are (Section 1.2), so **a pair is not a number**; and tuples of different lengths are different kinds of object, so a triple is not a pair. Nothing else about pairs is used in this chapter. *Axiomatic Set Theory* shows that a pair with this property can be built from sets alone, so that nothing new has to be assumed. Until then, the existence of pairs with this property is taken as given, alongside the working rules (W1)–(W6) of Section 1.2.
 
@@ -65,7 +65,7 @@ Yes for the first: \( x^3 = -8 \) forces \( x = -2 \) (uniqueness), and \( (-2)^
 
 **Nonexample by minimal change.** Replace the parentheses by braces. The set \( \{1, 2\} \) has the same two numbers as the pair \( (1, 2) \), but the characteristic property fails for sets: \( \{1, 2\} = \{2, 1\} \), and yet \( 1 \ne 2 \). What survives is membership: \( 1 \) and \( 2 \) are both in \( \{1, 2\} \). What is lost is order, the one thing the pair was made to keep.
 
-**Why this definition.** Only \( (\Rightarrow) \) carries content. Without it, the pair could forget its coordinates, as \( \{1, 2\} \) forgets which number came first. The direction \( (\Leftarrow) \) could be dropped from the definition without loss: \( \rulename{=E} \) already gives it for \( (a, b) \), as for any construction. It is stated so that the property reads as a single test for equality of pairs.
+**Why this definition.** Only \( (\imp) \) carries content. Without it, the pair could forget its coordinates, as \( \{1, 2\} \) forgets which number came first. The direction \( (\impby) \) could be dropped from the definition without loss: \( \rulename{=E} \) already gives it for \( (a, b) \), as for any construction. It is stated so that the property reads as a single test for equality of pairs.
 
 **Longer lists.** The same idea gives ordered triples \( (a, b, c) \), and more generally ordered **\( n \)-tuples** \( (x_1, \dots, x_n) \) for \( n \in \nN \), \( n \ge 2 \). Like pairs, \( n \)-tuples are taken as given, and the \( n \)-tuples with all coordinates in a set form a set, by the working rule (W5) of Section 1.2. Two \( n \)-tuples are equal if and only if they agree in every place: \( (x_1, \dots, x_n) = (y_1, \dots, y_n) \) means \( x_k = y_k \) for every \( k \in \{1, \dots, n\} \). A triple is a new kind of object, not a pair whose first coordinate is a pair (by the convention stated after @def-ordered-pair). The pairs \( ((1, 2), 3) \) and \( (1, (2, 3)) \) carry the same three numbers in the same order, and it is tempting to call both "the triple \( (1, 2, 3) \)"; that is an identification made by convention, and exercise A1 asks whether the two pairs are equal.
 
@@ -99,9 +99,9 @@ In words: an element of \( A \times B \) is **a pair**, and **there exist** coor
 
 For a pair the condition simplifies, and we use the simpler form constantly:
 \[
-(x, y) \in A \times B \iff x \in A \text{ and } y \in B . \tag{$\ast$}
+(x, y) \in A \times B \eqv x \in A \text{ and } y \in B . \tag{$\ast$}
 \]
-Here is why. If \( x \in A \) and \( y \in B \), then \( x \) and \( y \) themselves are coordinates of the required kind, and \( (x, y) \in A \times B \) by \( \rulename{\exists I} \). Conversely, let \( (x, y) \in A \times B \). Then there are \( a \in A \) and \( b \in B \) with \( (x, y) = (a, b) \) [\( \rulename{\exists E} \)], and the characteristic property (@def-ordered-pair) gives \( x = a \) and \( y = b \). So \( x \in A \) and \( y \in B \). The characteristic property is used exactly once, in the direction \( (\Rightarrow) \); without it, \( (x, y) \) might equal \( (a, b) \) with the coordinates swapped or lost, and nothing could be concluded.
+Here is why. If \( x \in A \) and \( y \in B \), then \( x \) and \( y \) themselves are coordinates of the required kind, and \( (x, y) \in A \times B \) by \( \rulename{\exists I} \). Conversely, let \( (x, y) \in A \times B \). Then there are \( a \in A \) and \( b \in B \) with \( (x, y) = (a, b) \) [\( \rulename{\exists E} \)], and the characteristic property (@def-ordered-pair) gives \( x = a \) and \( y = b \). So \( x \in A \) and \( y \in B \). The characteristic property is used exactly once, in the direction \( (\imp) \); without it, \( (x, y) \) might equal \( (a, b) \) with the coordinates swapped or lost, and nothing could be concluded.
 
 We write \( (\ast) \) for this equivalence in the rest of the section. It is the reason a product is easy to work with: membership of a pair in a product is checked one coordinate at a time.
 
@@ -249,7 +249,7 @@ By @prp-subset-antisymmetric, the two sets are equal. The picture found the answ
 The degenerate law of the proposition deserves a second look, because it is easy to misuse.
 
 ::: {.remark}
-Combining the two \( \emptyset \) laws with one more step gives the full description of an empty product: \( A \times B = \emptyset \) **if and only if** \( A = \emptyset \) or \( B = \emptyset \). The direction \( (\Leftarrow) \) is the pair of \( \emptyset \) laws. For \( (\Rightarrow) \), suppose \( A \times B = \emptyset \). If \( A \) has an element \( a \) and \( B \) has an element \( b \), then \( (a, b) \in A \times B = \emptyset \), which is impossible. So it is not the case that both sets have an element; by excluded middle (@fd1:prp-excluded-middle) applied to "\( A \) has an element", either \( A \) has none, and then \( A = \emptyset \) by @prp-empty-set-unique, or \( A \) has one, and then \( B \) has none, so \( B = \emptyset \).
+Combining the two \( \emptyset \) laws with one more step gives the full description of an empty product: \( A \times B = \emptyset \) **if and only if** \( A = \emptyset \) or \( B = \emptyset \). The direction \( (\impby) \) is the pair of \( \emptyset \) laws. For \( (\imp) \), suppose \( A \times B = \emptyset \). If \( A \) has an element \( a \) and \( B \) has an element \( b \), then \( (a, b) \in A \times B = \emptyset \), which is impossible. So it is not the case that both sets have an element; by excluded middle (@fd1:prp-excluded-middle) applied to "\( A \) has an element", either \( A \) has none, and then \( A = \emptyset \) by @prp-empty-set-unique, or \( A \) has one, and then \( B \) has none, so \( B = \emptyset \).
 :::
 
 ::: {.warning}
@@ -409,7 +409,7 @@ Here is a proof of the inclusion \( (\supseteq) \) of \( A \times (B \cap C) = (
 :::
 
 ::: {.solution}
-The move is the second half of the section's move, the characteristic property of pairs (@def-ordered-pair) in the direction \( (\Rightarrow) \). An equation between pairs splits into equations between coordinates.
+The move is the second half of the section's move, the characteristic property of pairs (@def-ordered-pair) in the direction \( (\imp) \). An equation between pairs splits into equations between coordinates.
 
 The completed last sentence: *By the characteristic property, \( a = a' \) and \( b = c \); so \( b \in B \) and \( b = c \in C \), hence \( b \in B \cap C \), and \( p = (a, b) \in A \times (B \cap C) \).*
 
@@ -500,7 +500,7 @@ Let \( A \) and \( B \) be sets. Prove that \( A \times B \subseteq B \times A \
 ::: {.solution}
 [Hint 1]
 
-For \( (\Rightarrow) \), the empty cases are easy, so assume both sets have elements. To show \( A \subseteq B \), you need to test an element \( a \in A \); put it into a pair that is sure to lie in \( A \times B \).
+For \( (\imp) \), the empty cases are easy, so assume both sets have elements. To show \( A \subseteq B \), you need to test an element \( a \in A \); put it into a pair that is sure to lie in \( A \times B \).
 :::
 
 ::: {.solution}
@@ -510,9 +510,9 @@ Fix \( b_0 \in B \). For \( a \in A \), the pair \( (a, b_0) \) lies in \( A \ti
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) If \( A = B \), then \( A \times B = B \times A \), and in particular \( A \times B \subseteq B \times A \). If \( A = \emptyset \), then \( A \times B = \emptyset \) by @prp-product-set-laws, and \( \emptyset \) is a subset of every set. If \( B = \emptyset \), likewise \( A \times B = A \times \emptyset = \emptyset \).
+\( (\impby) \) If \( A = B \), then \( A \times B = B \times A \), and in particular \( A \times B \subseteq B \times A \). If \( A = \emptyset \), then \( A \times B = \emptyset \) by @prp-product-set-laws, and \( \emptyset \) is a subset of every set. If \( B = \emptyset \), likewise \( A \times B = A \times \emptyset = \emptyset \).
 
-\( (\Rightarrow) \) Suppose \( A \times B \subseteq B \times A \). By excluded middle (@fd1:prp-excluded-middle), each of \( A \) and \( B \) either has an element or has none, and a set with no elements is \( \emptyset \) (@prp-empty-set-unique). If \( A = \emptyset \) or \( B = \emptyset \), we are done. In the remaining case both have elements: fix \( a_0 \in A \) and \( b_0 \in B \) (\( \rulename{\exists E} \) twice, with fresh names).
+\( (\imp) \) Suppose \( A \times B \subseteq B \times A \). By excluded middle (@fd1:prp-excluded-middle), each of \( A \) and \( B \) either has an element or has none, and a set with no elements is \( \emptyset \) (@prp-empty-set-unique). If \( A = \emptyset \) or \( B = \emptyset \), we are done. In the remaining case both have elements: fix \( a_0 \in A \) and \( b_0 \in B \) (\( \rulename{\exists E} \) twice, with fresh names).
 
 *\( A \subseteq B \).* Let \( a \in A \). Then \( (a, b_0) \in A \times B \) by \( (\ast) \), so \( (a, b_0) \in B \times A \) by the hypothesis. By \( (\ast) \) again, \( a \in B \) (and \( b_0 \in A \)).
 
@@ -523,14 +523,14 @@ By @prp-subset-antisymmetric, \( A = B \). This proves the equivalence.
 Both witnesses are needed. With \( B = \emptyset \) there is no \( b_0 \), and indeed then \( A \times B \subseteq B \times A \) holds for every \( A \), including \( A \ne B \): the inclusion \( \{1\} \times \emptyset \subseteq \emptyset \times \{1\} \) is \( \emptyset \subseteq \emptyset \).
 
 **Marking scheme.** (10 points)
-- 2: \( (\Leftarrow) \): all three cases, including that an empty factor makes \( A \times B \) empty and hence a subset of anything.
-- 2: \( (\Rightarrow) \): splits off the empty cases and, in the remaining case, names witnesses \( a_0 \in A \) and \( b_0 \in B \).
+- 2: \( (\impby) \): all three cases, including that an empty factor makes \( A \times B \) empty and hence a subset of anything.
+- 2: \( (\imp) \): splits off the empty cases and, in the remaining case, names witnesses \( a_0 \in A \) and \( b_0 \in B \).
 - 2: \( A \subseteq B \), through a pair \( (a, b_0) \) with an arbitrary \( a \in A \).
 - 2: \( B \subseteq A \), through a pair \( (a_0, b) \) with an arbitrary \( b \in B \).
 - 2: uses the characteristic property (directly or through \( (\ast) \)) to read the coordinates off a pair of \( B \times A \), and concludes \( A = B \) by two inclusions.
 
 Fatal errors (0 for the step): testing inclusion on particular elements only (entry (N1) of *Logic and Proof*, Chapter 8's catalogue); using \( b_0 \) without having shown that \( B \) has an element; concluding \( A = B \) from \( A \times B = B \times A \) "by canceling" without an element argument.
-A proof of \( (\Rightarrow) \) by contraposition (assume \( A \ne B \) and both nonempty, and exhibit a pair of \( A \times B \) outside \( B \times A \)) earns full marks if it finds the pair: 2 points for the witnesses and 4 for the pair and the check that it is outside \( B \times A \), in place of the two inclusions.
+A proof of \( (\imp) \) by contraposition (assume \( A \ne B \) and both nonempty, and exhibit a pair of \( A \times B \) outside \( B \times A \)) earns full marks if it finds the pair: 2 points for the witnesses and 4 for the pair and the check that it is outside \( B \times A \), in place of the two inclusions.
 :::
 
 ### R. Review

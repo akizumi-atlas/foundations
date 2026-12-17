@@ -24,7 +24,7 @@ All seven are method boxes; each section that introduces one cites it from then 
 - **Disproof by counterexample, proof by example** (@exm-method-counterexample). One instance refutes a "for every"; one witness proves a "there exists". (Section 1.1)
 - **Element-chasing** (@exm-method-element-chasing). To prove \( A \subseteq B \): "let \( x \in A \)", unwind the definition of \( A \), and rewind into the definition of \( B \). (Section 1.2)
 - **Two inclusions** (@exm-method-double-inclusion). To prove \( A = B \): prove \( A \subseteq B \) and \( B \subseteq A \). (Section 1.2)
-- **A chain of equivalences** (@exm-method-chain-of-iff). For \( L = R \): \( x \in L \iff \dots \iff x \in R \), each step a definition or a named law of logic. (Section 1.3)
+- **A chain of equivalences** (@exm-method-chain-of-iff). For \( L = R \): \( x \in L \eqv \dots \eqv x \in R \), each step a definition or a named law of logic. (Section 1.3)
 - **Existence and uniqueness** (@exm-method-uniqueness). Produce one object, then show that any two are equal. (Section 1.4)
 
 ## Threads

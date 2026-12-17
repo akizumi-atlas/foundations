@@ -337,7 +337,7 @@ Let \( R \) be a relation on \( X \), let \( R^{-1} \) be its inverse relation (
 ::: {.solution}
 Recall that \( (x, y) \in R^{-1} \) if and only if \( (y, x) \in R \).
 
-(a) *Symmetric.* \( (\Rightarrow) \) Let \( R \) be symmetric. If \( (x, y) \in R \), then \( (y, x) \in R \), that is, \( (x, y) \in R^{-1} \); so \( R \subseteq R^{-1} \). If \( (x, y) \in R^{-1} \), then \( (y, x) \in R \), so \( (x, y) \in R \) by symmetry; so \( R^{-1} \subseteq R \). By @prp-subset-antisymmetric, \( R = R^{-1} \). \( (\Leftarrow) \) If \( R = R^{-1} \) and \( x \mathrel{R} y \), then \( (x, y) \in R^{-1} \), so \( (y, x) \in R \).
+(a) *Symmetric.* \( (\imp) \) Let \( R \) be symmetric. If \( (x, y) \in R \), then \( (y, x) \in R \), that is, \( (x, y) \in R^{-1} \); so \( R \subseteq R^{-1} \). If \( (x, y) \in R^{-1} \), then \( (y, x) \in R \), so \( (x, y) \in R \) by symmetry; so \( R^{-1} \subseteq R \). By @prp-subset-antisymmetric, \( R = R^{-1} \). \( (\impby) \) If \( R = R^{-1} \) and \( x \mathrel{R} y \), then \( (x, y) \in R^{-1} \), so \( (y, x) \in R \).
 
 *Antisymmetric.* A pair \( (x, y) \) lies in \( R \cap R^{-1} \) exactly when \( x \mathrel{R} y \) and \( y \mathrel{R} x \), and it lies in \( \Delta_X \) exactly when \( x = y \) (by the characteristic property of pairs, @def-ordered-pair). So "\( R \cap R^{-1} \subseteq \Delta_X \)" says: for all \( x, y \in X \), if \( x \mathrel{R} y \) and \( y \mathrel{R} x \), then \( x = y \). That is antisymmetry, word for word.
 

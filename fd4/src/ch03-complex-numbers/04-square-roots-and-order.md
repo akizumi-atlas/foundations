@@ -106,7 +106,7 @@ With square roots in hand, a quadratic equation with complex coefficients is sol
 
 Let \( a, b, c \in \nC \) with \( a \ne 0 \), and let \( d \in \nC \) be a square root of \( b^2 - 4ac \) (one exists by @prp-complex-square-roots). Then for \( z \in \nC \),
 \[
-az^2 + bz + c = 0 \iff z = \frac{-b + d}{2a} \ \text{ or } \ z = \frac{-b - d}{2a} .
+az^2 + bz + c = 0 \eqv z = \frac{-b + d}{2a} \ \text{ or } \ z = \frac{-b - d}{2a} .
 \]
 The two solutions coincide if and only if \( b^2 - 4ac = 0 \).
 :::

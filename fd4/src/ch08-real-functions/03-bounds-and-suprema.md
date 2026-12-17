@@ -58,9 +58,9 @@ Likewise, if \( i \) is a lower bound of \( A \), then \( i = \inf A \) if and o
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) Let \( s = \sup A \) and \( \varepsilon > 0 \). Then \( s - \varepsilon < s \). If \( s - \varepsilon \) were an upper bound of \( A \), the least-upper-bound property (S2) would give \( s \le s - \varepsilon \), which is false. So some \( a \in A \) fails \( a \le s - \varepsilon \); by totality of the order (@fd3:prp-ordered-ring-rules (i)), \( a > s - \varepsilon \).
+\( (\imp) \) Let \( s = \sup A \) and \( \varepsilon > 0 \). Then \( s - \varepsilon < s \). If \( s - \varepsilon \) were an upper bound of \( A \), the least-upper-bound property (S2) would give \( s \le s - \varepsilon \), which is false. So some \( a \in A \) fails \( a \le s - \varepsilon \); by totality of the order (@fd3:prp-ordered-ring-rules (i)), \( a > s - \varepsilon \).
 
-\( (\Leftarrow) \) Assume the condition, and let \( u \) be an upper bound of \( A \). Suppose \( u < s \), and put \( \varepsilon \coloneqq s - u > 0 \). The condition gives \( a \in A \) with \( a > s - \varepsilon = u \), against \( u \) being an upper bound. So \( s \le u \) by totality. Hence \( s \) is an upper bound, (S1), and is at most every upper bound, (S2): it is the supremum.
+\( (\impby) \) Assume the condition, and let \( u \) be an upper bound of \( A \). Suppose \( u < s \), and put \( \varepsilon \coloneqq s - u > 0 \). The condition gives \( a \in A \) with \( a > s - \varepsilon = u \), against \( u \) being an upper bound. So \( s \le u \) by totality. Hence \( s \) is an upper bound, (S1), and is at most every upper bound, (S2): it is the supremum.
 
 For the infimum, apply the supremum statement to \( -A \) and the upper bound \( -i \) (@prp-real-infimum (a)). By the proof of @prp-real-infimum (b), \( i = \inf A \) if and only if \( -i = \sup(-A) \); and \( -a > -i - \varepsilon \) if and only if \( a < i + \varepsilon \).
 
@@ -157,7 +157,7 @@ The witness half is the gap. Given \( \varepsilon > 0 \), we want \( x \ge 0 \) 
 \]
 For \( \varepsilon \ge 1 \) the right side is at most \( 0 \) and any \( x > 0 \) works. For \( 0 < \varepsilon < 1 \), work backwards: multiply by \( 1 + x \), collect \( x \):
 \[
-x > (1 - \varepsilon)(1 + x) \iff \varepsilon x > 1 - \varepsilon \iff x > \frac{1}{\varepsilon} - 1 .
+x > (1 - \varepsilon)(1 + x) \eqv \varepsilon x > 1 - \varepsilon \eqv x > \frac{1}{\varepsilon} - 1 .
 \]
 So \( x \coloneqq 1/\varepsilon \) is a clean choice, a little larger than needed. Does it also cover \( \varepsilon \ge 1 \)? At \( x = 1/\varepsilon \) the value is \( 1/(1 + \varepsilon) \), and \( 1/(1 + \varepsilon) > 1 - \varepsilon \) means \( 1 > (1 - \varepsilon)(1 + \varepsilon) = 1 - \varepsilon^2 \), true for every \( \varepsilon > 0 \). One choice, no cases; the restriction \( \varepsilon < 1 \) was needed only while solving backwards.
 

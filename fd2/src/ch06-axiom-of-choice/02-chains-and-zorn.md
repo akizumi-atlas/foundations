@@ -145,7 +145,7 @@ By the method of @exm-method-maximality. A partial object should be a set that m
 | Givens | Goal |
 |---|---|
 | \( \sim \) an equivalence relation on \( X \) | \( S \subseteq X \) meeting every class in exactly one element |
-| \( P \): the \( S \subseteq X \) with \( s \sim t \Rightarrow s = t \) (each class met at most once), ordered by \( \subseteq \) | Zorn's hypotheses: \( P \ne \emptyset \), and every non-empty chain has an upper bound in \( P \) |
+| \( P \): the \( S \subseteq X \) with \( s \sim t \imp s = t \) (each class met at most once), ordered by \( \subseteq \) | Zorn's hypotheses: \( P \ne \emptyset \), and every non-empty chain has an upper bound in \( P \) |
 | \( \emptyset \in P \); for a chain \( \sC \), try \( \bigcup \sC \): the condition mentions two elements (@lem-chain-union (b)) | a maximal \( M \in P \) meets every class |
 | \( M \) maximal; suppose the class \( [x] \) is missed | \( M \cup \{x\} \in P \), strictly larger: a contradiction (@exm-method-choosing-the-form) |
 
@@ -157,10 +157,10 @@ Let \( P \) be the set of \( S \subseteq X \) such that for all \( s, t \in S \)
 Suppose some class \( [x] \) (@def-equivalence-class) contains no element of \( M \). Then \( x \notin M \), since \( x \in [x] \) by (Eq1). And \( M \cup \{x\} \in P \): let \( s, t \in M \cup \{x\} \) with \( s \sim t \). If both lie in \( M \), then \( s = t \). If \( s = x \) and \( t \in M \), then \( t \sim x \) by (Eq2), so \( t \in [x] \cap M \), which is impossible; the case \( t = x \), \( s \in M \) is the same with the letters exchanged; and if \( s = t = x \), there is nothing to show. So \( M \subsetneq M \cup \{x\} \) in \( P \), contradicting maximality. Hence \( M \) meets every class, and by the condition defining \( P \) in at most one element: \( S \coloneqq M \) works.
 :::
 
-The axiom of choice gives the same set in one line, by choosing one element from each class; the template's advantage shows when the pieces interact, as in the next subsection. On \( \nR \), the relation \( x \sim y \iff x - y \in \nQ \) is an equivalence relation (Section 5.2, after @exm-reals-mod-integers). A set of representatives for it inside \( [0, 1] \) is a set of real numbers that *Measure, Integration, and Real Analysis*, Chapter 2 shows has no length, and no formula for one is known.
+The axiom of choice gives the same set in one line, by choosing one element from each class; the template's advantage shows when the pieces interact, as in the next subsection. On \( \nR \), the relation \( x \sim y \eqv x - y \in \nQ \) is an equivalence relation (Section 5.2, after @exm-reals-mod-integers). A set of representatives for it inside \( [0, 1] \) is a set of real numbers that *Measure, Integration, and Real Analysis*, Chapter 2 shows has no length, and no formula for one is known.
 
 ::: {.check}
-Let \( X = \nZ \) and \( m \sim n \iff m - n \) is even. Describe the partial objects of @exm-zorn-representatives that have two elements, and the maximal ones.
+Let \( X = \nZ \) and \( m \sim n \eqv m - n \) is even. Describe the partial objects of @exm-zorn-representatives that have two elements, and the maximal ones.
 :::
 
 ::: {.solution}

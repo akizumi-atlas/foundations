@@ -49,7 +49,7 @@ The attempt meets three obstacles, one for each part.
 
 ② **Onto.** We know nothing about the elements of \( M \) one by one, so we cannot show "each \( x \in M \) is \( s(\dots s(e)) \)" directly. What we have is (P5) for \( M \), which speaks about subsets. So look at the image of \( \varphi \): it contains \( e \) and is closed under \( s \), and (P5) does the rest, by @exm-method-closed-subset.
 
-③ **One-to-one.** Prove "\( \varphi(m) = \varphi(n) \Rightarrow m = n \)" by induction on \( n \). If \( m \) is fixed before the induction, the hypothesis at \( n \) speaks about that one \( m \), while the step needs it at the predecessor of \( m \). So "for every \( m \)" goes inside the property. The base and the step then use (P3) and (P4) for \( M \): a successor is never \( e \), and equal successors have equal predecessors.
+③ **One-to-one.** Prove "\( \varphi(m) = \varphi(n) \imp m = n \)" by induction on \( n \). If \( m \) is fixed before the induction, the hypothesis at \( n \) speaks about that one \( m \), while the step needs it at the predecessor of \( m \). So "for every \( m \)" goes inside the property. The base and the step then use (P3) and (P4) for \( M \): a successor is never \( e \), and equal successors have equal predecessors.
 
 For (c), compose: go back from \( M \) to \( \nN \) along \( \varphi^{-1} \), then forward to \( M' \) along \( \varphi' \).
 
@@ -58,7 +58,7 @@ For (c), compose: go back from \( M \) to \( \nN \) along \( \varphi^{-1} \), th
 | \( (M, e, s) \) a Peano system | \( \varphi \colon \nN \to M \), \( \varphi(0) = e \), \( \varphi(\mathrm{S}(n)) = s(\varphi(n)) \), bijective |
 | @thm-omega-recursion with \( X = M \), \( a = e \), \( g(n, x) = s(x) \) | (a): such a \( \varphi \) exists, and only one |
 | the image \( \varphi(\nN) \) contains \( e \) and is closed under \( s \) | onto, by (P5) for \( M \) |
-| \( Q(n) \): for every \( m \), \( \varphi(m) = \varphi(n) \Rightarrow m = n \) | one-to-one: base by (P3), step by (P4) for \( M \) |
+| \( Q(n) \): for every \( m \), \( \varphi(m) = \varphi(n) \imp m = n \) | one-to-one: base by (P3), step by (P4) for \( M \) |
 
 *Before reading on: which axiom of \( M \) gives surjectivity, and which give injectivity?*
 :::
@@ -180,9 +180,9 @@ by @def-omega-arithmetic (b), part (a) just proved, the hypothesis, the second e
 
 *(c)* By @prp-omega-order-arithmetic (a), \( m < n \) if and only if \( n = m + j \) for some \( j \in \nN \) with \( j \ne 0 \).
 
-\( (\Rightarrow) \) Let \( n = m + j \) with \( j \ne 0 \). By (a), \( \varphi(n) = \varphi(m) \oplus \varphi(j) \). Put \( z \coloneqq \varphi(j) \). Since \( \varphi \) is injective (@thm-peano-categoricity (b)), \( j \ne 0 \) gives \( z \ne \varphi(0) = e \).
+\( (\imp) \) Let \( n = m + j \) with \( j \ne 0 \). By (a), \( \varphi(n) = \varphi(m) \oplus \varphi(j) \). Put \( z \coloneqq \varphi(j) \). Since \( \varphi \) is injective (@thm-peano-categoricity (b)), \( j \ne 0 \) gives \( z \ne \varphi(0) = e \).
 
-\( (\Leftarrow) \) Let \( z \in M \) with \( z \ne e \) and \( \varphi(n) = \varphi(m) \oplus z \). Since \( \varphi \) is onto (@thm-peano-categoricity (b)), \( z = \varphi(j) \) for some \( j \in \nN \), and \( j \ne 0 \) because \( \varphi(0) = e \ne z \). By (a), \( \varphi(n) = \varphi(m) \oplus \varphi(j) = \varphi(m + j) \), so \( n = m + j \) by injectivity. Hence \( m < n \). This proves the proposition.
+\( (\impby) \) Let \( z \in M \) with \( z \ne e \) and \( \varphi(n) = \varphi(m) \oplus z \). Since \( \varphi \) is onto (@thm-peano-categoricity (b)), \( z = \varphi(j) \) for some \( j \in \nN \), and \( j \ne 0 \) because \( \varphi(0) = e \ne z \). By (a), \( \varphi(n) = \varphi(m) \oplus \varphi(j) = \varphi(m + j) \), so \( n = m + j \) by injectivity. Hence \( m < n \). This proves the proposition.
 :::
 
 So once a Peano system carries an addition and a multiplication obeying the recursive equations, \( \varphi \) is an isomorphism for them too, and the order defined from \( \oplus \) as in (c) is carried along as well. Nothing about \( \oplus \) and \( \otimes \) was assumed beyond the four equations.

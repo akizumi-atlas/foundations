@@ -29,7 +29,7 @@ Let \( f \colon X \to Y \) be a function and \( A \subseteq X \). The **image** 
 \]
 We also write it \( \{ f(a) : a \in A \} \). In symbols, for every \( y \),
 \[
-    y \in f(A) \iff y \in Y \wedge \exists a \in A\ \, f(a) = y .
+    y \in f(A) \eqv y \in Y \wedge \exists a \in A\ \, f(a) = y .
 \]
 :::
 
@@ -40,7 +40,7 @@ Let \( f \colon X \to Y \) be a function and \( B \subseteq Y \). The **preimage
 \[
     f^{-1}(B) \coloneqq \{ x \in X : f(x) \in B \}.
 \]
-In symbols, for every \( x \), \( x \in f^{-1}(B) \iff x \in X \wedge f(x) \in B \). The preimage is defined for **every** function \( f \), whether or not \( f \) has an inverse.
+In symbols, for every \( x \), \( x \in f^{-1}(B) \eqv x \in X \wedge f(x) \in B \). The preimage is defined for **every** function \( f \), whether or not \( f \) has an inverse.
 :::
 
 In Section 2.2 a point \( x \) with \( f(x) = y \) was called a preimage of \( y \); that is, \( x \in f^{-1}(\{y\}) \). So the preimages of a point \( y \) are the elements of the preimage of the set \( \{y\} \).
@@ -124,16 +124,16 @@ For every \( x \in \nR \),
 \[
 \begin{aligned}
     x \in f^{-1}([1, 4])
-    &\iff 1 \le x^2 \le 4
-     \iff 1 \le \abs{x} \le 2 \\
-    &\iff x \in [-2, -1] \cup [1, 2] .
+    &\eqv 1 \le x^2 \le 4
+     \eqv 1 \le \abs{x} \le 2 \\
+    &\eqv x \in [-2, -1] \cup [1, 2] .
 \end{aligned}
 \]
 The first step is @def-preimage. The second uses \( x^2 = \abs{x}^2 \) and @fd1:thm-squares-order with \( s, t \) among \( 1 \), \( \abs{x} \), \( 2 \). The third splits by the sign of \( x \): for \( x \ge 0 \), \( \abs{x} = x \), and for \( x < 0 \), \( \abs{x} = -x \). So the two sets have the same elements.
 
 (c) For every \( x \in \nR \), \( f(x) = x^2 \ge 0 > -1 \), so \( f(x) \in \{-1\} \) never holds. The preimage is empty, although \( \{-1\} \) is not.
 
-(d) First \( f([0, 1]) = [0, 1] \), by the argument of (a): a square of a number in \( [0, 1] \) lies in \( [0, 1] \), and each \( y \in [0, 1] \) is \( (\sqrt y)^2 \) with \( \sqrt y \in [0, 1] \). Then, as in (b), for every \( x \in \nR \), \( x \in f^{-1}([0, 1]) \iff 0 \le x^2 \le 1 \iff \abs{x} \le 1 \iff x \in [-1, 1] \).
+(d) First \( f([0, 1]) = [0, 1] \), by the argument of (a): a square of a number in \( [0, 1] \) lies in \( [0, 1] \), and each \( y \in [0, 1] \) is \( (\sqrt y)^2 \) with \( \sqrt y \in [0, 1] \). Then, as in (b), for every \( x \in \nR \), \( x \in f^{-1}([0, 1]) \eqv 0 \le x^2 \le 1 \eqv \abs{x} \le 1 \eqv x \in [-1, 1] \).
 :::
 
 Part (d) is worth a second look. We started with \( [0, 1] \), pushed it forwards and pulled it back, and got the bigger set \( [-1, 1] \). The negative numbers came in because they have the same squares as the positive ones. That is a failure of injectivity, and the subsection "There and back" later in this section proves that it is the only way the round trip can grow a set.
@@ -211,16 +211,16 @@ Unwind each side at a point \( x \in X \). A preimage turns "\( x \) is in the p
 :::
 
 ::: {.proof}
-Every set in the four laws is a subset of \( X \): a preimage is one by @def-preimage, a union of subsets of \( X \) is one because each of its elements lies in some \( f^{-1}(B_i) \subseteq X \), an intersection in \( X \) and a difference \( X \setminus \cdot \) are subsets of \( X \) by @def-family-union-intersection and @def-set-operations, and \( f^{-1}(B) \setminus f^{-1}(C) \subseteq f^{-1}(B) \). For two subsets \( S, T \) of \( X \), a point outside \( X \) lies in neither, so by @def-set-equality, \( S = T \) holds as soon as \( x \in S \iff x \in T \) for every \( x \in X \). Let \( x \in X \). In each chain below, the steps labeled (P) are @def-preimage, which applies because \( x \in X \); the others are named.
+Every set in the four laws is a subset of \( X \): a preimage is one by @def-preimage, a union of subsets of \( X \) is one because each of its elements lies in some \( f^{-1}(B_i) \subseteq X \), an intersection in \( X \) and a difference \( X \setminus \cdot \) are subsets of \( X \) by @def-family-union-intersection and @def-set-operations, and \( f^{-1}(B) \setminus f^{-1}(C) \subseteq f^{-1}(B) \). For two subsets \( S, T \) of \( X \), a point outside \( X \) lies in neither, so by @def-set-equality, \( S = T \) holds as soon as \( x \in S \eqv x \in T \) for every \( x \in X \). Let \( x \in X \). In each chain below, the steps labeled (P) are @def-preimage, which applies because \( x \in X \); the others are named.
 
 (a)
 \[
 \begin{aligned}
     x \in f^{-1}\Bigl(\bigcup_{i \in I} B_i\Bigr)
-    &\iff f(x) \in \bigcup_{i \in I} B_i && \text{(P)} \\
-    &\iff \exists i \in I,\ f(x) \in B_i && \text{(union)} \\
-    &\iff \exists i \in I,\ x \in f^{-1}(B_i) && \text{(P)} \\
-    &\iff x \in \bigcup_{i \in I} f^{-1}(B_i) && \text{(union).}
+    &\eqv f(x) \in \bigcup_{i \in I} B_i && \text{(P)} \\
+    &\eqv \exists i \in I,\ f(x) \in B_i && \text{(union)} \\
+    &\eqv \exists i \in I,\ x \in f^{-1}(B_i) && \text{(P)} \\
+    &\eqv x \in \bigcup_{i \in I} f^{-1}(B_i) && \text{(union).}
 \end{aligned}
 \]
 The steps marked "union" are @def-family-union-intersection. In the third step, for each fixed \( i \in I \) the statements \( f(x) \in B_i \) and \( x \in f^{-1}(B_i) \) are equivalent, so one holds for some \( i \) exactly when the other does: a witness \( i \) for one is a witness for the other.
@@ -229,10 +229,10 @@ The steps marked "union" are @def-family-union-intersection. In the third step, 
 \[
 \begin{aligned}
     x \in f^{-1}\Bigl(\bigcap_{i \in I} B_i\Bigr)
-    &\iff f(x) \in \bigcap_{i \in I} B_i && \text{(P)} \\
-    &\iff \forall i \in I,\ f(x) \in B_i && \text{(intersection)} \\
-    &\iff \forall i \in I,\ x \in f^{-1}(B_i) && \text{(P)} \\
-    &\iff x \in \bigcap_{i \in I} f^{-1}(B_i) && \text{(intersection).}
+    &\eqv f(x) \in \bigcap_{i \in I} B_i && \text{(P)} \\
+    &\eqv \forall i \in I,\ f(x) \in B_i && \text{(intersection)} \\
+    &\eqv \forall i \in I,\ x \in f^{-1}(B_i) && \text{(P)} \\
+    &\eqv x \in \bigcap_{i \in I} f^{-1}(B_i) && \text{(intersection).}
 \end{aligned}
 \]
 In the second step, the intersection in \( Y \) is \( \{ y \in Y : \forall i \in I,\ y \in B_i \} \), and the clause \( f(x) \in Y \) holds because \( f \) maps into \( Y \). In the last step, the intersection in \( X \) is \( \{ x' \in X : \forall i \in I,\ x' \in f^{-1}(B_i) \} \), and the clause \( x \in X \) holds by assumption. The third step holds for each \( i \), hence for all \( i \) at once.
@@ -241,21 +241,21 @@ In the second step, the intersection in \( Y \) is \( \{ y \in Y : \forall i \in
 \[
 \begin{aligned}
     x \in f^{-1}(Y \setminus B)
-    &\iff f(x) \in Y \setminus B && \text{(P)} \\
-    &\iff f(x) \notin B && (f(x) \in Y) \\
-    &\iff x \notin f^{-1}(B) && \text{(P, negated)} \\
-    &\iff x \in X \setminus f^{-1}(B) && (x \in X).
+    &\eqv f(x) \in Y \setminus B && \text{(P)} \\
+    &\eqv f(x) \notin B && (f(x) \in Y) \\
+    &\eqv x \notin f^{-1}(B) && \text{(P, negated)} \\
+    &\eqv x \in X \setminus f^{-1}(B) && (x \in X).
 \end{aligned}
 \]
-The second and fourth steps are @def-set-operations for \( \setminus \), with the clause that is known to hold dropped. The third negates both sides of the equivalence \( x \in f^{-1}(B) \iff f(x) \in B \), as @fd1:exm-iff-negations allows.
+The second and fourth steps are @def-set-operations for \( \setminus \), with the clause that is known to hold dropped. The third negates both sides of the equivalence \( x \in f^{-1}(B) \eqv f(x) \in B \), as @fd1:exm-iff-negations allows.
 
 (d)
 \[
 \begin{aligned}
     x \in f^{-1}(B \setminus C)
-    &\iff f(x) \in B \wedge f(x) \notin C \\
-    &\iff x \in f^{-1}(B) \wedge x \notin f^{-1}(C) \\
-    &\iff x \in f^{-1}(B) \setminus f^{-1}(C),
+    &\eqv f(x) \in B \wedge f(x) \notin C \\
+    &\eqv x \in f^{-1}(B) \wedge x \notin f^{-1}(C) \\
+    &\eqv x \in f^{-1}(B) \setminus f^{-1}(C),
 \end{aligned}
 \]
 by (P) and @def-set-operations in the first step, (P) and @fd1:exm-iff-negations in the second, and @def-set-operations in the third.
@@ -291,9 +291,9 @@ Both sides are subsets of \( X \) by @def-preimage, so, as in the proof of @thm-
 \[
 \begin{aligned}
     x \in (g \circ f)^{-1}(C)
-    &\iff g(f(x)) \in C
-     \iff f(x) \in g^{-1}(C) \\
-    &\iff x \in f^{-1}\bigl(g^{-1}(C)\bigr).
+    &\eqv g(f(x)) \in C
+     \eqv f(x) \in g^{-1}(C) \\
+    &\eqv x \in f^{-1}\bigl(g^{-1}(C)\bigr).
 \end{aligned}
 \]
 The first step is @def-preimage for \( g \circ f \) with @def-composition; the second is @def-preimage for \( g \), which applies because \( f(x) \in Y \); the third is @def-preimage for \( f \). This proves the proposition.
@@ -386,18 +386,18 @@ The attempt names \( a \in A \) and \( b \in B \) with \( f(a) = y = f(b) \), an
 
 For the converse, run the failure backwards. If equality holds for **all** \( A, B \), use it on the smallest sets that could show a failure of injectivity: two one-point sets \( \{x_1\} \) and \( \{x_2\} \) with \( f(x_1) = f(x_2) \).
 
-*Before reading on: which line of the proof of \( (\Leftarrow) \) uses injectivity, and which line of \( (\Rightarrow) \) uses that equality holds for all sets rather than for one pair?*
+*Before reading on: which line of the proof of \( (\impby) \) uses injectivity, and which line of \( (\imp) \) uses that equality holds for all sets rather than for one pair?*
 :::
 
 ::: {.proof}
 (a) Let \( y \in f(A \cap B) \). By @def-image there is \( c \in A \cap B \) with \( f(c) = y \); name it \( c \). Since \( c \in A \), \( y \in f(A) \), with witness \( c \); since \( c \in B \), \( y \in f(B) \), with witness \( c \). So \( y \in f(A) \cap f(B) \).
 
-(b) \( (\Leftarrow) \) Suppose \( f \) is injective, and let \( A, B \subseteq X \). By (a) it suffices to prove \( f(A) \cap f(B) \subseteq f(A \cap B) \). Let \( y \in f(A) \cap f(B) \). Since \( y \in f(A) \), there is \( a \in A \) with \( f(a) = y \); name it \( a \) \( [\rulename{\exists E}] \). Since \( y \in f(B) \), there is \( b \in B \) with \( f(b) = y \); name it \( b \), a new name \( [\rulename{\exists E}] \). Then \( f(a) = y = f(b) \), so \( a = b \) because \( f \) is injective (@def-injective). Hence \( a \in B \), so \( a \in A \cap B \), and \( y = f(a) \in f(A \cap B) \), with witness \( a \) \( [\rulename{\exists I}] \).
+(b) \( (\impby) \) Suppose \( f \) is injective, and let \( A, B \subseteq X \). By (a) it suffices to prove \( f(A) \cap f(B) \subseteq f(A \cap B) \). Let \( y \in f(A) \cap f(B) \). Since \( y \in f(A) \), there is \( a \in A \) with \( f(a) = y \); name it \( a \) \( [\rulename{\exists E}] \). Since \( y \in f(B) \), there is \( b \in B \) with \( f(b) = y \); name it \( b \), a new name \( [\rulename{\exists E}] \). Then \( f(a) = y = f(b) \), so \( a = b \) because \( f \) is injective (@def-injective). Hence \( a \in B \), so \( a \in A \cap B \), and \( y = f(a) \in f(A \cap B) \), with witness \( a \) \( [\rulename{\exists I}] \).
 
-\( (\Rightarrow) \) Suppose \( f(A \cap B) = f(A) \cap f(B) \) for all \( A, B \subseteq X \). Let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \), and apply the hypothesis to \( A \coloneqq \{x_1\} \) and \( B \coloneqq \{x_2\} \). Now \( f(x_1) \in f(A) \), with witness \( x_1 \), and \( f(x_1) = f(x_2) \in f(B) \), with witness \( x_2 \). So \( f(x_1) \in f(A) \cap f(B) = f(A \cap B) \). Hence there is \( c \in \{x_1\} \cap \{x_2\} \) with \( f(c) = f(x_1) \); name it \( c \). Then \( c = x_1 \) and \( c = x_2 \), so \( x_1 = x_2 \). Since \( x_1, x_2 \) were arbitrary, \( f \) is injective. This proves the theorem.
+\( (\imp) \) Suppose \( f(A \cap B) = f(A) \cap f(B) \) for all \( A, B \subseteq X \). Let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \), and apply the hypothesis to \( A \coloneqq \{x_1\} \) and \( B \coloneqq \{x_2\} \). Now \( f(x_1) \in f(A) \), with witness \( x_1 \), and \( f(x_1) = f(x_2) \in f(B) \), with witness \( x_2 \). So \( f(x_1) \in f(A) \cap f(B) = f(A \cap B) \). Hence there is \( c \in \{x_1\} \cap \{x_2\} \) with \( f(c) = f(x_1) \); name it \( c \). Then \( c = x_1 \) and \( c = x_2 \), so \( x_1 = x_2 \). Since \( x_1, x_2 \) were arbitrary, \( f \) is injective. This proves the theorem.
 :::
 
-The proof of \( (\Rightarrow) \) is direct: it proves \( x_1 = x_2 \) by pushing the one-point sets through the hypothesis, without supposing \( x_1 \ne x_2 \). Read contrapositively, the same sets give the witness of failure: whenever \( f(x_1) = f(x_2) \) with \( x_1 \ne x_2 \), the sets \( \{x_1\} \) and \( \{x_2\} \) have \( f(\{x_1\} \cap \{x_2\}) = f(\emptyset) = \emptyset \) while \( f(\{x_1\}) \cap f(\{x_2\}) = \{f(x_1)\} \). For the squaring map, \( x_1 = -1 \) and \( x_2 = 1 \) is such a pair, and the intervals \( [-1, 0] \) and \( [0, 1] \) of the opening are a larger failure of the same kind.
+The proof of \( (\imp) \) is direct: it proves \( x_1 = x_2 \) by pushing the one-point sets through the hypothesis, without supposing \( x_1 \ne x_2 \). Read contrapositively, the same sets give the witness of failure: whenever \( f(x_1) = f(x_2) \) with \( x_1 \ne x_2 \), the sets \( \{x_1\} \) and \( \{x_2\} \) have \( f(\{x_1\} \cap \{x_2\}) = f(\emptyset) = \emptyset \) while \( f(\{x_1\}) \cap f(\{x_2\}) = \{f(x_1)\} \). For the squaring map, \( x_1 = -1 \) and \( x_2 = 1 \) is such a pair, and the intervals \( [-1, 0] \) and \( [0, 1] \) of the opening are a larger failure of the same kind.
 
 Compare with @exm-image-two-witnesses. The false proof and the true one begin identically. The false one reuses a name and thereby assumes \( a = b \); the true one keeps two names and **proves** \( a = b \), from injectivity, on the one line where the hypothesis is used. That line is the whole difference between a theorem and a false statement.
 
@@ -423,9 +423,9 @@ For (a), a point \( a \in A \) is sent into \( f(A) \), with itself as witness, 
 ::: {.proof}
 (a) Let \( A \subseteq X \) and \( a \in A \). Then \( a \in X \), and \( f(a) \in f(A) \), with witness \( a \). So \( a \in f^{-1}(f(A)) \) by @def-preimage. This proves \( A \subseteq f^{-1}(f(A)) \).
 
-\( (\Leftarrow) \) Suppose \( f \) is injective, and let \( x \in f^{-1}(f(A)) \). Then \( x \in X \) and \( f(x) \in f(A) \), so there is \( a \in A \) with \( f(a) = f(x) \); name it \( a \) \( [\rulename{\exists E}] \). Since \( f \) is injective (@def-injective), \( a = x \), so \( x \in A \). With the inclusion already proved, \( A = f^{-1}(f(A)) \) by @prp-subset-antisymmetric.
+\( (\impby) \) Suppose \( f \) is injective, and let \( x \in f^{-1}(f(A)) \). Then \( x \in X \) and \( f(x) \in f(A) \), so there is \( a \in A \) with \( f(a) = f(x) \); name it \( a \) \( [\rulename{\exists E}] \). Since \( f \) is injective (@def-injective), \( a = x \), so \( x \in A \). With the inclusion already proved, \( A = f^{-1}(f(A)) \) by @prp-subset-antisymmetric.
 
-\( (\Rightarrow) \) Suppose \( A = f^{-1}(f(A)) \) for every \( A \subseteq X \). Let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \). Then \( f(x_2) = f(x_1) \in f(\{x_1\}) \), with witness \( x_1 \), so \( x_2 \in f^{-1}(f(\{x_1\})) \) by @def-preimage. The hypothesis with \( A = \{x_1\} \), a subset of \( X \) because \( x_1 \in X \), gives \( f^{-1}(f(\{x_1\})) = \{x_1\} \), so \( x_2 \in \{x_1\} \). Hence \( x_2 = x_1 \), and \( f \) is injective.
+\( (\imp) \) Suppose \( A = f^{-1}(f(A)) \) for every \( A \subseteq X \). Let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \). Then \( f(x_2) = f(x_1) \in f(\{x_1\}) \), with witness \( x_1 \), so \( x_2 \in f^{-1}(f(\{x_1\})) \) by @def-preimage. The hypothesis with \( A = \{x_1\} \), a subset of \( X \) because \( x_1 \in X \), gives \( f^{-1}(f(\{x_1\})) = \{x_1\} \), so \( x_2 \in \{x_1\} \). Hence \( x_2 = x_1 \), and \( f \) is injective.
 
 (b) Let \( B \subseteq Y \). \( (\subseteq) \) Let \( y \in f(f^{-1}(B)) \). There is \( x \in f^{-1}(B) \) with \( f(x) = y \); name it \( x \). Then \( x \in X \) and \( f(x) \in B \), so \( y \in B \); and \( y \in f(X) \), with witness \( x \). \( (\supseteq) \) Let \( y \in B \cap f(X) \). Since \( y \in f(X) \), there is \( x \in X \) with \( f(x) = y \); name it \( x \). Then \( f(x) = y \in B \), so \( x \in f^{-1}(B) \), and \( y \in f(f^{-1}(B)) \), with witness \( x \). This proves \( f(f^{-1}(B)) = B \cap f(X) \), and \( B \cap f(X) \subseteq B \).
 
@@ -499,7 +499,7 @@ Compute each set, and prove each equality by two inclusions or by a chain of equ
 
 (b) By the definition of the indicator (Section 2.3), \( \ind_{[0, 1]}(x) = 1 \) for \( x \in [0, 1] \) and \( 0 \) otherwise. So \( \ind_{[0, 1]}^{-1}(\{1\}) = [0, 1] \) and \( \ind_{[0, 1]}^{-1}(\{0\}) = \nR \setminus [0, 1] \), each a chain of one equivalence. The image \( \ind_{[0, 1]}([2, 3]) = \{0\} \): every point of \( [2, 3] \) lies outside \( [0, 1] \) and is sent to \( 0 \), and \( 0 \) is hit, for instance by \( 2 \).
 
-(c) Write \( g(x) = (x - 1)^2 - 1 \). The image is \( g([0, 3]) = [-1, 3] \). \( (\subseteq) \) If \( 0 \le a \le 3 \), then \( -1 \le a - 1 \le 2 \), so \( \abs{a - 1} \le 2 \), and hence \( 0 \le (a - 1)^2 = \abs{a - 1}^2 \le 4 \) by @fd1:thm-squares-order applied to \( \abs{a - 1} \) and \( 2 \), and \( -1 \le g(a) \le 3 \). \( (\supseteq) \) Let \( -1 \le y \le 3 \), and take \( a \coloneqq 1 + \sqrt{y + 1} \). Then \( 0 \le \sqrt{y + 1} \le 2 \), so \( a \in [1, 3] \subseteq [0, 3] \), and \( g(a) = (y + 1) - 1 = y \). For the preimages: \( g(x) = 0 \iff x(x - 2) = 0 \iff x \in \{0, 2\} \), so \( g^{-1}(\{0\}) = \{0, 2\} \); and \( -1 \le g(x) \le 0 \iff 0 \le (x - 1)^2 \le 1 \iff \abs{x - 1} \le 1 \iff x \in [0, 2] \), so \( g^{-1}([-1, 0]) = [0, 2] \).
+(c) Write \( g(x) = (x - 1)^2 - 1 \). The image is \( g([0, 3]) = [-1, 3] \). \( (\subseteq) \) If \( 0 \le a \le 3 \), then \( -1 \le a - 1 \le 2 \), so \( \abs{a - 1} \le 2 \), and hence \( 0 \le (a - 1)^2 = \abs{a - 1}^2 \le 4 \) by @fd1:thm-squares-order applied to \( \abs{a - 1} \) and \( 2 \), and \( -1 \le g(a) \le 3 \). \( (\supseteq) \) Let \( -1 \le y \le 3 \), and take \( a \coloneqq 1 + \sqrt{y + 1} \). Then \( 0 \le \sqrt{y + 1} \le 2 \), so \( a \in [1, 3] \subseteq [0, 3] \), and \( g(a) = (y + 1) - 1 = y \). For the preimages: \( g(x) = 0 \eqv x(x - 2) = 0 \eqv x \in \{0, 2\} \), so \( g^{-1}(\{0\}) = \{0, 2\} \); and \( -1 \le g(x) \le 0 \eqv 0 \le (x - 1)^2 \le 1 \eqv \abs{x - 1} \le 1 \eqv x \in [0, 2] \), so \( g^{-1}([-1, 0]) = [0, 2] \).
 :::
 
 ::: {#exr-images-and-preimages-b2}
@@ -540,9 +540,9 @@ Let \( f \colon X \to Y \) and \( X = A \cup B \). Prove that \( f \) is injecti
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) The restrictions are injective by @prp-restriction-properties (d), and \( f(A) \cap f(B) = f(A \cap B) \) by @thm-image-intersection (b), since \( f \) is injective.
+\( (\imp) \) The restrictions are injective by @prp-restriction-properties (d), and \( f(A) \cap f(B) = f(A \cap B) \) by @thm-image-intersection (b), since \( f \) is injective.
 
-\( (\Leftarrow) \) Let \( x, x' \in X \) with \( f(x) = f(x') \). If both lie in \( A \), then \( f|_A(x) = f|_A(x') \) and \( x = x' \) since \( f|_A \) is injective; likewise if both lie in \( B \). Otherwise, since \( X = A \cup B \), one lies in \( A \) and the other in \( B \); by symmetry say \( x \in A \) and \( x' \in B \). Then \( y \coloneqq f(x) = f(x') \) lies in \( f(A) \cap f(B) = f(A \cap B) \), so \( y = f(z) \) for some \( z \in A \cap B \) (@def-image). Now \( x, z \in A \) with \( f|_A(x) = y = f|_A(z) \), so \( x = z \); and \( x', z \in B \) with \( f|_B(x') = f|_B(z) \), so \( x' = z \). Hence \( x = x' \), and \( f \) is injective.
+\( (\impby) \) Let \( x, x' \in X \) with \( f(x) = f(x') \). If both lie in \( A \), then \( f|_A(x) = f|_A(x') \) and \( x = x' \) since \( f|_A \) is injective; likewise if both lie in \( B \). Otherwise, since \( X = A \cup B \), one lies in \( A \) and the other in \( B \); by symmetry say \( x \in A \) and \( x' \in B \). Then \( y \coloneqq f(x) = f(x') \) lies in \( f(A) \cap f(B) = f(A \cap B) \), so \( y = f(z) \) for some \( z \in A \cap B \) (@def-image). Now \( x, z \in A \) with \( f|_A(x) = y = f|_A(z) \), so \( x = z \); and \( x', z \in B \) with \( f|_B(x') = f|_B(z) \), so \( x' = z \). Hence \( x = x' \), and \( f \) is injective.
 :::
 
 ::: {#exr-images-and-preimages-b5}
@@ -585,18 +585,18 @@ Suppose \( a \in B \). Then \( y = f(a) \in f(B) \), with witness \( a \) \( [\r
 
 (b) \( A \setminus B = \{-1\} \), so \( f(A \setminus B) = \{1\} \). But \( f(A) = \{1\} = f(B) \), so \( f(A) \setminus f(B) = \emptyset \). The point \( 1 \) lies in \( f(A \setminus B) \) and not in \( f(A) \setminus f(B) \).
 
-(c) \( (\Leftarrow) \) Suppose \( f \) is injective. By (a) it suffices to show \( f(A \setminus B) \subseteq f(A) \setminus f(B) \). Let \( y \in f(A \setminus B) \), and name \( a \in A \setminus B \) with \( f(a) = y \). Then \( y \in f(A) \), with witness \( a \). Suppose \( y \in f(B) \), and name \( b \in B \) with \( f(b) = y \). Then \( f(a) = f(b) \), so \( a = b \) by injectivity, and \( a \in B \), contradicting \( a \in A \setminus B \). Hence \( y \notin f(B) \), and \( y \in f(A) \setminus f(B) \).
+(c) \( (\impby) \) Suppose \( f \) is injective. By (a) it suffices to show \( f(A \setminus B) \subseteq f(A) \setminus f(B) \). Let \( y \in f(A \setminus B) \), and name \( a \in A \setminus B \) with \( f(a) = y \). Then \( y \in f(A) \), with witness \( a \). Suppose \( y \in f(B) \), and name \( b \in B \) with \( f(b) = y \). Then \( f(a) = f(b) \), so \( a = b \) by injectivity, and \( a \in B \), contradicting \( a \in A \setminus B \). Hence \( y \notin f(B) \), and \( y \in f(A) \setminus f(B) \).
 
-\( (\Rightarrow) \) Suppose equality holds for all \( A, B \subseteq X \). Let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \), and take \( A \coloneqq \{x_1\} \), \( B \coloneqq \{x_2\} \). Then \( f(A) = \{f(x_1)\} = f(B) \), so \( f(A \setminus B) = f(A) \setminus f(B) = \emptyset \). Suppose \( x_1 \ne x_2 \). Then \( x_1 \in A \setminus B \), so \( f(x_1) \in f(A \setminus B) = \emptyset \), which is impossible. Hence \( x_1 = x_2 \), by \( \rulename{RAA} \) (@fd1:def-rule-raa), and \( f \) is injective.
+\( (\imp) \) Suppose equality holds for all \( A, B \subseteq X \). Let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \), and take \( A \coloneqq \{x_1\} \), \( B \coloneqq \{x_2\} \). Then \( f(A) = \{f(x_1)\} = f(B) \), so \( f(A \setminus B) = f(A) \setminus f(B) = \emptyset \). Suppose \( x_1 \ne x_2 \). Then \( x_1 \in A \setminus B \), so \( f(x_1) \in f(A \setminus B) = \emptyset \), which is impossible. Hence \( x_1 = x_2 \), by \( \rulename{RAA} \) (@fd1:def-rule-raa), and \( f \) is injective.
 
 **Marking scheme.** (10 points)
 
 - 3: (a) shows \( a \notin B \) by deriving \( y \in f(B) \) from \( a \in B \), and concludes \( y \in f(A \setminus B) \) with the witness \( a \).
 - 2: (b) computes both sides for the given data.
-- 3: (c) \( (\Leftarrow) \) names two witnesses, \( a \in A \setminus B \) and \( b \in B \), and uses injectivity to identify them.
-- 2: (c) \( (\Rightarrow) \) applies the hypothesis to one-point sets (or any sets that separate \( x_1 \) from \( x_2 \)) and concludes \( x_1 = x_2 \).
+- 3: (c) \( (\impby) \) names two witnesses, \( a \in A \setminus B \) and \( b \in B \), and uses injectivity to identify them.
+- 2: (c) \( (\imp) \) applies the hypothesis to one-point sets (or any sets that separate \( x_1 \) from \( x_2 \)) and concludes \( x_1 = x_2 \).
 
-Fatal errors (0 for the step): using one name for the witnesses of \( y \in f(A \setminus B) \) and \( y \in f(B) \) (entry (N4) of *Logic and Proof*, Chapter 8's catalogue); in \( (\Rightarrow) \), assuming injectivity to compute \( f(A \setminus B) \).
+Fatal errors (0 for the step): using one name for the witnesses of \( y \in f(A \setminus B) \) and \( y \in f(B) \) (entry (N4) of *Logic and Proof*, Chapter 8's catalogue); in \( (\imp) \), assuming injectivity to compute \( f(A \setminus B) \).
 :::
 
 ::: {#exr-images-and-preimages-c2}
@@ -614,7 +614,7 @@ A student proves the following claim: *if \( f \colon X \to Y \) is injective an
 :::
 
 ::: {.solution}
-(a) The claim is true: it is the \( (\Leftarrow) \) half of @prp-image-preimage (a).
+(a) The claim is true: it is the \( (\impby) \) half of @prp-image-preimage (a).
 
 (b) Line (3) fails. The statement \( f(x) \in f(A) \) says only that \( f(a) = f(x) \) for **some** \( a \in A \) (@def-image). To use it, the proof must name that witness by \( \exists \)E, with a fresh name. Line (3) skips the \( \exists \)E and silently takes the witness to be \( x \) itself. The name \( x \) is already in use (line (1) introduced it), so the step breaks the fresh-name condition of \( \exists \)E (*Logic and Proof*, Section 5.6), the condition behind entry (N4) of the catalogue of *Logic and Proof*, Chapter 8. The tell is that injectivity, a hypothesis, is never used: an argument that ignores a necessary hypothesis cannot be right.
 
@@ -683,7 +683,7 @@ g(y) = g(f(x)) = (g \circ f)(x) = (h \circ f)(x) = h(f(x)) = h(y).
 \]
 So \( g \) and \( h \) agree on the image of \( f \), and nothing is said about points outside it.
 
-Now suppose \( f \) is surjective. Every \( y \in Y \) is a value \( f(x) \) (@def-surjective), so \( y \in f(X) \) and \( g(y) = h(y) \), and \( g = h \) by @prp-function-equality. This is the direction \( (\Rightarrow) \) of @thm-cancellation (b): a surjection cancels on the right. The computation shows where surjectivity enters: it makes the set on which \( g \) and \( h \) are forced to agree all of \( Y \).
+Now suppose \( f \) is surjective. Every \( y \in Y \) is a value \( f(x) \) (@def-surjective), so \( y \in f(X) \) and \( g(y) = h(y) \), and \( g = h \) by @prp-function-equality. This is the direction \( (\imp) \) of @thm-cancellation (b): a surjection cancels on the right. The computation shows where surjectivity enters: it makes the set on which \( g \) and \( h \) are forced to agree all of \( Y \).
 :::
 
 ::: {#exr-images-and-preimages-r7}

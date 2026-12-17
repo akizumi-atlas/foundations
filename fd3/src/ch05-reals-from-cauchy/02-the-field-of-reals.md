@@ -20,7 +20,7 @@ of the set \( \sC \) of Cauchy sequences of rationals (@def-rational-cauchy-sequ
 
 In words: a real number is a set of Cauchy sequences of rationals, namely all those equivalent to one of them. By @fd2:thm-classes-partition (b), for all \( a, b \in \sC \),
 \[
-[a] = [b] \iff a \sim b \iff a - b \text{ is null} .
+[a] = [b] \eqv a \sim b \eqv a - b \text{ is null} .
 \]
 This is the only tool we have, so far, for deciding when two real numbers are equal: compare representatives, and ask whether their difference is null.
 

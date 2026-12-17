@@ -480,11 +480,11 @@ Every other proposition and theorem of Chapter 2 uses no classical rule, includi
 
 (b) By chapter:
 
-- Chapter 3: the direction \( (\Leftarrow) \) of @prp-derivable-iff-negation-inconsistent (b), whose box closes by \( \rulename{RAA} \).
+- Chapter 3: the direction \( (\impby) \) of @prp-derivable-iff-negation-inconsistent (b), whose box closes by \( \rulename{RAA} \).
 - Chapter 4:
   - @lem-atom-splitting, through \( \rulename{LEM} \);
   - @thm-completeness, which rests on it;
-  - the direction \( (\Leftarrow) \) of @cor-derivable-iff-valid, which rests on it too;
+  - the direction \( (\impby) \) of @cor-derivable-iff-valid, which rests on it too;
   - the step TAUT of @def-rule-taut, licensed through that corollary;
   - in the optional Section 4.10, @lem-lindenbaum, whose key step uses \( \rulename{RAA} \) through the Chapter 3 result above;
   - @thm-completeness-infinite, which rests on that lemma, as the note after its proof says;
