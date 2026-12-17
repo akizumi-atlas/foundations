@@ -203,7 +203,7 @@ Now apply all this to the natural numbers of *Sets and Functions*, Chapter 3. To
 [Our ℕ and the ℕ of Sets and Functions]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. **About \( \nN_{\nR} \).** Write \( \nN_{\nR} \subseteq \nR \) for the set of natural numbers as *Sets and Functions*, Section 3.1 describes it, with (\( \nN \)0), (\( \nN \)S) and @fd1:ax-induction. With \( e \coloneqq 0 \) and \( s(n) \coloneqq n + 1 \), it is a Peano system. There is exactly one bijection \( \varphi \colon \nN \to \nN_{\nR} \) with \( \varphi(0) = 0 \) and \( \varphi(\mathrm{S}(n)) = \varphi(n) + 1 \) for every \( n \in \nN \). For all \( m, n \in \nN \) it satisfies
+1. **About \( \nN_{\nR} \).** Write \( \nN_{\nR} \subseteq \nR \) for the set of natural numbers as *Sets and Functions*, Section 3.1 describes it, with (\( \nN 0 \)), (\( \nN \)S) and @fd1:ax-induction. With \( e \coloneqq 0 \) and \( s(n) \coloneqq n + 1 \), it is a Peano system. There is exactly one bijection \( \varphi \colon \nN \to \nN_{\nR} \) with \( \varphi(0) = 0 \) and \( \varphi(\mathrm{S}(n)) = \varphi(n) + 1 \) for every \( n \in \nN \). For all \( m, n \in \nN \) it satisfies
 \[
 \varphi(m + n) = \varphi(m) + \varphi(n), \qquad \varphi(mn) = \varphi(m)\varphi(n),
 \]

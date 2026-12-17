@@ -270,7 +270,7 @@ where the third equation is the induction hypothesis and the last is @def-power.
 
 (c) \( (uv)^0 = 1 = 1 \cdot 1 = u^0 v^0 \). If \( (uv)^n = u^n v^n \), then \( (uv)^{n+1} = (uv)^n uv = u^n v^n uv = (u^n u)(v^n v) = u^{n+1} v^{n+1} \).
 
-(d) \( u^0 = 1 = 0 + 1 \) lies in \( \nN \) by (\( \nN \)0) and (\( \nN \)S), and \( \nN \subseteq \nZ \). If \( u^n \in \nZ \) and \( u \in \nZ \), then \( u^{n+1} = u^n u \in \nZ \) by @prp-integers-closed (a). For \( u \in \nN \) the same induction works with @lem-naturals-arithmetic (b) in place of @prp-integers-closed.
+(d) \( u^0 = 1 = 0 + 1 \) lies in \( \nN \) by (\( \nN 0 \)) and (\( \nN \)S), and \( \nN \subseteq \nZ \). If \( u^n \in \nZ \) and \( u \in \nZ \), then \( u^{n+1} = u^n u \in \nZ \) by @prp-integers-closed (a). For \( u \in \nN \) the same induction works with @lem-naturals-arithmetic (b) in place of @prp-integers-closed.
 
 (e) Let \( u > 0 \). Then \( u^0 = 1 > 0 \), and if \( u^n > 0 \), then \( u^{n+1} = u^n u > 0 \) as a product of positive numbers. Now let \( u > 1 \). First, \( u^j > 1 \) for every integer \( j \ge 1 \) (such \( j \) lies in \( \nN \) by @prp-integers-closed (b), so \( u^j \) is defined), by @thm-induction with base \( 1 \): \( u^1 = u > 1 \), and if \( u^j > 1 \), then \( u^{j+1} = u^j u > 1 \cdot u > 1 \), multiplying \( u^j > 1 \) by \( u > 0 \). Let \( m < n \). Then \( j \coloneqq n - m \in \nN \) by @lem-naturals-arithmetic (d), and \( j \ne 0 \), so \( j \ge 1 \) by @lem-naturals-arithmetic (a). By (a), \( u^n = u^{m+j} = u^m u^j > u^m \), multiplying \( u^j > 1 \) by \( u^m > 0 \).
 :::
