@@ -33,7 +33,7 @@
 % STANDARD-MATH-SYMBOLS
 % ======================================================================================
 % The series' notation registry (standard-math-symbols). latex/sms.sty and
-% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols 7f55533,
+% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols f9eebe1,
 % 2026-12-17); refresh both together, never edit them here. The PDF loads sms.sty; the
 % engine reads sms-mathjax.json for the website because this file loads sms.
 % Every name sms defines belongs to the registry: do not define it again below, or the PDF
@@ -43,6 +43,8 @@
 % \norm, \card, \powerset, \inner, \conj, \id, \dd, \td, \pd, \ind, \floor, \ceil,
 % \interior; and, unused and in conflict with the registry, \ip, \closure (now \clos),
 % \diff, \pdd, \tdd, \defeq (now \coloneqq).
+% Since f9eebe1 sms also owns \coord, \mtx, \sgn, \dist, \diam, \supp, \esssup and \osc,
+% removed here too; \limi, \limz and \boundary (now \bdry, typeset bd(A)) were retired unused.
 \usepackage{sms}
 
 % ======================================================================================
@@ -166,10 +168,6 @@
 \def\1{\mathbf{1}}
 
 % ======================================================================================
-% DELIMITERS
-% ======================================================================================
-
-% ======================================================================================
 % THE TWO-SLOT BRACKET PATTERN
 % ======================================================================================
 % \coord{x}{B} renders [x]_B and \mtx{T}{B}{C} renders [T]_B^C: an object in
@@ -177,26 +175,11 @@
 % linear algebra book uses it for coordinate vectors and for the matrix of a map
 % relative to a source and a target basis, and NOTATION.md fixes the slot order
 % once so no section invents its own. Any book with "X relative to Y" notation
-% wants the same discipline; rename the macros if the words change.
-\providecommand{\coord}[2]{[#1]_{#2}}
-\providecommand{\mtx}[3]{[#1]_{#2}^{#3}}
-
-% ======================================================================================
-% COMMON OPERATORS
-% ======================================================================================
-\def\sgn{\operatorname{sgn}}
-
-% ======================================================================================
-% DERIVATIVES, LIMITS, DIFFERENTIALS
-% ======================================================================================
-\providecommand{\limi}[1]{\lim_{#1 \to \infty}}
-\providecommand{\limz}[1]{\lim_{#1 \to 0}}
+% wants the same discipline. Both now come from sms (sym:la.coord, sym:la.matrix-rep).
 
 % ======================================================================================
 % MISCELLANY
 % ======================================================================================
-% Topology
-\providecommand{\boundary}[1]{\partial #1}
 % One-letter alphabet switches, for the odd letter that has no macro of its own
 \providecommand{\bb}[1]{\mathbb{#1}}
 \providecommand{\cl}[1]{\mathcal{#1}}
@@ -209,11 +192,6 @@
 % ANALYSIS
 % ======================================================================================
 % Added for this book; each is listed in authoring/NOTATION.md.
-\providecommand{\diam}{\operatorname{diam}}
-\providecommand{\dist}{\operatorname{dist}}
-\providecommand{\supp}{\operatorname{supp}}
-\providecommand{\esssup}{\operatorname*{ess\,sup}}
-\providecommand{\osc}{\operatorname{osc}}
 % Natural deduction (Part 0). Derivations themselves are fitch.sty's nd environment, in a
 % raw LaTeX block (see latex/fitch-book.sty); these two are for rule names in running prose.
 % \rulename{\wedge I} typesets a rule name; \lines{2}{5} a range of cited lines (2–5).
