@@ -172,11 +172,11 @@ Let \( x \) be arbitrary. Then
 \[
 \begin{aligned}
 &x \in (A \setminus B) \setminus C \\
-&\quad\iff (x \in A \wedge x \notin B) \wedge x \notin C && \text{[definition of } \setminus \text{, twice]} \\
-&\quad\iff x \in A \wedge (x \notin B \wedge x \notin C) && \text{[regrouping } \wedge \text{]} \\
-&\quad\iff x \in A \wedge \neg(x \in B \vee x \in C) && \text{[De Morgan (a), (b)]} \\
-&\quad\iff x \in A \wedge x \notin B \cup C && \text{[definition of } \cup \text{]} \\
-&\quad\iff x \in A \setminus (B \cup C) && \text{[definition of } \setminus \text{]}
+&\quad\eqv (x \in A \wedge x \notin B) \wedge x \notin C && \text{[definition of } \setminus \text{, twice]} \\
+&\quad\eqv x \in A \wedge (x \notin B \wedge x \notin C) && \text{[regrouping } \wedge \text{]} \\
+&\quad\eqv x \in A \wedge \neg(x \in B \vee x \in C) && \text{[De Morgan (a), (b)]} \\
+&\quad\eqv x \in A \wedge x \notin B \cup C && \text{[definition of } \cup \text{]} \\
+&\quad\eqv x \in A \setminus (B \cup C) && \text{[definition of } \setminus \text{]}
 \end{aligned}
 \]
 The definitions are those of @def-set-operations, the regrouping is @fd1:prp-and-associative from left to right and takes only \( \rulename{\wedge E} \) and \( \rulename{\wedge I} \) from right to left, and De Morgan (a), (b) are @fd1:prp-de-morgan, with \( x \in B \), \( x \in C \) for \( P \), \( Q \), applied to the second conjunct (@fd1:prp-replacement), as is the definition of \( \cup \). By @def-set-equality the two sets are equal. No step needs \( \rulename{RAA} \).
@@ -375,10 +375,10 @@ Element-chasing (@exm-method-element-chasing), with "or" and "and" replaced by "
 \[
 \begin{aligned}
 &x \in X \setminus \textstyle\bigcup_{i \in I} A_i \\
-&\quad\iff x \in X \wedge \neg\exists i \in I\ (x \in A_i) && \text{[definitions]} \\
-&\quad\iff x \in X \wedge \forall i \in I\ (x \notin A_i) && \text{[quantifier negation]} \\
-&\quad\iff x \in X \wedge \forall i \in I\ (x \in X \setminus A_i) && \text{[using } x \in X \text{]} \\
-&\quad\iff x \in \textstyle\bigcap_{i \in I} (X \setminus A_i) && \text{[definition of } \bigcap \text{]}
+&\quad\eqv x \in X \wedge \neg\exists i \in I\ (x \in A_i) && \text{[definitions]} \\
+&\quad\eqv x \in X \wedge \forall i \in I\ (x \notin A_i) && \text{[quantifier negation]} \\
+&\quad\eqv x \in X \wedge \forall i \in I\ (x \in X \setminus A_i) && \text{[using } x \in X \text{]} \\
+&\quad\eqv x \in \textstyle\bigcap_{i \in I} (X \setminus A_i) && \text{[definition of } \bigcap \text{]}
 \end{aligned}
 \]
 The definitions are @def-set-operations and @def-family-union-intersection, and the second step is @fd1:prp-bounded-quantifier-negation (b), applied to the second conjunct (@fd1:prp-replacement). The third step is no law applied to a part: it uses the first conjunct \( x \in X \) under the quantifier. In the second law, the left side says \( \neg\forall i \in I\ (x \in A_i) \), and the right side says \( \exists i \in I\ \neg(x \in A_i) \). So each law is a quantifier negation law, and each inclusion is one of its directions. We write the first law out rule by rule, since it is the chapter's model element-chase for families, and the second at level 3, tagging only the step it is about.

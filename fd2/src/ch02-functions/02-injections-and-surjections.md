@@ -339,10 +339,10 @@ Let \( X \) and \( Y \) be sets, and \( A \subseteq X \). Decide whether each of
 \[
 \begin{aligned}
 &x \in X \setminus (X \setminus S) \\
-&\quad\iff x \in X \wedge \neg(x \in X \wedge x \notin S) && \text{[definition of } \setminus \text{, twice]} \\
-&\quad\iff x \in X \wedge (x \notin X \vee x \in S) && \text{[De Morgan; double negation]} \\
-&\quad\iff x \in X \wedge x \in S && \text{[drop the disjunct } x \notin X \text{]} \\
-&\quad\iff x \in S && \text{[} S \subseteq X \text{]}
+&\quad\eqv x \in X \wedge \neg(x \in X \wedge x \notin S) && \text{[definition of } \setminus \text{, twice]} \\
+&\quad\eqv x \in X \wedge (x \notin X \vee x \in S) && \text{[De Morgan; double negation]} \\
+&\quad\eqv x \in X \wedge x \in S && \text{[drop the disjunct } x \notin X \text{]} \\
+&\quad\eqv x \in S && \text{[} S \subseteq X \text{]}
 \end{aligned}
 \]
 The step tagged De Morgan uses De Morgan (d), (c) (@fd1:prp-de-morgan) applied to the second conjunct, together with \( \neg\neg(x \in S) \dashv\vdash x \in S \) (@fd1:prp-double-negation); from left to right both steps use \( \rulename{RAA} \). In the step that drops the disjunct, from left to right, the disjunct \( x \notin X \) clashes with the conjunct \( x \in X \), so disjunctive syllogism (@fd1:prp-disjunctive-syllogism) leaves \( x \in S \); from right to left, \( \rulename{\vee I} \) puts the disjunct back. In the last step, from right to left, \( x \in S \) gives \( x \in X \) because \( S \subseteq X \). By @def-set-equality, \( X \setminus (X \setminus S) = S \).
