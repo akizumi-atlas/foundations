@@ -12,7 +12,7 @@ Two kinds of real number are at hand. Moduli are real, and so are real parts. Th
 
 **Comparing squares.** Coming back from squares to the numbers needs one rule about the real numbers. Let \( p, q \in \nR \) with \( p \ge 0 \) and \( q \ge 0 \). Then
 \[
-p \le q \iff p^2 \le q^2 , \qquad\qquad p = q \iff p^2 = q^2 ,
+p \le q \eqv p^2 \le q^2 , \qquad\qquad p = q \eqv p^2 = q^2 ,
 \]
 and likewise with \( < \) on both sides. The strict form is @fd3:prp-ordered-ring-rules (g). For the first equivalence: if \( p < q \), then \( p^2 < q^2 \) by (g), and if \( p = q \) the squares agree. Conversely, if \( p^2 \le q^2 \) and yet \( q < p \), then (g) gives \( q^2 < p^2 \), which contradicts \( p^2 \le q^2 \) by trichotomy (O1); so \( p \le q \). The second equivalence follows from the first, applied in both directions, and trichotomy. In words: *for non-negative reals, squaring neither creates nor destroys a comparison.* Both hypotheses \( p \ge 0 \) and \( q \ge 0 \) matter: \( (-2)^2 > 1^2 \), and yet \( -2 < 1 \).
 

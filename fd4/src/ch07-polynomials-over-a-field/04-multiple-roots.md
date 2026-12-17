@@ -184,7 +184,7 @@ In words: keep dividing \( f \) by \( x - c \) while the division comes out exac
 
 *Well defined.* The set \( M \coloneqq \{ m \in \nN : (x - c)^m \mid f \} \) contains \( 0 \), since \( (x - c)^0 = 1 \) divides \( f \). For \( m \in M \), \( m = \deg (x - c)^m \le \deg f \) (@prp-polynomial-divisibility-rules (d)), so \( M \) is bounded above, and it has a greatest element (@fd3:prp-integer-least-element, with \( \nN \subseteq \nZ \)). By the factor theorem (@thm-polynomial-remainder-factor (b)), \( 1 \in M \) exactly when \( f(c) = 0 \), so
 \[
-\operatorname{mult}_c(f) = 0 \iff f(c) \ne 0 .
+\operatorname{mult}_c(f) = 0 \eqv f(c) \ne 0 .
 \]
 For the direction from right to left: if \( f(c) \ne 0 \), no \( m \ge 1 \) lies in \( M \) either, since \( (x - c)^m = (x - c)^{m-1} (x - c) \) (@lem-finite-sums-and-powers (c)), so \( (x - c)^m \mid f \) would give \( x - c \mid f \) (@prp-polynomial-divisibility-rules (b)), that is, \( 1 \in M \). Hence \( M = \{0\} \). A multiplicity \( 0 \) means "not a root". The zero polynomial is excluded because every power of \( x - c \) divides it, and \( M \) would have no greatest element.
 
@@ -209,9 +209,9 @@ If the cofactor \( g \) vanished at \( c \), one more factor \( x - c \) would s
 :::
 
 ::: {.proof}
-*(a)* \( (\Rightarrow) \) Let \( m = \operatorname{mult}_c(f) \), so \( f = (x - c)^m g \) for some \( g \). If \( g(c) = 0 \), then \( g = (x - c) g_1 \) (@thm-polynomial-remainder-factor (b)) and \( (x - c)^{m+1} \mid f \), against the maximality of \( m \). So \( g(c) \ne 0 \).
+*(a)* \( (\imp) \) Let \( m = \operatorname{mult}_c(f) \), so \( f = (x - c)^m g \) for some \( g \). If \( g(c) = 0 \), then \( g = (x - c) g_1 \) (@thm-polynomial-remainder-factor (b)) and \( (x - c)^{m+1} \mid f \), against the maximality of \( m \). So \( g(c) \ne 0 \).
 
-\( (\Leftarrow) \) Let \( f = (x - c)^m g \) with \( g(c) \ne 0 \); then \( m \in M \). Suppose some \( m' > m \) were in \( M \). Then \( (x - c)^{m+1} \) divides \( (x - c)^{m'} \), hence \( f \): say \( f = (x - c)^{m+1} k = (x - c)^m \bigl((x - c) k\bigr) \). Canceling \( (x - c)^m \ne 0 \) (@cor-polynomial-no-zero-divisors (b)) gives \( g = (x - c) k \), so \( g(c) = 0 \), a contradiction. So \( m \) is the largest element of \( M \).
+\( (\impby) \) Let \( f = (x - c)^m g \) with \( g(c) \ne 0 \); then \( m \in M \). Suppose some \( m' > m \) were in \( M \). Then \( (x - c)^{m+1} \) divides \( (x - c)^{m'} \), hence \( f \): say \( f = (x - c)^{m+1} k = (x - c)^m \bigl((x - c) k\bigr) \). Canceling \( (x - c)^m \ne 0 \) (@cor-polynomial-no-zero-divisors (b)) gives \( g = (x - c) k \), so \( g(c) = 0 \), a contradiction. So \( m \) is the largest element of \( M \).
 
 *(b)* If \( (x - c)^m g = (x - c)^m g' \), cancel \( (x - c)^m \ne 0 \).
 
@@ -497,9 +497,9 @@ Let \( p \) be prime and \( f, g \in \nF_p[x] \). Prove that \( f(c) = g(c) \) f
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) If \( f - g = (x^p - x) h \), then for \( c \in \nF_p \), \( f(c) - g(c) = (c^p - c) h(c) = 0 \), since \( c^p = c \) (@thm-fermat-little (a)).
+\( (\impby) \) If \( f - g = (x^p - x) h \), then for \( c \in \nF_p \), \( f(c) - g(c) = (c^p - c) h(c) = 0 \), since \( c^p = c \) (@thm-fermat-little (a)).
 
-\( (\Rightarrow) \) If \( f \) and \( g \) agree on \( \nF_p \), then \( 0, 1, \dots, p - 1 \) are \( p \) distinct roots of \( f - g \), so \( \prod_{c=0}^{p-1} (x - c) \mid f - g \) by @thm-polynomial-root-count, and that product is \( x^p - x \) (@exm-polynomial-function-finite-field (b)).
+\( (\imp) \) If \( f \) and \( g \) agree on \( \nF_p \), then \( 0, 1, \dots, p - 1 \) are \( p \) distinct roots of \( f - g \), so \( \prod_{c=0}^{p-1} (x - c) \mid f - g \) by @thm-polynomial-root-count, and that product is \( x^p - x \) (@exm-polynomial-function-finite-field (b)).
 
 For \( p = 5 \): \( x^7 = x^2 \cdot x^5 \), and \( x^7 - x^3 = x^2 (x^5 - x) \), so \( (x^7 + x) - (x^3 + x) = x^2 (x^5 - x) \) is a multiple of \( x^5 - x \). By the first part, \( x^3 + x \) has the same values as \( x^7 + x \) on \( \nF_5 \), and its degree is \( 3 < 5 \).
 :::

@@ -46,14 +46,14 @@ Both distances shrink at every step, so the terms get "closer and closer" to \( 
 
 Let \( (a_n) \) be a sequence in \( F \) and \( a \in F \). The sequence **converges to** \( a \) in \( F \), written \( a_n \to a \), if **for every** \( \varepsilon \in F_{>0} \) **there exists** \( N \in \nN \) such that \( \abs{a_n - a} < \varepsilon \) **for every** \( n \in \nN \) with \( n \ge N \). In symbols,
 \[
-\forall \varepsilon \in F_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ \bigl( n \ge N \Rightarrow \abs{a_n - a} < \varepsilon \bigr) .
+\forall \varepsilon \in F_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ \bigl( n \ge N \imp \abs{a_n - a} < \varepsilon \bigr) .
 \]
 Then \( a \) is **a limit** of \( (a_n) \). The sequence is **convergent** if it converges to some \( a \in F \), and **divergent** otherwise.
 :::
 
 In words (we say **a** limit until @thm-limit-unique-ordered-field): the first clause hands us an arbitrary tolerance \( \varepsilon \), a positive element of \( F \). The second says that some index \( N \) can be found, and it may depend on \( \varepsilon \). The third says that from \( N \) on, **every** term lies within \( \varepsilon \) of \( a \): the inequality holds **eventually**. The absolute value is that of @def-absolute-value-ordered-field, and by @prp-absolute-value-ordered-field (d) the condition on each term reads
 \[
-\abs{a_n - a} < \varepsilon \iff a - \varepsilon < a_n < a + \varepsilon .
+\abs{a_n - a} < \varepsilon \eqv a - \varepsilon < a_n < a + \varepsilon .
 \]
 
 The domain of \( \varepsilon \) is part of the definition. For \( F = \nQ \), \( \varepsilon \) is a **rational** number, and "\( a_n \to a \) in \( \nQ \)" mentions nothing outside \( \nQ \).
@@ -232,13 +232,13 @@ One direction is @prp-archimedean-reciprocal read as a limit. For the other, a f
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Let \( F \) be Archimedean and \( \varepsilon \in F_{>0} \). By @prp-archimedean-reciprocal there is \( N \in \nZ_{>0} \) (depending on \( \varepsilon \)) with \( 1/(m \cdot 1_F) < \varepsilon \) for every \( m \ge N \). For \( n \ge N \) also \( n + 1 \ge N \), so
+\( (\impby) \) Let \( F \) be Archimedean and \( \varepsilon \in F_{>0} \). By @prp-archimedean-reciprocal there is \( N \in \nZ_{>0} \) (depending on \( \varepsilon \)) with \( 1/(m \cdot 1_F) < \varepsilon \) for every \( m \ge N \). For \( n \ge N \) also \( n + 1 \ge N \), so
 \[
 \Bigl\lvert \frac{1}{(n + 1) \cdot 1_F} - 0 \Bigr\rvert = \frac{1}{(n + 1) \cdot 1_F} < \varepsilon ,
 \]
 where the absolute value drops because the term is positive. So the sequence is null.
 
-\( (\Rightarrow) \) We prove the contrapositive. Suppose \( F \) is not Archimedean. Negating @def-archimedean-ordered-field (@fd1:prp-bounded-quantifier-negation, and @prp-ordered-field-halves (a) for \( \neg(x < n \cdot 1_F) \iff x \ge n \cdot 1_F \)), there is \( x \in F \) with \( x \ge n \cdot 1_F \) for every \( n \in \nN \). In particular \( x \ge 1 \cdot 1_F = 1 > 0 \), so \( \varepsilon \coloneqq 1/x \in F_{>0} \) (@prp-reciprocal-order (a)). For every \( n \in \nN \), \( 0 < (n + 1) \cdot 1_F \le x \) (@prp-naturals-in-ordered-field (b)), so @prp-ordered-field-halves (c) gives
+\( (\imp) \) We prove the contrapositive. Suppose \( F \) is not Archimedean. Negating @def-archimedean-ordered-field (@fd1:prp-bounded-quantifier-negation, and @prp-ordered-field-halves (a) for \( \neg(x < n \cdot 1_F) \eqv x \ge n \cdot 1_F \)), there is \( x \in F \) with \( x \ge n \cdot 1_F \) for every \( n \in \nN \). In particular \( x \ge 1 \cdot 1_F = 1 > 0 \), so \( \varepsilon \coloneqq 1/x \in F_{>0} \) (@prp-reciprocal-order (a)). For every \( n \in \nN \), \( 0 < (n + 1) \cdot 1_F \le x \) (@prp-naturals-in-ordered-field (b)), so @prp-ordered-field-halves (c) gives
 \[
 \Bigl\lvert \frac{1}{(n + 1) \cdot 1_F} - 0 \Bigr\rvert = \frac{1}{(n + 1) \cdot 1_F} \ge \frac{1}{x} = \varepsilon .
 \]
@@ -367,13 +367,13 @@ The bound \( M \) depends on the whole sequence, through \( a \), \( N \) and th
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Write "\( a_n \not\to a \)" in symbols, and name the law used at each step.
-2. What does \( \exists N \in \nN \ \forall \varepsilon \in F_{>0} \ \forall n \in \nN \ \bigl( n \ge N \Rightarrow \abs{a_n - a} < \varepsilon \bigr) \) say about \( (a_n) \)? Does \( (1/(n + 1)) \) satisfy it in \( \nQ \), with \( a = 0 \)?
+2. What does \( \exists N \in \nN \ \forall \varepsilon \in F_{>0} \ \forall n \in \nN \ \bigl( n \ge N \imp \abs{a_n - a} < \varepsilon \bigr) \) say about \( (a_n) \)? Does \( (1/(n + 1)) \) satisfy it in \( \nQ \), with \( a = 0 \)?
 3. For \( a_n = (2n + 1)/(n + 1) \) in \( \nQ \), find the least \( N \) that works in @def-sequence-limit-ordered-field for the limit \( 2 \) and \( \varepsilon = 1/50 \).
 :::
 :::
 
 ::: {.solution}
-(a) Start from \( \neg \forall \varepsilon \in F_{>0} \ \exists N \in \nN \ \forall n \in \nN \ (n \ge N \Rightarrow \abs{a_n - a} < \varepsilon) \). The bounded negation laws (@fd1:prp-bounded-quantifier-negation (a), then (b), then (a)) move \( \neg \) past the three quantifiers, turning each \( \forall \) into \( \exists \) and the \( \exists \) into \( \forall \). That leaves \( \neg(n \ge N \Rightarrow \abs{a_n - a} < \varepsilon) \), which is \( n \ge N \wedge \neg(\abs{a_n - a} < \varepsilon) \) by @fd1:prp-negated-implication. Finally \( \neg(\abs{a_n - a} < \varepsilon) \) is \( \abs{a_n - a} \ge \varepsilon \), by trichotomy in \( F \) (@prp-ordered-field-halves (a)). The result:
+(a) Start from \( \neg \forall \varepsilon \in F_{>0} \ \exists N \in \nN \ \forall n \in \nN \ (n \ge N \imp \abs{a_n - a} < \varepsilon) \). The bounded negation laws (@fd1:prp-bounded-quantifier-negation (a), then (b), then (a)) move \( \neg \) past the three quantifiers, turning each \( \forall \) into \( \exists \) and the \( \exists \) into \( \forall \). That leaves \( \neg(n \ge N \imp \abs{a_n - a} < \varepsilon) \), which is \( n \ge N \wedge \neg(\abs{a_n - a} < \varepsilon) \) by @fd1:prp-negated-implication. Finally \( \neg(\abs{a_n - a} < \varepsilon) \) is \( \abs{a_n - a} \ge \varepsilon \), by trichotomy in \( F \) (@prp-ordered-field-halves (a)). The result:
 \[
 \exists \varepsilon \in F_{>0} \ \ \forall N \in \nN \ \ \exists n \in \nN \ \ \bigl( n \ge N \wedge \abs{a_n - a} \ge \varepsilon \bigr) .
 \]
@@ -503,7 +503,7 @@ Here is an argument for @prp-convergent-bounded-ordered-field. Is the conclusion
 ::: {.solution}
 The conclusion is **true**: it is @prp-convergent-bounded-ordered-field. The argument is **not** correct.
 
-*The failing line is (3).* The first inequality is the triangle inequality and is fine. The second uses \( \abs{a_n - a} < 1 \) "for every \( n \in \nN \)". Line (2) supplies it only for \( n \ge N \): it is the bounded universal \( \forall n \in \nN \, (n \ge N \Rightarrow \abs{a_n - a} < 1) \). Instantiating it at \( n \) needs the line \( n \ge N \) (the bounded universal applies only to \( n \ge N \)), and for \( n < N \) no such line is available. Line (3) cites a line that is not there: entry (N9) of @fd1:exm-not-allowed-catalogue.
+*The failing line is (3).* The first inequality is the triangle inequality and is fine. The second uses \( \abs{a_n - a} < 1 \) "for every \( n \in \nN \)". Line (2) supplies it only for \( n \ge N \): it is the bounded universal \( \forall n \in \nN \, (n \ge N \imp \abs{a_n - a} < 1) \). Instantiating it at \( n \) needs the line \( n \ge N \) (the bounded universal applies only to \( n \ge N \)), and for \( n < N \) no such line is available. Line (3) cites a line that is not there: entry (N9) of @fd1:exm-not-allowed-catalogue.
 
 *Counterexample to the step.* In \( \nQ \), let \( a_0 \coloneqq 5 \) and \( a_n \coloneqq 0 \) for \( n \ge 1 \), with \( a = 0 \). Then \( a_n \to 0 \), and \( N = 1 \) is a legitimate choice in line (2) for \( \varepsilon = 1 \), since \( \abs{a_n - 0} = 0 < 1 \) for \( n \ge 1 \). At \( n = 0 \), line (3) claims \( \abs{a_0} < 1 + \abs{0} = 1 \), but \( \abs{a_0} = 5 \); and the \( M = 1 \) of line (4) is not a bound. No counterexample to the conclusion exists: \( 5 \) is a bound.
 

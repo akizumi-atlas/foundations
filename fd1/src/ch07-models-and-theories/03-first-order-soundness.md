@@ -121,10 +121,10 @@ Fix \( \fM \), \( x \) and \( t \). For an assignment \( \ell \), write \( a_\el
 \[
 \begin{aligned}
 \fM, \ell \models \forall y\, (\varphi[t/x])
-&\iff \text{for every } d \in D, \ \fM, \ell[y \mapsto d] \models \varphi[t/x] \\
-&\iff \text{for every } d \in D, \ \fM, \ell[y \mapsto d][x \mapsto a_\ell] \models \varphi \\
-&\iff \text{for every } d \in D, \ \fM, \ell[x \mapsto a_\ell][y \mapsto d] \models \varphi \\
-&\iff \fM, \ell[x \mapsto a_\ell] \models \forall y\, \varphi ,
+&\eqv \text{for every } d \in D, \ \fM, \ell[y \mapsto d] \models \varphi[t/x] \\
+&\eqv \text{for every } d \in D, \ \fM, \ell[y \mapsto d][x \mapsto a_\ell] \models \varphi \\
+&\eqv \text{for every } d \in D, \ \fM, \ell[x \mapsto a_\ell][y \mapsto d] \models \varphi \\
+&\eqv \fM, \ell[x \mapsto a_\ell] \models \forall y\, \varphi ,
 \end{aligned}
 \]
 where the first and last steps are the clause for \( \forall \), (S6). This is \( B(\forall y\, \varphi) \).

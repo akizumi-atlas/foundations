@@ -167,9 +167,9 @@ Let \( F \) be a field and \( f, g \in F[x] \). Then \( f \) and \( g \) are cop
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) If \( \gcd(f, g) = 1 \), then \( f, g \) are not both \( 0 \), since \( \gcd(0, 0) = 0 \ne 1 \), and @thm-polynomial-bezout (d) gives \( a, b \) with \( af + bg = 1 \).
+\( (\imp) \) If \( \gcd(f, g) = 1 \), then \( f, g \) are not both \( 0 \), since \( \gcd(0, 0) = 0 \ne 1 \), and @thm-polynomial-bezout (d) gives \( a, b \) with \( af + bg = 1 \).
 
-\( (\Leftarrow) \) Let \( af + bg = 1 \). Then \( f, g \) are not both \( 0 \), since otherwise \( af + bg = 0 \ne 1 \). Since \( 1 \in \langle f, g \rangle \), every \( h = h \cdot 1 \) lies in \( \langle f, g \rangle \) by (I3), so \( \langle f, g \rangle = F[x] = \langle 1 \rangle \). The polynomial \( 1 \) is monic, so by the uniqueness in @thm-polynomial-ideals-principal (b) it is the monic generator of \( \langle f, g \rangle \), and @thm-polynomial-bezout (c) gives \( \gcd(f, g) = 1 \).
+\( (\impby) \) Let \( af + bg = 1 \). Then \( f, g \) are not both \( 0 \), since otherwise \( af + bg = 0 \ne 1 \). Since \( 1 \in \langle f, g \rangle \), every \( h = h \cdot 1 \) lies in \( \langle f, g \rangle \) by (I3), so \( \langle f, g \rangle = F[x] = \langle 1 \rangle \). The polynomial \( 1 \) is monic, so by the uniqueness in @thm-polynomial-ideals-principal (b) it is the monic generator of \( \langle f, g \rangle \), and @thm-polynomial-bezout (c) gives \( \gcd(f, g) = 1 \).
 :::
 
 ::: {.check}

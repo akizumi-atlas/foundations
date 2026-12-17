@@ -799,7 +799,7 @@ Here are all the primitive rules of Chapters 1 and 2 on one card.
 | \( \rulename{\neg E} \) | \( \varphi \), \( \neg\varphi \) \( \Longrightarrow \) \( \bot \) | "…, which contradicts …" |
 | \( \rulename{\bot E} \) | \( \bot \) \( \Longrightarrow \) any \( \varphi \) | "This case cannot occur." "So there is nothing to prove." |
 | \( \rulename{\neg I} \) | box \( \varphi \) … \( \bot \) \( \Longrightarrow \) \( \neg\varphi \) | "Suppose \( P \). … This is a contradiction. Hence not \( P \)." |
-| \( \rulename{{\leftrightarrow}I} \) | box \( \varphi \) … \( \psi \), box \( \psi \) … \( \varphi \) \( \Longrightarrow \) \( \varphi \leftrightarrow \psi \) | "\( (\Rightarrow) \) Suppose \( P \). … so \( Q \). \( (\Leftarrow) \) Suppose \( Q \). … so \( P \)." |
+| \( \rulename{{\leftrightarrow}I} \) | box \( \varphi \) … \( \psi \), box \( \psi \) … \( \varphi \) \( \Longrightarrow \) \( \varphi \leftrightarrow \psi \) | "\( (\imp) \) Suppose \( P \). … so \( Q \). \( (\impby) \) Suppose \( Q \). … so \( P \)." |
 | \( \rulename{{\leftrightarrow}E} \) | \( \varphi \leftrightarrow \psi \), \( \varphi \) \( \Longrightarrow \) \( \psi \) (or with \( \psi \), \( \varphi \)) | "Since \( P \) holds if and only if \( Q \) does, and \( P \) holds, so does \( Q \)." |
 | \( \rulename{RAA} \) | box \( \neg\varphi \) … \( \bot \) \( \Longrightarrow \) \( \varphi \) | "Suppose, for a contradiction, that \( P \) fails. … This is impossible. Hence \( P \)." |
 
@@ -1052,7 +1052,7 @@ For (a)–(d), name the goal's main connective, the first rule the method aims f
 
 (c) \( \wedge \); \( \rulename{\wedge I} \): "We prove the two statements in turn."
 
-(d) \( \leftrightarrow \); \( \rulename{{\leftrightarrow}I} \): "\( (\Rightarrow) \) Assume \( n \) is odd."
+(d) \( \leftrightarrow \); \( \rulename{{\leftrightarrow}I} \): "\( (\imp) \) Assume \( n \) is odd."
 
 (e) \( \rulename{{\to}E} \), which needs the hypothesis \( P \wedge Q \): make it a new goal, reached by \( \rulename{\wedge I} \) from \( P \) and \( Q \); then \( \rulename{{\to}E} \) gives \( R \).
 

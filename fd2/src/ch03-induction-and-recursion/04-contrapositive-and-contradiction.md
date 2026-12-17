@@ -121,7 +121,7 @@ Section 4.1 defines infinite sets; with that definition, the set of primes is in
 :::
 
 ::: {.idea}
-The claim is a negation, so face (i): suppose \( \sqrt[3]{2} = p/q \) in the form of @lem-lowest-terms, and show that \( p \) and \( q \) are both even. One step, "\( p^3 \) even \( \Rightarrow \) \( p \) even", is itself a contrapositive.
+The claim is a negation, so face (i): suppose \( \sqrt[3]{2} = p/q \) in the form of @lem-lowest-terms, and show that \( p \) and \( q \) are both even. One step, "\( p^3 \) even \( \imp \) \( p \) even", is itself a contrapositive.
 :::
 
 ::: {.proof}

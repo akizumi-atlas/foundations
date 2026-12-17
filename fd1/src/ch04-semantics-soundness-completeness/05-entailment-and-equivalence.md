@@ -40,7 +40,7 @@ The list \( p, \neg p \) is unsatisfiable, although each of its members is satis
 
 Tautologies and unsatisfiable formulas are two sides of one coin. For every formula \( \psi \),
 \[
-\psi \text{ is a tautology} \iff \neg\psi \text{ is unsatisfiable.}
+\psi \text{ is a tautology} \eqv \neg\psi \text{ is unsatisfiable.}
 \]
 Indeed, negation flips the value, (V2) of @def-truth-value: \( v(\neg\psi) = \mathrm{T} \) exactly when \( v(\psi) = \mathrm{F} \). So "no valuation makes \( \neg\psi \) true" says "no valuation makes \( \psi \) false", which is "every valuation makes \( \psi \) true". Sections 4.6 and 4.9 use it to pass between the two kinds of question.
 
@@ -72,7 +72,7 @@ if **every** valuation that makes **all** of \( \varphi_1, \dots, \varphi_n \) t
 
 Clause by clause. "Every valuation": the condition is checked in all situations, not in the actual one; a valid argument cannot be spoiled by what the atoms happen to mean. "That makes all of \( \varphi_1, \dots, \varphi_n \) true": rows in which some premise is false are ignored, whatever the conclusion does there. "Also makes \( \psi \) true": in the remaining rows, the conclusion must hold. In symbols, for every valuation \( v \),
 \[
-\bigl( v(\varphi_1) = \mathrm{T} \text{ and } \dots \text{ and } v(\varphi_n) = \mathrm{T} \bigr) \ \Rightarrow \ v(\psi) = \mathrm{T} .
+\bigl( v(\varphi_1) = \mathrm{T} \text{ and } \dots \text{ and } v(\varphi_n) = \mathrm{T} \bigr) \ \imp \ v(\psi) = \mathrm{T} .
 \]
 And \( \Gamma \not\models \psi \) says: **there is** a valuation making every premise true and the conclusion false. One refuting row is enough.
 
@@ -92,7 +92,7 @@ Four facts about \( \models \) need nothing but the definition. *Reflexivity:* \
 
 *A test by satisfiability.* Finally, for every list \( \Gamma \) and formula \( \psi \),
 \[
-\Gamma \models \psi \iff \text{the list } \Gamma, \neg\psi \text{ is unsatisfiable.}
+\Gamma \models \psi \eqv \text{the list } \Gamma, \neg\psi \text{ is unsatisfiable.}
 \]
 Both sides say that no valuation makes every formula of \( \Gamma \) true and \( \psi \) false, because \( v(\neg\psi) = \mathrm{T} \) exactly when \( v(\psi) = \mathrm{F} \). With \( \Gamma \) empty this is the equivalence between tautologies and unsatisfiable negations above.
 
@@ -197,7 +197,7 @@ Formulas \( \varphi \) and \( \psi \) are **semantically equivalent**, written \
 
 In words, each entails the other. Equivalently, \( v(\varphi) = v(\psi) \) for **every** valuation \( v \). Indeed, if \( \varphi \equiv \psi \) and \( v(\varphi) = \mathrm{T} \), then \( v(\psi) = \mathrm{T} \) by \( \varphi \models \psi \); if \( v(\varphi) = \mathrm{F} \), then \( v(\psi) \) cannot be \( \mathrm{T} \), since \( \psi \models \varphi \) would make \( v(\varphi) = \mathrm{T} \). The converse is plain. A biconditional is true exactly when its two sides have the same value, (V6) of @def-truth-value. So "\( v(\varphi) = v(\psi) \) for every \( v \)" says that \( \varphi \leftrightarrow \psi \) is true under every \( v \), and
 \[
-\varphi \equiv \psi \iff \models \varphi \leftrightarrow \psi .
+\varphi \equiv \psi \eqv \models \varphi \leftrightarrow \psi .
 \]
 From "same value under every valuation" three facts follow at once. The relation \( \equiv \) is reflexive, symmetric, and transitive:
 
@@ -310,8 +310,8 @@ That some of them cannot do without a classical rule, Chapter 2 stated without p
 **Long conjunctions and disjunctions.** Associativity lets us stop worrying about grouping. We write \( \varphi_1 \wedge \varphi_2 \wedge \dots \wedge \varphi_n \) for the conjunction grouped to the right, \( \varphi_1 \wedge (\varphi_2 \wedge (\dots \wedge \varphi_n)) \), and likewise for \( \vee \); for \( n = 1 \) it is \( \varphi_1 \) itself. Then, for every valuation \( v \) and every \( n \ge 1 \),
 \[
 \begin{aligned}
-v(\varphi_1 \wedge \dots \wedge \varphi_n) = \mathrm{T} &\iff v(\varphi_i) = \mathrm{T} \text{ for every } i \text{ with } 1 \le i \le n, \\
-v(\varphi_1 \vee \dots \vee \varphi_n) = \mathrm{T} &\iff v(\varphi_i) = \mathrm{T} \text{ for some } i \text{ with } 1 \le i \le n .
+v(\varphi_1 \wedge \dots \wedge \varphi_n) = \mathrm{T} &\eqv v(\varphi_i) = \mathrm{T} \text{ for every } i \text{ with } 1 \le i \le n, \\
+v(\varphi_1 \vee \dots \vee \varphi_n) = \mathrm{T} &\eqv v(\varphi_i) = \mathrm{T} \text{ for some } i \text{ with } 1 \le i \le n .
 \end{aligned}
 \]
 
@@ -715,11 +715,11 @@ Let \( \Gamma \) be a list of formulas and \( \varphi, \psi \) formulas. Prove:
 ::: {.solution}
 We prove (b); then (a) is (b) with \( \Gamma \) empty, since \( \Gamma, \varphi \) is then the one-formula list \( \varphi \).
 
-\( (\Rightarrow) \) Suppose \( \Gamma, \varphi \models \psi \), and let \( v \) make every formula of \( \Gamma \) true. If \( v(\varphi) = \mathrm{F} \), then \( v(\varphi \to \psi) = \mathrm{T} \), since an implication with a false hypothesis is true, (V5). If \( v(\varphi) = \mathrm{T} \), then \( v \) makes every formula of the list \( \Gamma, \varphi \) true, so \( v(\psi) = \mathrm{T} \) by hypothesis, and again \( v(\varphi \to \psi) = \mathrm{T} \). So \( \Gamma \models \varphi \to \psi \).
+\( (\imp) \) Suppose \( \Gamma, \varphi \models \psi \), and let \( v \) make every formula of \( \Gamma \) true. If \( v(\varphi) = \mathrm{F} \), then \( v(\varphi \to \psi) = \mathrm{T} \), since an implication with a false hypothesis is true, (V5). If \( v(\varphi) = \mathrm{T} \), then \( v \) makes every formula of the list \( \Gamma, \varphi \) true, so \( v(\psi) = \mathrm{T} \) by hypothesis, and again \( v(\varphi \to \psi) = \mathrm{T} \). So \( \Gamma \models \varphi \to \psi \).
 
-\( (\Leftarrow) \) Suppose \( \Gamma \models \varphi \to \psi \), and let \( v \) make every formula of \( \Gamma, \varphi \) true. Then \( v \) makes every formula of \( \Gamma \) true, so \( v(\varphi \to \psi) = \mathrm{T} \), and \( v(\varphi) = \mathrm{T} \). By (V5), an implication with a true hypothesis is true only if its conclusion is, so \( v(\psi) = \mathrm{T} \). So \( \Gamma, \varphi \models \psi \).
+\( (\impby) \) Suppose \( \Gamma \models \varphi \to \psi \), and let \( v \) make every formula of \( \Gamma, \varphi \) true. Then \( v \) makes every formula of \( \Gamma \) true, so \( v(\varphi \to \psi) = \mathrm{T} \), and \( v(\varphi) = \mathrm{T} \). By (V5), an implication with a true hypothesis is true only if its conclusion is, so \( v(\psi) = \mathrm{T} \). So \( \Gamma, \varphi \models \psi \).
 
-Part (b) is the table's version of \( \rulename{{\to}I} \) (the direction \( \Rightarrow \)) and of \( \rulename{{\to}E} \) (the direction \( \Leftarrow \)).
+Part (b) is the table's version of \( \rulename{{\to}I} \) (the direction \( \imp \)) and of \( \rulename{{\to}E} \) (the direction \( \impby \)).
 :::
 
 ::: {#exr-entailment-and-equivalence-b4}

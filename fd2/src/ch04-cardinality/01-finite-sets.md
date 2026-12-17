@@ -15,7 +15,7 @@ The pairing is a function from the first pile to the second. Different coins are
 
 Let \( A \) and \( B \) be sets. We say that \( A \) and \( B \) are **equinumerous**, and write \( \card{A} = \card{B} \), if **there exists** a bijection \( f \colon A \to B \). In symbols,
 \[
-\card{A} = \card{B} \iff \exists f \in B^A \ \ (f \text{ is injective} \wedge f \text{ is surjective}) .
+\card{A} = \card{B} \eqv \exists f \in B^A \ \ (f \text{ is injective} \wedge f \text{ is surjective}) .
 \]
 :::
 
@@ -579,35 +579,35 @@ Three are true, (b), (e) and (f), and three are false. Each true item is the met
 ::: {#exr-finite-sets-c1}
 [C1: Infinite means arbitrarily large finite pieces]
 
-Prove that a set \( A \) is infinite if and only if for every \( n \in \nN \) there is an injection \( \{1, \dots, n\} \to A \). In the direction \( (\Rightarrow) \), say whether your proof makes infinitely many choices at once, and why.
+Prove that a set \( A \) is infinite if and only if for every \( n \in \nN \) there is an injection \( \{1, \dots, n\} \to A \). In the direction \( (\imp) \), say whether your proof makes infinitely many choices at once, and why.
 :::
 
 ::: {.solution}
 [Hint 1]
 
-For \( (\Leftarrow) \), suppose \( A \) has \( m \) elements and use the hypothesis at one well-chosen \( n \). For \( (\Rightarrow) \), induct on \( n \).
+For \( (\impby) \), suppose \( A \) has \( m \) elements and use the hypothesis at one well-chosen \( n \). For \( (\imp) \), induct on \( n \).
 :::
 
 ::: {.solution}
 [Hint 2]
 
-For \( (\Rightarrow) \): let \( P(n) \) be "there is an injection \( \{1, \dots, n\} \to A \)"; the base case is the empty function.
+For \( (\imp) \): let \( P(n) \) be "there is an injection \( \{1, \dots, n\} \to A \)"; the base case is the empty function.
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) Suppose the condition holds and, for a contradiction, that \( A \) has \( m \) elements, with a bijection \( \varphi \colon \{1, \dots, m\} \to A \). Take \( n \coloneqq m + 1 \) and an injection \( f \colon \{1, \dots, m + 1\} \to A \). By @thm-bijection-iff-inverse, \( \varphi \) has an inverse \( \varphi^{-1} \colon A \to \{1, \dots, m\} \), which is a bijection, since \( \varphi \) is a two-sided inverse of it (@def-inverse-function, @thm-bijection-iff-inverse). Then \( \varphi^{-1} \circ f \colon \{1, \dots, m + 1\} \to \{1, \dots, m\} \) is injective (@thm-composition-injective-surjective (a)), which contradicts @thm-pigeonhole. So \( A \) is infinite.
+\( (\impby) \) Suppose the condition holds and, for a contradiction, that \( A \) has \( m \) elements, with a bijection \( \varphi \colon \{1, \dots, m\} \to A \). Take \( n \coloneqq m + 1 \) and an injection \( f \colon \{1, \dots, m + 1\} \to A \). By @thm-bijection-iff-inverse, \( \varphi \) has an inverse \( \varphi^{-1} \colon A \to \{1, \dots, m\} \), which is a bijection, since \( \varphi \) is a two-sided inverse of it (@def-inverse-function, @thm-bijection-iff-inverse). Then \( \varphi^{-1} \circ f \colon \{1, \dots, m + 1\} \to \{1, \dots, m\} \) is injective (@thm-composition-injective-surjective (a)), which contradicts @thm-pigeonhole. So \( A \) is infinite.
 
-\( (\Rightarrow) \) Let \( A \) be infinite. For \( n \in \nN \) let \( P(n) \) be "there is an injection \( \{1, \dots, n\} \to A \)". We use @fd1:ax-induction.
+\( (\imp) \) Let \( A \) be infinite. For \( n \in \nN \) let \( P(n) \) be "there is an injection \( \{1, \dots, n\} \to A \)". We use @fd1:ax-induction.
 
 *Base case.* \( \{1, \dots, 0\} = \emptyset \), and the empty function \( \emptyset \to A \) (@prp-empty-function (a)) is injective, vacuously.
 
 *Step.* Suppose \( P(n) \), and let \( f \colon \{1, \dots, n\} \to A \) be an injection. With its codomain shrunk to its image \( F \coloneqq f(\{1, \dots, n\}) \), it is a bijection, so \( F \) has \( n \) elements. Since \( A \) is infinite, \( F \ne A \); and \( F \subseteq A \), so there is some \( a \in A \setminus F \). Define \( g \colon \{1, \dots, n + 1\} \to A \) by \( g(k) \coloneqq f(k) \) for \( k \le n \) and \( g(n + 1) \coloneqq a \); this is a function because \( \{1, \dots, n + 1\} = \{1, \dots, n\} \cup \{n + 1\} \) and \( n + 1 \notin \{1, \dots, n\} \) (@lem-naturals-arithmetic (e)). It is injective: two inputs \( \le n \) are separated by \( f \), and \( g(n + 1) = a \notin F \) differs from every \( g(k) \) with \( k \le n \). So \( P(n + 1) \) holds. By @fd1:ax-induction, \( P(n) \) holds for every \( n \).
 
-*No infinitely many choices are made.* The step uses two existence statements, \( P(n) \) and "\( A \setminus F \ne \emptyset \)", and names one witness for each: one \( \rulename{\exists E} \) each, inside the proof of the single implication \( P(n) \Rightarrow P(n + 1) \). Its conclusion, \( P(n + 1) \), is again an existence statement, so the witnesses never leave the step. Induction then gives \( P(n) \) for each \( n \) **separately**: for each \( n \) **some** injection exists, and different \( n \) may use unrelated ones. Gluing the steps into one injection \( \nN \to A \), with a new point picked at every stage, would require all the picks at once, with no rule saying which point to pick. That is a different statement; Section 6.1 proves it with the principle of choice stated there.
+*No infinitely many choices are made.* The step uses two existence statements, \( P(n) \) and "\( A \setminus F \ne \emptyset \)", and names one witness for each: one \( \rulename{\exists E} \) each, inside the proof of the single implication \( P(n) \imp P(n + 1) \). Its conclusion, \( P(n + 1) \), is again an existence statement, so the witnesses never leave the step. Induction then gives \( P(n) \) for each \( n \) **separately**: for each \( n \) **some** injection exists, and different \( n \) may use unrelated ones. Gluing the steps into one injection \( \nN \to A \), with a new point picked at every stage, would require all the picks at once, with no rule saying which point to pick. That is a different statement; Section 6.1 proves it with the principle of choice stated there.
 
 **Marking scheme.** (10 points)
-- 2: \( (\Leftarrow) \) supposes \( A \) has \( m \) elements and uses the hypothesis at \( n = m + 1 \) to contradict the pigeonhole principle (@thm-pigeonhole or @cor-pigeonhole-finite-sets (a)).
-- 1: \( (\Rightarrow) \) sets up an induction on \( n \) with the base case \( n = 0 \) (the empty function); a base \( n = 1 \) earns the point only if \( n = 0 \) is also covered (by the empty function).
+- 2: \( (\impby) \) supposes \( A \) has \( m \) elements and uses the hypothesis at \( n = m + 1 \) to contradict the pigeonhole principle (@thm-pigeonhole or @cor-pigeonhole-finite-sets (a)).
+- 1: \( (\imp) \) sets up an induction on \( n \) with the base case \( n = 0 \) (the empty function); a base \( n = 1 \) earns the point only if \( n = 0 \) is also covered (by the empty function).
 - 3: in the step, shows that the image of the given injection has \( n \) elements and is therefore not \( A \), and takes a point outside it.
 - 2: extends the injection by that point and checks injectivity, including the new value against the old ones.
 - 2: explains that each step makes finitely many choices inside one implication, so no principle of choice is used, and that building one injection on all of \( \nN \) would be a different statement.

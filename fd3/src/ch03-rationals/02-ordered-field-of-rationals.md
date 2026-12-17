@@ -26,7 +26,7 @@ In words: a rational is in \( P_{\nQ} \) if it **has a** representative \( (p, q
 
 Suppose \( pq' = p'q \) with \( q, q' \in \nZ_{>0} \) and \( p > 0 \). Since \( q, q' > 0 \) (@thm-integers-ordered-ring (b)), (O4) gives \( pq' > 0 \), so \( p'q > 0 \). If \( p' = 0 \), then \( p'q = 0 \) (@prp-ring-algebra (b)); if \( p' < 0 \), then \( p'q < 0 \cdot q = 0 \) by @prp-ordered-ring-rules (c), since \( q > 0 \). Both contradict \( p'q > 0 \) by trichotomy, so \( p' > 0 \). Now @thm-well-defined-on-classes (c) gives, for every \( (p, q) \in \nZ \times \nZ_{>0} \),
 \[
-[(p, q)] \in P_{\nQ} \iff p > 0 .
+[(p, q)] \in P_{\nQ} \eqv p > 0 .
 \]{#eq-positive-test}
 
 **Examples.** The class \( 3/4 = 6/8 \) lies in \( P_{\nQ} \), with both numerators positive, as @eq-positive-test says it must; \( -6/8 \) does not. Zero does not: \( 0 = 0/7 \), and \( 0 > 0 \) fails. That matters for (P2), which asks for exactly one of \( x \in P_{\nQ} \), \( x = 0 \), \( -x \in P_{\nQ} \).
@@ -57,7 +57,7 @@ With the order of @def-rational-order, \( \nQ \) is an ordered field (@def-order
 ::: {.enumerate options="label=(\alph*)"}
 1. *(The comparison formula.)* For \( p, r \in \nZ \) and \( q, s \in \nZ_{>0} \),
 \[
-\frac{p}{q} < \frac{r}{s} \iff ps < rq ;
+\frac{p}{q} < \frac{r}{s} \eqv ps < rq ;
 \]
 in particular \( p/q > 0 \) if and only if \( p > 0 \).
 2. For \( m, n \in \nZ \), \( j(m) < j(n) \) if and only if \( m < n \).
@@ -79,7 +79,7 @@ with \( qs \in \nZ_{>0} \). By (O4) in \( \nZ \), \( ps > 0 \) and \( rq > 0 \),
 
 (P2) Let \( x = [(p, q)] \in \nQ \). Then \( -x = [(-p, q)] \) (@def-rational-operations). By @thm-rationals-field, the zero of \( \nQ \) is \( [(0, 1)] \), and \( x = 0 \) if and only if \( p = 0 \). By @eq-positive-test, \( x \in P_{\nQ} \) if and only if \( p > 0 \), and \( -x \in P_{\nQ} \) if and only if \( -p > 0 \), which by @prp-ordered-ring-rules (a) means \( p < 0 \). By (O1) in \( \nZ \), exactly one of \( p > 0 \), \( p = 0 \), \( p < 0 \) holds, so exactly one of \( x \in P_{\nQ} \), \( x = 0 \), \( -x \in P_{\nQ} \) holds.
 
-By @prp-order-from-positives, the relation \( x < y \iff y - x \in P_{\nQ} \), which is the relation of @def-rational-order, satisfies (O1)–(O4), and \( P_{\nQ} = \{ x : x > 0 \} \). A field that is an ordered commutative ring is an ordered field (@def-ordered-ring-and-field).
+By @prp-order-from-positives, the relation \( x < y \eqv y - x \in P_{\nQ} \), which is the relation of @def-rational-order, satisfies (O1)–(O4), and \( P_{\nQ} = \{ x : x > 0 \} \). A field that is an ordered commutative ring is an ordered field (@def-ordered-ring-and-field).
 
 (a) Let \( p, r \in \nZ \) and \( q, s \in \nZ_{>0} \). By @def-rational-operations and @prp-ring-algebra (c),
 \[
@@ -96,7 +96,7 @@ The answer to the prompt: three times. In the well-definedness check, \( q \) an
 
 Since \( p/q = r/s \) exactly when \( ps = rq \) (@prp-integers-embed-rationals (b)), the comparison formula has a version with \( \le \): for \( q, s \in \nZ_{>0} \),
 \[
-\frac{p}{q} \le \frac{r}{s} \iff ps \le rq .
+\frac{p}{q} \le \frac{r}{s} \eqv ps \le rq .
 \]{#eq-comparison-le}
 By (b) and @thm-integers-ordered-ring (a), a comparison of two integers means the same in \( \nN \), \( \nZ \) and \( \nQ \), so we never say where it is made. Every rule of @prp-ordered-ring-rules holds in \( \nQ \), and \( \nQ_{>0} \coloneqq \{ x \in \nQ : x > 0 \} \) is \( P_{\nQ} \).
 
@@ -198,7 +198,7 @@ The form in which later chapters of this volume use the property is about recipr
 
 For every \( \varepsilon \in \nQ_{>0} \) there is \( n \in \nZ_{>0} \) with \( 1/n < \varepsilon \). Moreover every \( m \in \nZ \) with \( m \ge n \) then also satisfies \( 1/m < \varepsilon \). In symbols,
 \[
-\forall \varepsilon \in \nQ_{>0} \ \ \exists n \in \nZ_{>0} \ \ \forall m \in \nZ_{>0} \ \ \bigl( m \ge n \Rightarrow 1/m < \varepsilon \bigr) .
+\forall \varepsilon \in \nQ_{>0} \ \ \exists n \in \nZ_{>0} \ \ \forall m \in \nZ_{>0} \ \ \bigl( m \ge n \imp 1/m < \varepsilon \bigr) .
 \]
 :::
 
@@ -396,23 +396,23 @@ Here is the start.
 :::
 
 ::: {.solution}
-The move is **check on representatives, one argument at a time**: change the first pair with the second fixed, then the second with the first fixed, and join the two by transitivity of \( \iff \).
+The move is **check on representatives, one argument at a time**: change the first pair with the second fixed, then the second with the first fixed, and join the two by transitivity of \( \eqv \).
 
-*First argument.* Let \( pq' = p'q \) and \( ps < rq \). Multiply by \( q' > 0 \) (@prp-ordered-ring-rules (c)): \( psq' < rqq' \). The left side is \( (pq')s = (p'q)s = (p's)q \), and the right side is \( (rq')q \). So \( (p's)q < (rq')q \). If \( p's \ge rq' \), then multiplying by \( q > 0 \) would give \( (p's)q \ge (rq')q \) (@prp-ordered-ring-rules (c), or equality), against (O1). So \( p's < rq' \). Since \( \sim \) is symmetric, the same argument with the roles of \( (p, q) \) and \( (p', q') \) exchanged gives the converse: \( ps < rq \iff p's < rq' \).
+*First argument.* Let \( pq' = p'q \) and \( ps < rq \). Multiply by \( q' > 0 \) (@prp-ordered-ring-rules (c)): \( psq' < rqq' \). The left side is \( (pq')s = (p'q)s = (p's)q \), and the right side is \( (rq')q \). So \( (p's)q < (rq')q \). If \( p's \ge rq' \), then multiplying by \( q > 0 \) would give \( (p's)q \ge (rq')q \) (@prp-ordered-ring-rules (c), or equality), against (O1). So \( p's < rq' \). Since \( \sim \) is symmetric, the same argument with the roles of \( (p, q) \) and \( (p', q') \) exchanged gives the converse: \( ps < rq \eqv p's < rq' \).
 
-*Second argument.* Let \( rs' = r's \), and fix \( (p', q') \). If \( p's < rq' \), multiply by \( s' > 0 \): \( p'ss' < rq's' \), and \( rs' = r's \) turns the right side into \( (r's)q' = (r'q')s \). So \( (p's')s < (r'q')s \), and canceling \( s > 0 \) as above gives \( p's' < r'q' \). By symmetry again, \( p's < rq' \iff p's' < r'q' \).
+*Second argument.* Let \( rs' = r's \), and fix \( (p', q') \). If \( p's < rq' \), multiply by \( s' > 0 \): \( p'ss' < rq's' \), and \( rs' = r's \) turns the right side into \( (r's)q' = (r'q')s \). So \( (p's')s < (r'q')s \), and canceling \( s > 0 \) as above gives \( p's' < r'q' \). By symmetry again, \( p's < rq' \eqv p's' < r'q' \).
 
 *Join.* Chaining the two equivalences,
 \[
-ps < rq \iff p's < rq' \iff p's' < r'q' .
+ps < rq \eqv p's < rq' \eqv p's' < r'q' .
 \]
 This proves the claim. By @thm-rationals-ordered-field (a) both sides also mean \( p/q < r/s \); the point of the exercise is that the integer relation alone is already independent of the representatives, and positivity of \( q, q', s, s' \) is used at every multiplication and cancellation.
 
 **Marking scheme.** (10 points)
-- 2: names the move (check on representatives, one argument at a time, joined by transitivity of \( \iff \)).
+- 2: names the move (check on representatives, one argument at a time, joined by transitivity of \( \eqv \)).
 - 3: first argument: multiplies \( ps < rq \) by \( q' > 0 \), uses \( pq' = p'q \) to reach \( (p's)q < (rq')q \), cancels \( q > 0 \) (by contradiction via trichotomy), and gets the converse from symmetry of \( \sim \).
 - 3: second argument: the same with \( s' > 0 \), \( rs' = r's \) and cancellation of \( s > 0 \), with the converse by symmetry.
-- 2: chains \( ps < rq \iff p's < rq' \iff p's' < r'q' \) and says where positivity of \( q, q', s, s' \) is used.
+- 2: chains \( ps < rq \eqv p's < rq' \eqv p's' < r'q' \) and says where positivity of \( q, q', s, s' \) is used.
 Fatal errors (0 for the step): multiplying or canceling by a denominator without using its sign; proving only one direction of an equivalence without invoking symmetry; using \( p/q < r/s \) (the comparison formula of @thm-rationals-ordered-field (a)) instead of working on the integer relation.
 :::
 

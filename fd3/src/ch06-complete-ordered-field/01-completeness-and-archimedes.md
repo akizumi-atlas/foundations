@@ -24,7 +24,7 @@ and \( a < b \) implies \( \chi(a) < \chi(b) \). An **order-preserving field iso
 
 In words: the first two equations say that computing in \( F \) and then translating gives the same answer as translating and then computing in \( L \); the third pins down the unit; the last says that \( \chi \) is **strictly** increasing.
 
-Two consequences come free. A strictly increasing map is injective: if \( a \ne b \), then \( a < b \) or \( b < a \) by (O1), and the images differ in the same way. And it **reflects order**: if \( \chi(a) < \chi(b) \), then \( a < b \). For \( a = b \) would give \( \chi(a) = \chi(b) \), and \( b < a \) would give \( \chi(b) < \chi(a) \); both contradict \( \chi(a) < \chi(b) \) by (O1), so only \( a < b \) is left. So an order-preserving field map satisfies \( a < b \iff \chi(a) < \chi(b) \).
+Two consequences come free. A strictly increasing map is injective: if \( a \ne b \), then \( a < b \) or \( b < a \) by (O1), and the images differ in the same way. And it **reflects order**: if \( \chi(a) < \chi(b) \), then \( a < b \). For \( a = b \) would give \( \chi(a) = \chi(b) \), and \( b < a \) would give \( \chi(b) < \chi(a) \); both contradict \( \chi(a) < \chi(b) \) by (O1), so only \( a < b \) is left. So an order-preserving field map satisfies \( a < b \eqv \chi(a) < \chi(b) \).
 
 **Examples.**
 
@@ -165,7 +165,7 @@ Negative rationals lie below \( r > 0 \); for \( q \ge 0 \), compare squares.
 ::: {.second-reading title="The computation"}
 Let \( q \in \nQ \), and recall \( \iota_{\nR} = \kappa \) (@thm-rational-embedding (d)). If \( q < 0 \), then \( \kappa(q) < \kappa(0) = 0 < r \), so \( q \in \nQ_{\nR}(r) \). Let \( q \ge 0 \), so \( \kappa(q) \ge 0 \). Since also \( r > 0 \), @prp-ordered-ring-rules (g) in \( \nR \) gives
 \[
-\kappa(q) < r \iff \kappa(q)^2 < r^2 = 2 .
+\kappa(q) < r \eqv \kappa(q)^2 < r^2 = 2 .
 \]
 Now \( \kappa(q)^2 = \kappa(q^2) \) and \( 2 = \kappa(2) \) (@thm-rational-embedding (a)), and \( \kappa(q^2) < \kappa(2) \) if and only if \( q^2 < 2 \) (@thm-rational-embedding (b)). So for \( q \ge 0 \), \( q \in \nQ_{\nR}(r) \) if and only if \( q^2 < 2 \). Together the two cases give the displayed set.
 :::
@@ -188,15 +188,15 @@ The point of the definition is that in an Archimedean field, these sets lose no 
 
 Let \( F \) be an Archimedean ordered field, and let \( x, y \in F \). Then
 \[
-x \le y \iff \nQ_F(x) \subseteq \nQ_F(y) .
+x \le y \eqv \nQ_F(x) \subseteq \nQ_F(y) .
 \]
-Consequently \( x = y \iff \nQ_F(x) = \nQ_F(y) \).
+Consequently \( x = y \eqv \nQ_F(x) = \nQ_F(y) \).
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) This is the second property after @def-cof-rationals-below: if \( \iota_F(q) < x \) and \( x \le y \), then \( \iota_F(q) < y \).
+\( (\imp) \) This is the second property after @def-cof-rationals-below: if \( \iota_F(q) < x \) and \( x \le y \), then \( \iota_F(q) < y \).
 
-\( (\Leftarrow) \) We prove the contrapositive (@fd1:prp-contrapositive). Suppose that \( x \le y \) fails. Then \( y < x \) by totality (@prp-ordered-field-halves (a)). By @thm-rationals-dense-ordered-field there is \( q \in \nQ \) with \( y < \iota_F(q) < x \). Then \( q \in \nQ_F(x) \), and \( q \notin \nQ_F(y) \), since \( \iota_F(q) < y \) and \( y < \iota_F(q) \) cannot both hold (O1). So \( \nQ_F(x) \not\subseteq \nQ_F(y) \).
+\( (\impby) \) We prove the contrapositive (@fd1:prp-contrapositive). Suppose that \( x \le y \) fails. Then \( y < x \) by totality (@prp-ordered-field-halves (a)). By @thm-rationals-dense-ordered-field there is \( q \in \nQ \) with \( y < \iota_F(q) < x \). Then \( q \in \nQ_F(x) \), and \( q \notin \nQ_F(y) \), since \( \iota_F(q) < y \) and \( y < \iota_F(q) \) cannot both hold (O1). So \( \nQ_F(x) \not\subseteq \nQ_F(y) \).
 
 For the consequence: \( x = y \) holds if and only if \( x \le y \) and \( y \le x \), by antisymmetry of the total order \( \le \); by the equivalence just proved, that is \( \nQ_F(x) \subseteq \nQ_F(y) \) and \( \nQ_F(y) \subseteq \nQ_F(x) \), that is, \( \nQ_F(x) = \nQ_F(y) \).
 :::
@@ -204,7 +204,7 @@ For the consequence: \( x = y \) holds if and only if \( x \le y \) and \( y \le
 This is the first named move of the chapter, **rationals separate**: to prove two elements of an Archimedean field equal, show that the same rationals lie below each. A rational strictly between them would otherwise exist. Section 6.2 uses it in four of the seven steps of its main proof (Steps 3, 5, 6 and 7), each time to prove that two elements of the complete field are equal.
 
 ::: {.second-reading title="Without Archimedes the sets cannot tell elements apart"}
-The direction \( (\Rightarrow) \) and the remark that equal elements have equal sets hold in every ordered field. The direction \( (\Leftarrow) \) needs density, and density needs Archimedes. In the non-Archimedean field \( \nQ(t) \) of @exm-rational-function-field (school polynomial algebra, as flagged there; nothing below depends on it), every rational \( q \) satisfies \( q < n \) for some \( n \in \nN \) (@thm-rationals-archimedean), and \( n \cdot 1 < t \), so \( \iota_{\nQ(t)}(q) < t < t + 1 \). Hence \( \nQ_{\nQ(t)}(t) = \nQ = \nQ_{\nQ(t)}(t + 1) \), although \( t \ne t + 1 \). Both elements lie above all of the rationals, and the rationals cannot see the difference.
+The direction \( (\imp) \) and the remark that equal elements have equal sets hold in every ordered field. The direction \( (\impby) \) needs density, and density needs Archimedes. In the non-Archimedean field \( \nQ(t) \) of @exm-rational-function-field (school polynomial algebra, as flagged there; nothing below depends on it), every rational \( q \) satisfies \( q < n \) for some \( n \in \nN \) (@thm-rationals-archimedean), and \( n \cdot 1 < t \), so \( \iota_{\nQ(t)}(q) < t < t + 1 \). Hence \( \nQ_{\nQ(t)}(t) = \nQ = \nQ_{\nQ(t)}(t + 1) \), although \( t \ne t + 1 \). Both elements lie above all of the rationals, and the rationals cannot see the difference.
 :::
 
 ## Constructing a point as a supremum
@@ -336,9 +336,9 @@ No. Such a \( c \) is an upper bound of \( A \). Every rational upper bound \( u
 :::
 
 ::: {.solution}
-(a) True. It is the contrapositive (@fd1:prp-contrapositive) of "if \( x = y \) then \( \nQ_F(x) = \nQ_F(y) \)", which holds because equal elements have the same rationals below them. The converse, "if \( x \ne y \) then \( \nQ_F(x) \ne \nQ_F(y) \)", is the direction \( (\Leftarrow) \) of @lem-cof-rationals-separate, and it needs the Archimedean property: in \( \nQ(t) \), \( t \ne t + 1 \) and both have every rational below them (the second-reading note after @lem-cof-rationals-separate).
+(a) True. It is the contrapositive (@fd1:prp-contrapositive) of "if \( x = y \) then \( \nQ_F(x) = \nQ_F(y) \)", which holds because equal elements have the same rationals below them. The converse, "if \( x \ne y \) then \( \nQ_F(x) \ne \nQ_F(y) \)", is the direction \( (\impby) \) of @lem-cof-rationals-separate, and it needs the Archimedean property: in \( \nQ(t) \), \( t \ne t + 1 \) and both have every rational below them (the second-reading note after @lem-cof-rationals-separate).
 
-(b) \( \forall x \in F \ \exists n \in \nN \ \ x < n \cdot 1_F \). Negation: \( \exists x \in F \ \forall n \in \nN \ \ n \cdot 1_F \le x \), using \( \neg(x < y) \iff y \le x \) (totality and (O1)). In words: some element lies above or at every \( n \cdot 1_F \).
+(b) \( \forall x \in F \ \exists n \in \nN \ \ x < n \cdot 1_F \). Negation: \( \exists x \in F \ \forall n \in \nN \ \ n \cdot 1_F \le x \), using \( \neg(x < y) \eqv y \le x \) (totality and (O1)). In words: some element lies above or at every \( n \cdot 1_F \).
 
 (c) (v), (iii), (viii), (vi), (i), (iv). No other order is admissible: each line uses the one before it ((iii) needs the bound of (v) for the supremum to exist, (viii) needs \( s \), (vi) unpacks (viii), (i) uses the \( n \) of (vi), and (iv) is the contradiction with (i)). The contradiction in (iv) refutes (v), so \( \iota_F(\nN) \) is not bounded above; unpacked with the negation laws, as at the end of the proof of @thm-cof-complete-archimedean, that is the statement of (b).
 

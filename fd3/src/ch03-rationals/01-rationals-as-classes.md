@@ -19,7 +19,7 @@ On \( \nZ \times \nZ_{>0} \), let \( (p, q) \sim (r, s) \) mean \( ps = rq \). W
 
 The relation \( \sim \) on \( \nZ \times \nZ_{>0} \) given by
 \[
-(p, q) \sim (r, s) \iff ps = rq
+(p, q) \sim (r, s) \eqv ps = rq
 \]
 is an equivalence relation (@fd2:def-equivalence-relation).
 :::
@@ -282,7 +282,7 @@ j(p) \cdot j(q)^{-1} &= [(p, 1)] \cdot [(1, q)] \\
 **Identification.** From now on we write \( m \) for \( j(m) \), as Section 2.2 wrote \( n \) for \( \iota(n) \), and regard \( \nZ \) as a subset of \( \nQ \); together with Section 2.2, \( \nN \subseteq \nZ \subseteq \nQ \). This is a convenient abuse, made honest by \( j \): it is injective and carries \( 0 \), \( 1 \), \( + \), \( \cdot \) and \( - \) of \( \nZ \) to those of \( \nQ \), so a computation with integers gives the same result read in \( \nZ \) or in \( \nQ \). With this convention, (a)–(c) read:
 \[
 \begin{gathered}
-[(p, q)] = \frac{p}{q} , \qquad \frac{p}{q} = \frac{r}{s} \iff ps = rq , \\
+[(p, q)] = \frac{p}{q} , \qquad \frac{p}{q} = \frac{r}{s} \eqv ps = rq , \\
 \nQ = \Bigl\{ \frac{m}{n} : m \in \nZ, \ n \in \nZ_{>0} \Bigr\} .
 \end{gathered}
 \]

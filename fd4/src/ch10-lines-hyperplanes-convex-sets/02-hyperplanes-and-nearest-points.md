@@ -28,7 +28,7 @@ p_0 \coloneqq \frac{c}{\norm{a}^2} \, a
 \]
 is defined, since \( \norm{a}^2 > 0 \) by @prp-norm-basic-rn (a), (c). It lies on the hyperplane: \( \inner{a}{p_0} = (c/\norm{a}^2)\norm{a}^2 = c \) by linearity (@prp-dot-product-laws-rn (b)). By linearity again, \( \inner{a}{x} - c = \inner{a}{x - p_0} \), so
 \[
-x \in H_{a,c} \iff x - p_0 \perp a .
+x \in H_{a,c} \eqv x - p_0 \perp a .
 \]
 The hyperplane is the set of points reached from \( p_0 \) by a step orthogonal to \( a \).
 
@@ -49,13 +49,13 @@ Let \( a, a' \in \nR^n \) be non-zero and \( c, c' \in \nR \). Then \( H_{a,c} =
 :::
 
 ::: {.idea}
-The direction \( (\Leftarrow) \) multiplies an equation by \( \lambda \). For \( (\Rightarrow) \), the equation \( \inner{a'}{x} = c' \) must hold at every \( p_0 + w \) with \( w \perp a \), so \( a' \) is orthogonal to everything orthogonal to \( a \). Subtracting the projection (@exm-method-subtract-the-projection) produces a vector orthogonal to \( a \) from \( a' \) itself, and that vector must be \( 0 \).
+The direction \( (\impby) \) multiplies an equation by \( \lambda \). For \( (\imp) \), the equation \( \inner{a'}{x} = c' \) must hold at every \( p_0 + w \) with \( w \perp a \), so \( a' \) is orthogonal to everything orthogonal to \( a \). Subtracting the projection (@exm-method-subtract-the-projection) produces a vector orthogonal to \( a \) from \( a' \) itself, and that vector must be \( 0 \).
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) If \( a' = \lambda a \) and \( c' = \lambda c \) with \( \lambda \ne 0 \), then \( \inner{a'}{x} = \lambda\inner{a}{x} \) by linearity, and \( \lambda\inner{a}{x} = \lambda c \) holds if and only if \( \inner{a}{x} = c \), multiplying by \( \lambda \) or by \( 1/\lambda \).
+\( (\impby) \) If \( a' = \lambda a \) and \( c' = \lambda c \) with \( \lambda \ne 0 \), then \( \inner{a'}{x} = \lambda\inner{a}{x} \) by linearity, and \( \lambda\inner{a}{x} = \lambda c \) holds if and only if \( \inner{a}{x} = c \), multiplying by \( \lambda \) or by \( 1/\lambda \).
 
-\( (\Rightarrow) \) Suppose \( H_{a,c} = H_{a',c'} \), and let \( p_0 = (c/\norm{a}^2) a \). For every \( w \perp a \), the point \( p_0 + w \) lies in \( H_{a,c} \), hence in \( H_{a',c'} \): \( \inner{a'}{p_0 + w} = c' \). Taking \( w = 0 \) gives \( \inner{a'}{p_0} = c' \), and subtracting, \( \inner{a'}{w} = 0 \) for every \( w \perp a \).
+\( (\imp) \) Suppose \( H_{a,c} = H_{a',c'} \), and let \( p_0 = (c/\norm{a}^2) a \). For every \( w \perp a \), the point \( p_0 + w \) lies in \( H_{a,c} \), hence in \( H_{a',c'} \): \( \inner{a'}{p_0 + w} = c' \). Taking \( w = 0 \) gives \( \inner{a'}{p_0} = c' \), and subtracting, \( \inner{a'}{w} = 0 \) for every \( w \perp a \).
 
 Let \( \mu \coloneqq \inner{a'}{a}/\norm{a}^2 \) and \( w \coloneqq a' - \mu a = a' - \operatorname{proj}_a a' \). By @thm-projection-closest-point (a), \( w \perp a \), so \( \inner{a'}{w} = 0 \). Hence, by linearity,
 \[

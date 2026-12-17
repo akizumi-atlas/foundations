@@ -25,9 +25,9 @@ Let \( G \) be a group and \( H \subseteq G \). Then \( H \) is a subgroup of \(
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) If \( H \) is a subgroup, then \( e \in H \), so \( H \ne \emptyset \). For \( a, b \in H \) we have \( b^{-1} \in H \), and then \( ab^{-1} \in H \), since \( H \) is closed under products.
+\( (\imp) \) If \( H \) is a subgroup, then \( e \in H \), so \( H \ne \emptyset \). For \( a, b \in H \) we have \( b^{-1} \in H \), and then \( ab^{-1} \in H \), since \( H \) is closed under products.
 
-\( (\Leftarrow) \) Suppose \( H \ne \emptyset \) and \( ab^{-1} \in H \) for all \( a, b \in H \). Pick \( h \in H \). Taking \( a = b = h \) gives \( e = hh^{-1} \in H \). For \( b \in H \), taking \( a = e \) gives \( b^{-1} = eb^{-1} \in H \). For \( a, b \in H \), we now know \( b^{-1} \in H \), so \( ab = a(b^{-1})^{-1} \in H \) by @thm-group-basic-properties (3). Hence \( H \) is a subgroup. This proves the theorem.
+\( (\impby) \) Suppose \( H \ne \emptyset \) and \( ab^{-1} \in H \) for all \( a, b \in H \). Pick \( h \in H \). Taking \( a = b = h \) gives \( e = hh^{-1} \in H \). For \( b \in H \), taking \( a = e \) gives \( b^{-1} = eb^{-1} \in H \). For \( a, b \in H \), we now know \( b^{-1} \in H \), so \( ab = a(b^{-1})^{-1} \in H \) by @thm-group-basic-properties (3). Hence \( H \) is a subgroup. This proves the theorem.
 :::
 
 In additive notation the test reads: \( H \ne \emptyset \) and \( a - b \in H \) for all \( a, b \in H \), where \( a - b \coloneqq a + (-b) \).
@@ -220,7 +220,7 @@ These parts are about the proof of @thm-subgroups-of-integers.
 ::: {#exr-subgroups-b1}
 [B1: Put the proof in order]
 
-The following lines contain the proof of the direction \( (\Leftarrow) \) of @thm-subgroup-test, shuffled, together with two lines that do not belong. Write the seven correct lines in an order that makes a proof, say which other orders are also admissible, and say why each of the other two lines fails.
+The following lines contain the proof of the direction \( (\impby) \) of @thm-subgroup-test, shuffled, together with two lines that do not belong. Write the seven correct lines in an order that makes a proof, say which other orders are also admissible, and say why each of the other two lines fails.
 
 (i) For \( a, b \in H \), we know \( b^{-1} \in H \).
 
@@ -246,7 +246,7 @@ The admissible order is (v), (iii), (ix), (vii), (i), (vi), (ii). Each line uses
 
 The distractor (iv) is circular. It takes \( a = e \) in the hypothesis, which is allowed only once \( e \in H \) is known, and then concludes \( e \in H \). Placed before (ix), it uses what it is meant to prove; placed after (ix), its first half is a special case of (vii) and its second half repeats (ix).
 
-The distractor (viii) assumes what is being proved: closure under products is one of the three conditions of @def-subgroup that the direction \( (\Leftarrow) \) must establish, and the hypothesis (v) does not state it.
+The distractor (viii) assumes what is being proved: closure under products is one of the three conditions of @def-subgroup that the direction \( (\impby) \) must establish, and the hypothesis (v) does not state it.
 :::
 
 ::: {#exr-subgroups-b2}
@@ -380,15 +380,15 @@ For (b): \( m\nZ \cap n\nZ \) is a subgroup of \( \nZ \) by @prp-subgroup-inters
 
 ::: {.solution}
 ::: {.enumerate options="label=(\alph*)"}
-1. \( (\Rightarrow) \) \( m = 1 \cdot m \in m\nZ \subseteq n\nZ \), so \( m = kn \) for some \( k \in \nZ \), that is, \( n \mid m \). \( (\Leftarrow) \) If \( m = kn \), then every \( jm = (jk)n \) lies in \( n\nZ \), by (F5).
+1. \( (\imp) \) \( m = 1 \cdot m \in m\nZ \subseteq n\nZ \), so \( m = kn \) for some \( k \in \nZ \), that is, \( n \mid m \). \( (\impby) \) If \( m = kn \), then every \( jm = (jk)n \) lies in \( n\nZ \), by (F5).
 2. By @prp-subgroup-intersection, \( m\nZ \cap n\nZ \) is a subgroup of \( (\nZ, +) \). It contains \( mn = n \cdot m = m \cdot n \), which is positive by (O4), so it is not \( \{0\} \). By @thm-subgroups-of-integers it equals \( L\nZ \), with \( L \) its least positive element. Its elements are exactly the common multiples of \( m \) and \( n \), so \( L \) is the least positive common multiple. A common multiple \( c \) lies in \( m\nZ \cap n\nZ = L\nZ \), so \( L \mid c \).
 :::
 
 This is @exr-unique-factorization-b2, there proved by dividing \( c \) by \( L \) directly; here the division is done once and for all inside @thm-subgroups-of-integers.
 
 **Marking scheme.** (10 points)
-- 2: (a) \( (\Rightarrow) \) uses \( m \in m\nZ \) to get \( m = kn \).
-- 1: (a) \( (\Leftarrow) \) shows \( jm = (jk)n \in n\nZ \).
+- 2: (a) \( (\imp) \) uses \( m \in m\nZ \) to get \( m = kn \).
+- 1: (a) \( (\impby) \) shows \( jm = (jk)n \in n\nZ \).
 - 2: (b) the intersection is a subgroup of \( (\nZ, +) \), by @prp-subgroup-intersection.
 - 2: (b) it is not \( \{0\} \) (\( mn \) is a positive element), so @thm-subgroups-of-integers gives \( L\nZ \) with \( L \) its least positive element.
 - 2: (b) identifies the intersection with the set of common multiples, so \( L \) is the least positive common multiple.

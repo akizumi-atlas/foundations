@@ -173,9 +173,9 @@ Two different points either share a piece, where the restriction decides, or lie
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) The restrictions are injective by @prp-restriction-properties (d). For \( a \in A \setminus B \) and \( b \in B \setminus A \) we have \( a \ne b \), since \( b \in B \) and \( a \notin B \); so \( f(a) \ne f(b) \) because \( f \) is injective.
+\( (\imp) \) The restrictions are injective by @prp-restriction-properties (d). For \( a \in A \setminus B \) and \( b \in B \setminus A \) we have \( a \ne b \), since \( b \in B \) and \( a \notin B \); so \( f(a) \ne f(b) \) because \( f \) is injective.
 
-\( (\Leftarrow) \) Let \( x, x' \in X \) with \( x \ne x' \). If both lie in \( A \), then \( f(x) = f|_A(x) \ne f|_A(x') = f(x') \), since \( f|_A \) is injective; likewise if both lie in \( B \). Otherwise they do not both lie in \( A \), so one of them is outside \( A \); renaming the two points if necessary, \( x \notin A \). Since \( X = A \cup B \), \( x \in B \setminus A \). Then \( x' \notin B \), for otherwise both points lie in \( B \), a case already done; so \( x' \in A \setminus B \), and \( f(x') \ne f(x) \) by hypothesis. In every case \( f(x) \ne f(x') \), so \( f \) is injective.
+\( (\impby) \) Let \( x, x' \in X \) with \( x \ne x' \). If both lie in \( A \), then \( f(x) = f|_A(x) \ne f|_A(x') = f(x') \), since \( f|_A \) is injective; likewise if both lie in \( B \). Otherwise they do not both lie in \( A \), so one of them is outside \( A \); renaming the two points if necessary, \( x \notin A \). Since \( X = A \cup B \), \( x \in B \setminus A \). Then \( x' \notin B \), for otherwise both points lie in \( B \), a case already done; so \( x' \in A \setminus B \), and \( f(x') \ne f(x) \) by hypothesis. In every case \( f(x) \ne f(x') \), so \( f \) is injective.
 :::
 
 The condition across the pieces mentions only points outside the overlap. A point of \( A \cap B \) lies in both pieces, so a collision involving it is already caught by one of the two restrictions.
@@ -258,7 +258,7 @@ In every row, the number in each formula column is \( 1 \) exactly when the memb
 \ind_{A \cup B}(x) = 1 - \ind_{X \setminus (A \cup B)}(x) = 1 - (1 - u)(1 - v) = u + v - uv .
 \]
 
-(e) \( (\Rightarrow) \) Suppose \( A \subseteq B \) and let \( x \in X \). If \( \ind_A(x) = 1 \), then \( x \in A \), so \( x \in B \) and \( \ind_B(x) = 1 \). If \( \ind_A(x) = 0 \), then \( \ind_A(x) \le \ind_B(x) \) since \( \ind_B(x) \in \{0, 1\} \). \( (\Leftarrow) \) Suppose the inequality holds at every point, and let \( x \in A \). Then \( 1 = \ind_A(x) \le \ind_B(x) \le 1 \), so \( \ind_B(x) = 1 \) and \( x \in B \). By @def-subset, \( A \subseteq B \).
+(e) \( (\imp) \) Suppose \( A \subseteq B \) and let \( x \in X \). If \( \ind_A(x) = 1 \), then \( x \in A \), so \( x \in B \) and \( \ind_B(x) = 1 \). If \( \ind_A(x) = 0 \), then \( \ind_A(x) \le \ind_B(x) \) since \( \ind_B(x) \in \{0, 1\} \). \( (\impby) \) Suppose the inequality holds at every point, and let \( x \in A \). Then \( 1 = \ind_A(x) \le \ind_B(x) \le 1 \), so \( \ind_B(x) = 1 \) and \( x \in B \). By @def-subset, \( A \subseteq B \).
 :::
 
 Part (e) says the only pattern of values that \( A \subseteq B \) forbids is \( u = 1 \), \( v = 0 \): a point of \( A \) outside \( B \).
@@ -340,7 +340,7 @@ Chapter 4 counts the subsets of a finite set and, through this bijection, the 0â
 
 (b) Three. An extension agrees with \( g \) on \( \{1, 2\} \), so by @prp-function-equality it is determined by its value at \( 3 \); and each of \( a, b, c \) gives one, by gluing \( g \) with a constant function on \( \{3\} \) (@thm-gluing; the pieces are disjoint). Only \( 3 \mapsto c \) gives an injective extension, since its three values \( a, b, c \) are distinct; \( 3 \mapsto a \) collides with \( 1 \), and \( 3 \mapsto b \) with \( 2 \).
 
-(c) \( (\Leftarrow) \) If \( A = X \), then \( g \) is an extension of itself, since \( g|_X = g \). If \( Y \ne \emptyset \), choose \( y_0 \in Y \) and glue \( g \) with the constant function \( X \setminus A \to Y \) with value \( y_0 \): the pieces \( A \) and \( X \setminus A \) are disjoint and cover \( X \), so @thm-gluing gives \( f \colon X \to Y \) with \( f|_A = g \). \( (\Rightarrow) \) Suppose \( A \ne X \) and \( Y = \emptyset \). Since \( A \subseteq X \) and \( A \ne X \), some \( x_0 \in X \) is not in \( A \); so \( X \) is non-empty, and by @prp-empty-function (b) there is no function \( X \to \emptyset \), let alone an extension of \( g \). By contraposition, an extension forces \( A = X \) or \( Y \ne \emptyset \).
+(c) \( (\impby) \) If \( A = X \), then \( g \) is an extension of itself, since \( g|_X = g \). If \( Y \ne \emptyset \), choose \( y_0 \in Y \) and glue \( g \) with the constant function \( X \setminus A \to Y \) with value \( y_0 \): the pieces \( A \) and \( X \setminus A \) are disjoint and cover \( X \), so @thm-gluing gives \( f \colon X \to Y \) with \( f|_A = g \). \( (\imp) \) Suppose \( A \ne X \) and \( Y = \emptyset \). Since \( A \subseteq X \) and \( A \ne X \), some \( x_0 \in X \) is not in \( A \); so \( X \) is non-empty, and by @prp-empty-function (b) there is no function \( X \to \emptyset \), let alone an extension of \( g \). By contraposition, an extension forces \( A = X \) or \( Y \ne \emptyset \).
 
 (d) \( (1, 0, 1, 0) \); the subset \( \{2, 3\} \), the set of points where the value is \( 1 \).
 :::

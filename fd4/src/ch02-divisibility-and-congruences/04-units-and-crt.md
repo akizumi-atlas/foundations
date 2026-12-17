@@ -4,7 +4,7 @@ Section 2.3 made \( \nZ/n\nZ \) a commutative ring, and @exm-integers-mod-six pu
 
 Throughout, \( n \in \nZ_{>0} \) and classes are taken in \( \nZ/n\nZ \) unless another modulus is named. Two classes are equal exactly when their representatives are congruent:
 \[
-[u] = [v] \iff u - v \in n\nZ \iff n \mid u - v .
+[u] = [v] \eqv u - v \in n\nZ \eqv n \mid u - v .
 \]
 The first equivalence is @fd2:thm-classes-partition (b) for the relation of @thm-quotient-ring-by-ideal (a); the second is the definition of \( n\nZ \) (@def-integer-linear-combinations) read with @fd2:def-divides. We call it the **class test**. Products of classes are computed on representatives, \( [u][v] = [uv] \) (@thm-quotient-ring-by-ideal (b)).
 
@@ -72,9 +72,9 @@ Both directions translate between one equation in \( \nZ/n\nZ \) and one equatio
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Suppose \( \gcd(a, n) = 1 \). By @cor-coprime-iff-combination there are \( x, y \in \nZ \) with \( ax + ny = 1 \). Let \( x, y \) be any such pair. Then \( ax - 1 = -ny = (-y)n \), so \( n \mid ax - 1 \), and by the class test \( [ax] = [1] \). Hence \( [a][x] = [ax] = [1] \), where the first equality is the definition of the product on classes (@thm-quotient-ring-by-ideal (b)). So \( [a] \) is a unit, and \( [x] \) is its inverse, which is unique (@def-ring-unit); thus \( [a]^{-1} = [x] \) for every such pair.
+\( (\impby) \) Suppose \( \gcd(a, n) = 1 \). By @cor-coprime-iff-combination there are \( x, y \in \nZ \) with \( ax + ny = 1 \). Let \( x, y \) be any such pair. Then \( ax - 1 = -ny = (-y)n \), so \( n \mid ax - 1 \), and by the class test \( [ax] = [1] \). Hence \( [a][x] = [ax] = [1] \), where the first equality is the definition of the product on classes (@thm-quotient-ring-by-ideal (b)). So \( [a] \) is a unit, and \( [x] \) is its inverse, which is unique (@def-ring-unit); thus \( [a]^{-1} = [x] \) for every such pair.
 
-\( (\Rightarrow) \) Suppose \( [a] \) is a unit. Every element of \( \nZ/n\nZ \) is the class of an integer (@fd2:def-quotient-set), so \( [a][x] = [1] \) for some \( x \in \nZ \). Then \( [ax] = [1] \), so \( n \mid ax - 1 \) by the class test: \( ax - 1 = yn \) for some \( y \in \nZ \). Hence \( ax + n(-y) = 1 \), and \( \gcd(a, n) = 1 \) by @cor-coprime-iff-combination. This proves the theorem.
+\( (\imp) \) Suppose \( [a] \) is a unit. Every element of \( \nZ/n\nZ \) is the class of an integer (@fd2:def-quotient-set), so \( [a][x] = [1] \) for some \( x \in \nZ \). Then \( [ax] = [1] \), so \( n \mid ax - 1 \) by the class test: \( ax - 1 = yn \) for some \( y \in \nZ \). Hence \( ax + n(-y) = 1 \), and \( \gcd(a, n) = 1 \) by @cor-coprime-iff-combination. This proves the theorem.
 :::
 
 The theorem turns "is \( [a] \) invertible?" into a gcd, and the Euclidean algorithm (@thm-euclidean-algorithm-integers) computes the gcd. Back-substitution, as in @exm-euclidean-algorithm-run, then produces the \( x \) with \( ax + ny = 1 \), and with it the inverse. Whether \( \gcd(a, n) = 1 \) depends only on the class \( [a] \), since by the theorem it is equivalent to a statement about \( [a] \); so any representative may be used.
@@ -130,9 +130,9 @@ For a prime \( p \), a non-zero class \( [a] \) has \( p \nmid a \), so the only
 ::: {.proof}
 By @thm-integers-mod-n-ring (a), \( \nZ/n\nZ \) is a commutative ring, and by @thm-integers-mod-n-ring (c), \( [1] \ne [0] \) since \( n \ge 2 \). So it is a field if and only if every non-zero class is a unit (@fd3:def-commutative-ring-and-field, (F8), and @def-ring-unit).
 
-\( (\Leftarrow) \) Let \( n \) be prime, and let \( [a] \ne [0] \). By @thm-quotient-ring-by-ideal (d), \( a \notin n\nZ \), that is, \( n \nmid a \). By @cor-prime-divides-product (a), \( \gcd(n, a) = 1 \), and \( \gcd(a, n) = \gcd(n, a) \) (@def-integer-gcd). So \( [a] \) is a unit by @thm-units-mod-n.
+\( (\impby) \) Let \( n \) be prime, and let \( [a] \ne [0] \). By @thm-quotient-ring-by-ideal (d), \( a \notin n\nZ \), that is, \( n \nmid a \). By @cor-prime-divides-product (a), \( \gcd(n, a) = 1 \), and \( \gcd(a, n) = \gcd(n, a) \) (@def-integer-gcd). So \( [a] \) is a unit by @thm-units-mod-n.
 
-\( (\Rightarrow) \) Let \( n \ge 2 \) be not prime. By @fd2:def-prime, \( n \) has a positive divisor \( r \notin \{1, n\} \); write \( n = rs \) with \( s \in \nZ \). Then \( 1 \le r \) by discreteness (@fd3:thm-integers-ordered-ring (c)) and \( r \le n \) by @fd3:prp-divisibility-rules-integers (e), so \( 1 < r < n \). Next, \( s > 0 \): if \( s \le 0 \), then \( rs \le 0 \) (\( rs = 0 \) if \( s = 0 \) by @fd3:prp-ring-algebra (b), and \( rs < r \cdot 0 = 0 \) if \( s < 0 \) by @fd3:prp-ordered-ring-rules (c)), against \( n > 0 \). So \( s \) is a positive divisor of \( n \), and \( s \le n \) by @fd3:prp-divisibility-rules-integers (e). Also \( s \ne n \): otherwise \( rn = n \), so \( (r - 1)n = 0 \) and \( r = 1 \) by @fd3:prp-ordered-ring-rules (f), since \( n \ne 0 \). Hence \( 0 < s < n \) as well.
+\( (\imp) \) Let \( n \ge 2 \) be not prime. By @fd2:def-prime, \( n \) has a positive divisor \( r \notin \{1, n\} \); write \( n = rs \) with \( s \in \nZ \). Then \( 1 \le r \) by discreteness (@fd3:thm-integers-ordered-ring (c)) and \( r \le n \) by @fd3:prp-divisibility-rules-integers (e), so \( 1 < r < n \). Next, \( s > 0 \): if \( s \le 0 \), then \( rs \le 0 \) (\( rs = 0 \) if \( s = 0 \) by @fd3:prp-ring-algebra (b), and \( rs < r \cdot 0 = 0 \) if \( s < 0 \) by @fd3:prp-ordered-ring-rules (c)), against \( n > 0 \). So \( s \) is a positive divisor of \( n \), and \( s \le n \) by @fd3:prp-divisibility-rules-integers (e). Also \( s \ne n \): otherwise \( rn = n \), so \( (r - 1)n = 0 \) and \( r = 1 \) by @fd3:prp-ordered-ring-rules (f), since \( n \ne 0 \). Hence \( 0 < s < n \) as well.
 
 Now \( [r] \ne [0] \): if \( n \mid r \), then \( n \le r \) by @fd3:prp-divisibility-rules-integers (e), since \( n, r > 0 \), against \( r < n \). In the same way \( [s] \ne [0] \). But \( [r][s] = [rs] = [n] = [0] \), by the class test. Suppose \( [r] \) were a unit. Then \( [s] = [0] \), since a unit is not a zero divisor (the paragraph after @def-ring-unit). This contradiction shows that the non-zero class \( [r] \) is not a unit, so \( \nZ/n\nZ \) is not a field. This proves the theorem.
 :::
@@ -276,7 +276,7 @@ x = 1 \cdot 9 \cdot 1 + 2 \cdot 4 \cdot (-2) = 9 - 16 = -7 .
 \]
 The solutions are the \( x' \equiv -7 \pmod{36} \), that is, the class \( 29 + 36\nZ \), since \( -7 + 36 = 29 \). Check: \( 29 = 7 \cdot 4 + 1 = 3 \cdot 9 + 2 \).
 
-(e) In the direction \( (\Rightarrow) \), at the end: \( [r][s] = [0] \) with \( [s] \ne [0] \), so \( [r] \), a non-zero class, cannot be a unit. That is how the proof shows (F8) fails.
+(e) In the direction \( (\imp) \), at the end: \( [r][s] = [0] \) with \( [s] \ne [0] \), so \( [r] \), a non-zero class, cannot be a unit. That is how the proof shows (F8) fails.
 :::
 
 ### B. Practice
@@ -304,9 +304,9 @@ In \( \nZ/8\nZ \), \( [3]^2 = [9] = [1] \), since \( 9 - 1 = 8 \). But \( [3] \n
 :::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) Let \( [x]_{mn}[s]_{mn} = [1]_{mn} \), with \( s \in \nZ \). Then \( mn \mid xs - 1 \) by the class test, and \( m \mid mn \), so \( m \mid xs - 1 \) (@fd3:prp-divisibility-rules-integers (b)); thus \( [x]_m [s]_m = [1]_m \). Likewise \( [x]_n [s]_n = [1]_n \). So both are units.
+(a) \( (\imp) \) Let \( [x]_{mn}[s]_{mn} = [1]_{mn} \), with \( s \in \nZ \). Then \( mn \mid xs - 1 \) by the class test, and \( m \mid mn \), so \( m \mid xs - 1 \) (@fd3:prp-divisibility-rules-integers (b)); thus \( [x]_m [s]_m = [1]_m \). Likewise \( [x]_n [s]_n = [1]_n \). So both are units.
 
-\( (\Leftarrow) \) Let \( [x]_m [s]_m = [1]_m \) and \( [x]_n [s']_n = [1]_n \). By the class test, \( xs - 1 = -mt \) and \( xs' - 1 = -nt' \) for some \( t, t' \in \nZ \), so \( xs + mt = 1 \) and \( xs' + nt' = 1 \). Multiplying the two equations and expanding,
+\( (\impby) \) Let \( [x]_m [s]_m = [1]_m \) and \( [x]_n [s']_n = [1]_n \). By the class test, \( xs - 1 = -mt \) and \( xs' - 1 = -nt' \) for some \( t, t' \in \nZ \), so \( xs + mt = 1 \) and \( xs' + nt' = 1 \). Multiplying the two equations and expanding,
 \[
 x(xss' + snt' + s'mt) + mn \cdot tt' = 1 .
 \]
@@ -338,15 +338,15 @@ Let \( n \in \nZ_{>0} \) and \( a \in \nZ \). Prove that \( [a] \in \nZ/n\nZ \) 
 :::
 
 ::: {.solution}
-*Units, \( (\Leftarrow) \).* If \( \gcd(a, n) = 1 \), then \( ax + ny = 1 \) for some \( x, y \in \nZ \) (@cor-coprime-iff-combination). The product on \( \nZ/n\nZ \) is well defined and computed on representatives (@thm-quotient-ring-by-ideal (b)), so \( [a][x] = [ax] \). Since \( ax - 1 = (-y)n \), \( n \mid ax - 1 \), and \( [ax] = [1] \) by the class test. So \( [a] \) is a unit with inverse \( [x] \).
+*Units, \( (\impby) \).* If \( \gcd(a, n) = 1 \), then \( ax + ny = 1 \) for some \( x, y \in \nZ \) (@cor-coprime-iff-combination). The product on \( \nZ/n\nZ \) is well defined and computed on representatives (@thm-quotient-ring-by-ideal (b)), so \( [a][x] = [ax] \). Since \( ax - 1 = (-y)n \), \( n \mid ax - 1 \), and \( [ax] = [1] \) by the class test. So \( [a] \) is a unit with inverse \( [x] \).
 
-*Units, \( (\Rightarrow) \).* If \( [a][x] = [1] \) for some \( x \in \nZ \), then \( [ax] = [1] \), so \( ax - 1 = yn \) with \( y \in \nZ \), and \( ax + n(-y) = 1 \). By @cor-coprime-iff-combination, \( \gcd(a, n) = 1 \).
+*Units, \( (\imp) \).* If \( [a][x] = [1] \) for some \( x \in \nZ \), then \( [ax] = [1] \), so \( ax - 1 = yn \) with \( y \in \nZ \), and \( ax + n(-y) = 1 \). By @cor-coprime-iff-combination, \( \gcd(a, n) = 1 \).
 
 *The field.* Let \( p \) be prime. \( \nZ/p\nZ \) is a commutative ring (@thm-integers-mod-n-ring (a)), and \( [1] \ne [0] \), since \( [1] = [0] \) would give \( p \mid 1 \), so \( p \le 1 \) by @fd3:prp-divisibility-rules-integers (e), while \( p \ge 2 \). Let \( [a] \ne [0] \). Then \( p \nmid a \). The integer \( g \coloneqq \gcd(p, a) \ge 1 \) divides \( p \), so \( g \in \{1, p\} \) by @fd2:def-prime; and \( g = p \) would give \( p \mid a \). So \( g = 1 \), and \( [a] \) is a unit by the first part. Every non-zero class is a unit, which is (F8), so \( \nZ/p\nZ \) is a field.
 
 **Marking scheme.** (10 points)
-- 3: \( (\Leftarrow) \) of units: a Bézout identity \( ax + ny = 1 \) and the class computation \( [a][x] = [ax] = [1] \), naming that the product is well defined (computed on representatives).
-- 3: \( (\Rightarrow) \) of units: from \( [a][x] = [1] \) to an integer combination of \( a \) and \( n \) equal to \( 1 \), then \( \gcd(a, n) = 1 \) with a cited reason.
+- 3: \( (\impby) \) of units: a Bézout identity \( ax + ny = 1 \) and the class computation \( [a][x] = [ax] = [1] \), naming that the product is well defined (computed on representatives).
+- 3: \( (\imp) \) of units: from \( [a][x] = [1] \) to an integer combination of \( a \) and \( n \) equal to \( 1 \), then \( \gcd(a, n) = 1 \) with a cited reason.
 - 2: \( [a] \ne [0] \) gives \( p \nmid a \), and \( \gcd(a, p) = 1 \) because the gcd divides \( p \) and is not \( p \).
 - 1: \( [1] \ne [0] \) for \( p \ge 2 \).
 - 1: concludes with (F8): every non-zero class is a unit.
@@ -489,7 +489,7 @@ Find all \( x \in \nZ \) with \( 6x \equiv 4 \pmod{10} \).
 
 *The tool* is to divide the congruence by \( \gcd(6, 10) = 2 \), and then invert a unit (@thm-units-mod-n). Since \( 6x - 4 = 2(3x - 2) \) and \( 10 = 2 \cdot 5 \),
 \[
-10 \mid 6x - 4 \iff 5 \mid 3x - 2 :
+10 \mid 6x - 4 \eqv 5 \mid 3x - 2 :
 \]
 if \( 2(3x - 2) = 10k = 2(5k) \), cancel \( 2 \ne 0 \) (@fd3:prp-ordered-ring-rules (f)); conversely, multiply \( 3x - 2 = 5k \) by \( 2 \). So the condition is \( [3][x] = [2] \) in \( \nZ/5\nZ \). There \( [3]^{-1} = [2] \), since \( 3 \cdot 2 = 6 = 5 + 1 \). Multiplying by \( [2] \), \( [x] = [2][2] = [4] \); and conversely \( [3][4] = [12] = [2] \). So the solutions are exactly the \( x \equiv 4 \pmod{5} \). Check: \( 6 \cdot 4 - 4 = 20 \) and \( 6 \cdot 9 - 4 = 50 \) are multiples of \( 10 \).
 

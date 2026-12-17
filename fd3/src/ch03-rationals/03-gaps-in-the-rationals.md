@@ -428,7 +428,7 @@ Recall that an integer is a class \( [(a, b)] \) of pairs of natural numbers, wi
 ::: {.solution}
 **Yes.** By @thm-well-defined-on-classes (a), with \( X = Y = \nN \times \nN \), it suffices to show that \( (a, b) \sim (c, d) \) implies \( f(a, b) \sim f(c, d) \) (the representative check, @fd2:exm-method-well-definedness). Let \( a + d = b + c \), and \( x \coloneqq [(a, b)] = [(c, d)] \).
 
-*The cases match.* \( x \in P_{\nZ} \) if and only if \( b < a \), whichever representative is used (the well-definedness paragraph after @def-integer-order), and \( x = 0 \) if and only if \( a = b \), since \( (a, b) \sim (0, 0) \) means \( a = b \). So \( b \le a \iff (x \in P_{\nZ} \text{ or } x = 0) \iff d \le c \).
+*The cases match.* \( x \in P_{\nZ} \) if and only if \( b < a \), whichever representative is used (the well-definedness paragraph after @def-integer-order), and \( x = 0 \) if and only if \( a = b \), since \( (a, b) \sim (0, 0) \) means \( a = b \). So \( b \le a \eqv (x \in P_{\nZ} \text{ or } x = 0) \eqv d \le c \).
 
 Hence either \( b \le a \) and \( d \le c \), and then \( f(a, b) = (a, b) \sim (c, d) = f(c, d) \); or \( a < b \) and \( c < d \), and then \( f(a, b) = (b, a) \), \( f(c, d) = (d, c) \), and \( b + c = a + d \) says \( (b, a) \sim (d, c) \).
 

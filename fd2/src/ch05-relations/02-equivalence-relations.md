@@ -67,7 +67,7 @@ Part (c) is an instance of a pattern that returns later in this section, with th
 
 This is the degenerate case, and it is worth keeping: it says that the definition makes no demand on an empty set, so the theorems below hold for \( X = \emptyset \) without a separate case. On a **non-empty** set the empty relation is not an equivalence relation: (Eq1) fails at any element \( x \), since \( (x, x) \notin \emptyset \). The same set of pairs passes on one set and fails on another, because (Eq1) speaks about every element of \( X \).
 
-**A non-example by minimal change.** On \( \nR \), let \( x \sim y \) mean \( x - y \in \nZ \), and let \( x \mathrel{R} y \) mean \( x - y \in \nN \). The first is an equivalence relation, as the fold on the reals modulo the integers, at the end of "Congruence modulo n", checks. The second changes one letter. It is still reflexive, since \( x - x = 0 \in \nN \) by (\( \nN \)0), and still transitive: if \( x - y \in \nN \) and \( y - z \in \nN \), then \( x - z = (x - y) + (y - z) \in \nN \) by @lem-naturals-arithmetic (b). But it is not symmetric: \( 1 \mathrel{R} 0 \), since \( 1 - 0 = 1 \in \nN \), while \( 0 - 1 = -1 \), and \( -1 \notin \nN \) because every natural number is \( \ge 0 \) (@lem-naturals-arithmetic (a)). The clause that fails is (Eq2). The relation \( R \) is the order \( y \le x \) restricted to pairs at integer distance; it has a direction, and sameness has none.
+**A non-example by minimal change.** On \( \nR \), let \( x \sim y \) mean \( x - y \in \nZ \), and let \( x \mathrel{R} y \) mean \( x - y \in \nN \). The first is an equivalence relation, as the fold on the reals modulo the integers, at the end of "Congruence modulo n", checks. The second changes one letter. It is still reflexive, since \( x - x = 0 \in \nN \) by (\( \nN 0 \)), and still transitive: if \( x - y \in \nN \) and \( y - z \in \nN \), then \( x - z = (x - y) + (y - z) \in \nN \) by @lem-naturals-arithmetic (b). But it is not symmetric: \( 1 \mathrel{R} 0 \), since \( 1 - 0 = 1 \in \nN \), while \( 0 - 1 = -1 \), and \( -1 \notin \nN \) because every natural number is \( \ge 0 \) (@lem-naturals-arithmetic (a)). The clause that fails is (Eq2). The relation \( R \) is the order \( y \le x \) restricted to pairs at integer distance; it has a direction, and sameness has none.
 :::
 
 ::: {.second-reading title="Why these three clauses"}
@@ -174,9 +174,9 @@ Each property of \( \sim \) does one job. Reflexivity puts \( a \) in its own cl
 ::: {.proof}
 *(a)* Let \( a \in X \). By (Eq1), \( a \sim a \), so \( a \in [a] \) by @def-equivalence-class. Hence \( [a] \ne \emptyset \).
 
-*(b)* \( (\Rightarrow) \) Suppose \( [a] = [b] \). By (a), \( a \in [a] = [b] \), so \( a \sim b \).
+*(b)* \( (\imp) \) Suppose \( [a] = [b] \). By (a), \( a \in [a] = [b] \), so \( a \sim b \).
 
-\( (\Leftarrow) \) Suppose \( a \sim b \). \( (\subseteq) \) Let \( x \in [a] \), so \( x \sim a \). With \( a \sim b \), (Eq3) gives \( x \sim b \), so \( x \in [b] \). \( (\supseteq) \) Let \( x \in [b] \), so \( x \sim b \). By (Eq2) applied to \( a \sim b \), \( b \sim a \); with \( x \sim b \), (Eq3) gives \( x \sim a \), so \( x \in [a] \). Hence \( [a] = [b] \) by @prp-subset-antisymmetric.
+\( (\impby) \) Suppose \( a \sim b \). \( (\subseteq) \) Let \( x \in [a] \), so \( x \sim a \). With \( a \sim b \), (Eq3) gives \( x \sim b \), so \( x \in [b] \). \( (\supseteq) \) Let \( x \in [b] \), so \( x \sim b \). By (Eq2) applied to \( a \sim b \), \( b \sim a \); with \( x \sim b \), (Eq3) gives \( x \sim a \), so \( x \in [a] \). Hence \( [a] = [b] \) by @prp-subset-antisymmetric.
 
 *(c)* Suppose \( [a] \cap [b] \ne \emptyset \), and let \( c \in [a] \cap [b] \). Then \( c \sim a \) and \( c \sim b \). By (Eq2), \( a \sim c \); with \( c \sim b \), (Eq3) gives \( a \sim b \). By (b), \( [a] = [b] \).
 
@@ -448,7 +448,7 @@ the preimage of the one-point set \( \{f(a)\} \) (@def-preimage). Such a preimag
 
 For the converse, let \( \sim \) be an equivalence relation on \( X \), and take for \( f \) the quotient map \( q \colon X \to X/{\sim} \) of @def-quotient-set. Then, for \( x, y \in X \),
 \[
-x \sim_q y \iff q(x) = q(y) \iff [x] = [y] \iff x \sim y ,
+x \sim_q y \eqv q(x) = q(y) \eqv [x] = [y] \eqv x \sim y ,
 \]
 where the last step is @thm-classes-partition (b). So \( \sim_q \) and \( \sim \) contain the same pairs, and are equal (@def-set-equality).
 :::
@@ -753,9 +753,9 @@ Let \( f \colon X \to Y \) and \( g \colon X \to Z \) be functions. Prove that \
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) Let \( h \) be such a bijection, and let \( x, x' \in X \). If \( f(x) = f(x') \), then \( g(x) = h(f(x)) = h(f(x')) = g(x') \). If \( g(x) = g(x') \), then \( h(f(x)) = h(f(x')) \), and \( f(x) = f(x') \) because \( h \) is injective. So \( x \sim_f x' \iff x \sim_g x' \): the two relations contain the same pairs, and are equal (@def-set-equality).
+\( (\impby) \) Let \( h \) be such a bijection, and let \( x, x' \in X \). If \( f(x) = f(x') \), then \( g(x) = h(f(x)) = h(f(x')) = g(x') \). If \( g(x) = g(x') \), then \( h(f(x)) = h(f(x')) \), and \( f(x) = f(x') \) because \( h \) is injective. So \( x \sim_f x' \eqv x \sim_g x' \): the two relations contain the same pairs, and are equal (@def-set-equality).
 
-\( (\Rightarrow) \) Suppose \( \sim_f = \sim_g \); write \( \sim \) for both, so the two quotient sets are one set \( X/{\sim} \). By @thm-canonical-factorization there are bijections \( \bar f \colon X/{\sim} \to f(X) \) and \( \bar g \colon X/{\sim} \to g(X) \) with \( \bar f([x]) = f(x) \) and \( \bar g([x]) = g(x) \). The inverse \( \bar f^{-1} \colon f(X) \to X/{\sim} \) is a bijection (@def-inverse-function, @thm-bijection-iff-inverse), so \( h \coloneqq \bar g \circ \bar f^{-1} \colon f(X) \to g(X) \) is a bijection by @thm-composition-injective-surjective (c). For every \( x \in X \), \( \bar f^{-1}(f(x)) = [x] \), since \( \bar f([x]) = f(x) \); so \( h(f(x)) = \bar g([x]) = g(x) \).
+\( (\imp) \) Suppose \( \sim_f = \sim_g \); write \( \sim \) for both, so the two quotient sets are one set \( X/{\sim} \). By @thm-canonical-factorization there are bijections \( \bar f \colon X/{\sim} \to f(X) \) and \( \bar g \colon X/{\sim} \to g(X) \) with \( \bar f([x]) = f(x) \) and \( \bar g([x]) = g(x) \). The inverse \( \bar f^{-1} \colon f(X) \to X/{\sim} \) is a bijection (@def-inverse-function, @thm-bijection-iff-inverse), so \( h \coloneqq \bar g \circ \bar f^{-1} \colon f(X) \to g(X) \) is a bijection by @thm-composition-injective-surjective (c). For every \( x \in X \), \( \bar f^{-1}(f(x)) = [x] \), since \( \bar f([x]) = f(x) \); so \( h(f(x)) = \bar g([x]) = g(x) \).
 :::
 
 ### C. Going deeper
@@ -771,7 +771,7 @@ Let \( \sim \) be an equivalence relation on a set \( X \). Prove that the equiv
 
 *Cover.* Every class is a subset of \( X \) by definition. Every \( x \in X \) lies in the class \( [x] \), as just shown. So the union of all classes is \( X \).
 
-*\( [a] = [b] \iff a \sim b \).* \( (\Rightarrow) \) \( a \in [a] = [b] \), so \( a \sim b \). \( (\Leftarrow) \) Let \( a \sim b \). If \( x \in [a] \), then \( x \sim a \) and \( a \sim b \), so \( x \sim b \) by transitivity: \( [a] \subseteq [b] \). By symmetry \( b \sim a \); if \( x \in [b] \), then \( x \sim b \) and \( b \sim a \) give \( x \sim a \) by transitivity: \( [b] \subseteq [a] \). So \( [a] = [b] \).
+*\( [a] = [b] \eqv a \sim b \).* \( (\imp) \) \( a \in [a] = [b] \), so \( a \sim b \). \( (\impby) \) Let \( a \sim b \). If \( x \in [a] \), then \( x \sim a \) and \( a \sim b \), so \( x \sim b \) by transitivity: \( [a] \subseteq [b] \). By symmetry \( b \sim a \); if \( x \in [b] \), then \( x \sim b \) and \( b \sim a \) give \( x \sim a \) by transitivity: \( [b] \subseteq [a] \). So \( [a] = [b] \).
 
 *Disjoint or equal.* Let \( [a] \cap [b] \ne \emptyset \), with a common element \( c \). Then \( c \sim a \) and \( c \sim b \). By symmetry \( a \sim c \), and by transitivity \( a \sim b \). By the previous paragraph, \( [a] = [b] \). Hence two different classes are disjoint.
 
@@ -781,11 +781,11 @@ The three paragraphs on non-emptiness, covering and disjointness are the three c
 
 - 2: each class is non-empty, by reflexivity.
 - 1: every element lies in some class (its own), so the classes cover \( X \).
-- 4: overlapping classes are equal: a common element \( c \) with \( c \sim a \) and \( c \sim b \); symmetry to reverse one of them; transitivity to link \( a \) and \( b \); both inclusions (or the equivalence \( [a] = [b] \iff a \sim b \)) to conclude equality.
-- 2: \( [a] = [b] \iff a \sim b \), both directions.
+- 4: overlapping classes are equal: a common element \( c \) with \( c \sim a \) and \( c \sim b \); symmetry to reverse one of them; transitivity to link \( a \) and \( b \); both inclusions (or the equivalence \( [a] = [b] \eqv a \sim b \)) to conclude equality.
+- 2: \( [a] = [b] \eqv a \sim b \), both directions.
 - 1: the conclusion names the three conditions of a partition.
 
-A proof that shows "overlapping classes are equal" by proving \( [a] \subseteq [c] \subseteq [b] \) and back directly from the definition earns the 4 points for that step if each use of symmetry and transitivity is named. So does a proof that, from \( c \sim a \) and \( c \sim b \), applies the \( (\Leftarrow) \) direction of \( [a] = [b] \iff a \sim b \) twice to get \( [a] = [c] = [b] \), provided that equivalence was proved independently of this step, with symmetry and transitivity named. Fatal errors (0 for the step): applying transitivity to \( a \sim c \) and \( b \sim c \) without reversing one by symmetry; showing only \( [a] \subseteq [b] \) and concluding \( [a] = [b] \).
+A proof that shows "overlapping classes are equal" by proving \( [a] \subseteq [c] \subseteq [b] \) and back directly from the definition earns the 4 points for that step if each use of symmetry and transitivity is named. So does a proof that, from \( c \sim a \) and \( c \sim b \), applies the \( (\impby) \) direction of \( [a] = [b] \eqv a \sim b \) twice to get \( [a] = [c] = [b] \), provided that equivalence was proved independently of this step, with symmetry and transitivity named. Fatal errors (0 for the step): applying transitivity to \( a \sim c \) and \( b \sim c \) without reversing one by symmetry; showing only \( [a] \subseteq [b] \) and concluding \( [a] = [b] \).
 :::
 
 ::: {#exr-equivalence-relations-c2}

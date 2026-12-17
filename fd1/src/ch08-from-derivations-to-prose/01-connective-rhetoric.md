@@ -18,7 +18,7 @@ Here is every primitive rule of the book on one card, with the classical and der
 | \( \rulename{\neg I} \) | box \( \varphi \) … \( \bot \) \( \Longrightarrow \) \( \neg\varphi \) | "Suppose \( P \). … a contradiction. Hence not \( P \)." | never |
 | \( \rulename{\neg E} \) | \( \varphi \), \( \neg\varphi \) \( \Longrightarrow \) \( \bot \) | "this contradicts …" | never: both lines of the clash are named |
 | \( \rulename{\bot E} \) | \( \bot \) \( \Longrightarrow \) \( \varphi \) | "this case cannot occur" | yes, once the clash or the empty case is stated |
-| \( \rulename{{\leftrightarrow}I} \) | box \( \varphi \) … \( \psi \), box \( \psi \) … \( \varphi \) \( \Longrightarrow \) \( \varphi \leftrightarrow \psi \) | "\( (\Rightarrow) \) … \( (\Leftarrow) \) …"; "conversely" | never either direction |
+| \( \rulename{{\leftrightarrow}I} \) | box \( \varphi \) … \( \psi \), box \( \psi \) … \( \varphi \) \( \Longrightarrow \) \( \varphi \leftrightarrow \psi \) | "\( (\imp) \) … \( (\impby) \) …"; "conversely" | never either direction |
 | \( \rulename{{\leftrightarrow}E} \) | \( \varphi \leftrightarrow \psi \), \( \varphi \) \( \Longrightarrow \) \( \psi \) | "that is"; "by definition" | yes, for a definition |
 | \( \rulename{RAA} \) | box \( \neg\varphi \) … \( \bot \) \( \Longrightarrow \) \( \varphi \) | "suppose, for a contradiction, that not \( P \)" | never |
 | \( \rulename{\neg\neg E} \), \( \rulename{LEM} \) | \( \neg\neg\varphi \) \( \Longrightarrow \) \( \varphi \); \( \Longrightarrow \) \( \varphi \vee \neg\varphi \) | "\( P \) must hold, since …"; "either \( P \) or not" | never: written out |
@@ -40,7 +40,7 @@ Which rule does each phrase carry: (i) "say \( n = 2k \)", after "\( n \) is eve
 (i) \( \rulename{\exists E} \), opening the box of \( k \) ("\( n \) is even" unwound to \( \exists k\, (n = 2k) \)). (ii) \( \rulename{\vee E} \), closing. (iii) \( \rulename{\neg E} \), with both lines of the clash named.
 :::
 
-**The purpose of a box, spoken.** Since Section 1.4 every derivation in this book has printed, beside an assumption, the rule that will close its box: "asm, for \( \rulename{{\to}I} \)", "asm, for \( \rulename{\neg I} \)", and so on. Prose says the same thing with the sentence that opens the box. "Suppose \( P \)" is asm, for \( \rulename{{\to}I} \). "Suppose \( P \); … this is impossible", or "if \( P \) were true", is asm, for \( \rulename{\neg I} \). "Suppose, for a contradiction, that not \( P \)" is asm, for \( \rulename{RAA} \). "Case 1: \( P \)" is asm, for \( \rulename{\vee E} \). "Choose \( a \) such that \( P(a) \)" is asm, for \( \rulename{\exists E} \). "\( (\Rightarrow) \) Suppose \( P \)" is asm, for \( \rulename{{\leftrightarrow}I} \). "Let \( x \in A \)" is asm, for \( \rulename{\forall I} \), its bounded form. If the words do not tell the reader which rule a box serves, the writer has not opened that box in words.
+**The purpose of a box, spoken.** Since Section 1.4 every derivation in this book has printed, beside an assumption, the rule that will close its box: "asm, for \( \rulename{{\to}I} \)", "asm, for \( \rulename{\neg I} \)", and so on. Prose says the same thing with the sentence that opens the box. "Suppose \( P \)" is asm, for \( \rulename{{\to}I} \). "Suppose \( P \); … this is impossible", or "if \( P \) were true", is asm, for \( \rulename{\neg I} \). "Suppose, for a contradiction, that not \( P \)" is asm, for \( \rulename{RAA} \). "Case 1: \( P \)" is asm, for \( \rulename{\vee E} \). "Choose \( a \) such that \( P(a) \)" is asm, for \( \rulename{\exists E} \). "\( (\imp) \) Suppose \( P \)" is asm, for \( \rulename{{\leftrightarrow}I} \). "Let \( x \in A \)" is asm, for \( \rulename{\forall I} \), its bounded form. If the words do not tell the reader which rule a box serves, the writer has not opened that box in words.
 
 ## Which steps may go unsaid
 
@@ -278,10 +278,10 @@ With this third version the proofs differ only in how the classical step is writ
 
 | Rule | Phrases | Silent in plain prose? |
 |---|---|---|
-| \( \rulename{{\leftrightarrow}I} \) | "\( (\Rightarrow) \) … \( (\Leftarrow) \) …"; "conversely"; "we prove both directions" | never either direction |
+| \( \rulename{{\leftrightarrow}I} \) | "\( (\imp) \) … \( (\impby) \) …"; "conversely"; "we prove both directions" | never either direction |
 | \( \rulename{{\leftrightarrow}E} \) | "by definition", "that is", "i.e.", or "equivalently" | yes, for a definitional "if and only if" |
 
-In analysis, @thm-squares-order of Section 2.4 (for \( x, y \ge 0 \), \( x \le y \iff x^2 \le y^2 \)) is the model of \( \rulename{{\leftrightarrow}I} \): two labeled directions, each a \( \rulename{{\to}I} \) box. \( \rulename{{\leftrightarrow}E} \) is every unwinding of a definition: "\( f \) is strictly increasing, that is, \( x < y \) implies \( f(x) < f(y) \)" (@exm-strictly-increasing-both-ways). A definition is an "if and only if" (Section 2.4), and the words "that is" use it in one direction or the other.
+In analysis, @thm-squares-order of Section 2.4 (for \( x, y \ge 0 \), \( x \le y \eqv x^2 \le y^2 \)) is the model of \( \rulename{{\leftrightarrow}I} \): two labeled directions, each a \( \rulename{{\to}I} \) box. \( \rulename{{\leftrightarrow}E} \) is every unwinding of a definition: "\( f \) is strictly increasing, that is, \( x < y \) implies \( f(x) < f(y) \)" (@exm-strictly-increasing-both-ways). A definition is an "if and only if" (Section 2.4), and the words "that is" use it in one direction or the other.
 
 ::: {#exm-rhetoric-biconditional}
 [Both directions, the second by cases]
@@ -290,17 +290,17 @@ Let \( x \) be a real number with \( x \ge 0 \). Prove that \( x \le 1 \) if and
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Suppose \( x \le 1 \) [assumption for \( \rulename{{\to}I} \)]. Multiplying by \( x \ge 0 \) gives \( x^2 \le x \).
+\( (\imp) \) Suppose \( x \le 1 \) [assumption for \( \rulename{{\to}I} \)]. Multiplying by \( x \ge 0 \) gives \( x^2 \le x \).
 
-\( (\Leftarrow) \) Conversely, suppose \( x^2 \le x \) [assumption for \( \rulename{{\to}I} \)]. Since \( x \ge 0 \), either \( x = 0 \) or \( x > 0 \) [\( \rulename{\vee E} \)]. If \( x = 0 \), then \( x \le 1 \). If \( x > 0 \), dividing \( x^2 \le x \) by \( x \) gives \( x \le 1 \).
+\( (\impby) \) Conversely, suppose \( x^2 \le x \) [assumption for \( \rulename{{\to}I} \)]. Since \( x \ge 0 \), either \( x = 0 \) or \( x > 0 \) [\( \rulename{\vee E} \)]. If \( x = 0 \), then \( x \le 1 \). If \( x > 0 \), dividing \( x^2 \le x \) by \( x \) gives \( x \le 1 \).
 
 So \( x \le 1 \) if and only if \( x^2 \le x \) [\( \rulename{{\leftrightarrow}I} \)].
 
-The labels \( (\Rightarrow) \) and \( (\Leftarrow) \) are the two boxes of \( \rulename{{\leftrightarrow}I} \), and "conversely" opens the second.
+The labels \( (\imp) \) and \( (\impby) \) are the two boxes of \( \rulename{{\leftrightarrow}I} \), and "conversely" opens the second.
 :::
 
 ::: {.second-reading title="A nonnegativity hypothesis, direction by direction"}
-The hypothesis \( x \ge 0 \) does a job in each: it keeps the inequality's direction when we multiply, and it reduces the cases to \( x = 0 \) and \( x > 0 \), by \( \rulename{{\leftrightarrow}E} \) on the definition of \( \ge \). Without it, \( (\Leftarrow) \) still holds, since a negative \( x \) has \( x^2 \ge 0 > x \), so \( x^2 \le x \) forces \( x \ge 0 \) and the proof above applies; but \( (\Rightarrow) \) fails: \( x = -1 \) has \( x \le 1 \) and \( x^2 = 1 > x \).
+The hypothesis \( x \ge 0 \) does a job in each: it keeps the inequality's direction when we multiply, and it reduces the cases to \( x = 0 \) and \( x > 0 \), by \( \rulename{{\leftrightarrow}E} \) on the definition of \( \ge \). Without it, \( (\impby) \) still holds, since a negative \( x \) has \( x^2 \ge 0 > x \), so \( x^2 \le x \) forces \( x \ge 0 \) and the proof above applies; but \( (\imp) \) fails: \( x = -1 \) has \( x \le 1 \) and \( x^2 = 1 > x \).
 :::
 
 ## Equivalent conditions, by a cycle
@@ -309,7 +309,7 @@ Theorems often say that several conditions are equivalent ("the following are eq
 
 | Pattern | Phrases | Silent in plain prose? |
 |---|---|---|
-| TFAE by a cycle (@prp-equivalence-cycle) | "the following are equivalent"; "we prove (i) \( \Rightarrow \) (ii) \( \Rightarrow \) (iii) \( \Rightarrow \) (i)" | never any arrow of the cycle, the last one included |
+| TFAE by a cycle (@prp-equivalence-cycle) | "the following are equivalent"; "we prove (i) \( \imp \) (ii) \( \imp \) (iii) \( \imp \) (i)" | never any arrow of the cycle, the last one included |
 
 ::: {.second-reading title="A cycle, worked"}
 ::: {#exm-rhetoric-cycle}
@@ -319,11 +319,11 @@ Let \( n \) be an integer. Prove that the following are equivalent: (i) \( n \) 
 :::
 
 ::: {.solution}
-By @prp-equivalence-cycle it suffices to prove (i) \( \Rightarrow \) (ii), (ii) \( \Rightarrow \) (iii) and (iii) \( \Rightarrow \) (i).
+By @prp-equivalence-cycle it suffices to prove (i) \( \imp \) (ii), (ii) \( \imp \) (iii) and (iii) \( \imp \) (i).
 
-- (i) \( \Rightarrow \) (ii) is the direction \( (\Rightarrow) \) of @thm-odd-iff-square-odd.
-- (ii) \( \Rightarrow \) (iii): Suppose \( n^2 \) is odd [assumption for \( \rulename{{\to}I} \)], say \( n^2 = 2a + 1 \) [\( \rulename{\exists E} \)]. Then \( n^2 + 2n = 2(a + n) + 1 \), which is odd [\( \rulename{\exists I} \), witness \( a + n \)].
-- (iii) \( \Rightarrow \) (i): Suppose \( n^2 + 2n \) is odd. By (E1), \( n \) is even or odd [\( \rulename{\vee E} \)].
+- (i) \( \imp \) (ii) is the direction \( (\imp) \) of @thm-odd-iff-square-odd.
+- (ii) \( \imp \) (iii): Suppose \( n^2 \) is odd [assumption for \( \rulename{{\to}I} \)], say \( n^2 = 2a + 1 \) [\( \rulename{\exists E} \)]. Then \( n^2 + 2n = 2(a + n) + 1 \), which is odd [\( \rulename{\exists I} \), witness \( a + n \)].
+- (iii) \( \imp \) (i): Suppose \( n^2 + 2n \) is odd. By (E1), \( n \) is even or odd [\( \rulename{\vee E} \)].
   - If \( n \) is even, say \( n = 2k \) [\( \rulename{\exists E} \)], then \( n^2 + 2n = 2(2k^2 + 2k) \) is even. So \( n^2 + 2n \) is even and odd, which (E2) forbids [\( \rulename{\neg E} \)]: this case cannot occur [\( \rulename{\bot E} \)].
   - If \( n \) is odd, there is nothing more to show.
   - So \( n \) is odd.
@@ -331,15 +331,15 @@ By @prp-equivalence-cycle it suffices to prove (i) \( \Rightarrow \) (ii), (ii) 
 The cycle closes.
 :::
 
-Three implications did the work of six. The last arrow, (iii) \( \Rightarrow \) (i), is the one a hurried writer omits. Without it the proof shows only (i) \( \Rightarrow \) (ii) \( \Rightarrow \) (iii), and no condition later in the chain gives back an earlier one. The case split in (iii) \( \Rightarrow \) (i) uses no \( \rulename{RAA} \): the impossible case reaches the goal by \( \rulename{\bot E} \), as in @exm-rhetoric-contradiction's case version.
+Three implications did the work of six. The last arrow, (iii) \( \imp \) (i), is the one a hurried writer omits. Without it the proof shows only (i) \( \imp \) (ii) \( \imp \) (iii), and no condition later in the chain gives back an earlier one. The case split in (iii) \( \imp \) (i) uses no \( \rulename{RAA} \): the impossible case reaches the goal by \( \rulename{\bot E} \), as in @exm-rhetoric-contradiction's case version.
 :::
 
 ::: {.check}
-To prove four conditions (i)–(iv) equivalent, a writer proves (i) \( \Rightarrow \) (ii), (ii) \( \Rightarrow \) (iii), (iii) \( \Rightarrow \) (iv) and (iv) \( \Rightarrow \) (ii). Is that enough?
+To prove four conditions (i)–(iv) equivalent, a writer proves (i) \( \imp \) (ii), (ii) \( \imp \) (iii), (iii) \( \imp \) (iv) and (iv) \( \imp \) (ii). Is that enough?
 :::
 
 ::: {.solution}
-No. (ii), (iii) and (iv) are shown equivalent, but nothing leads back to (i): (ii) \( \Rightarrow \) (i) is never shown. A fifth implication (ii) \( \Rightarrow \) (i) would do, or (iv) \( \Rightarrow \) (i) in place of (iv) \( \Rightarrow \) (ii).
+No. (ii), (iii) and (iv) are shown equivalent, but nothing leads back to (i): (ii) \( \imp \) (i) is never shown. A fifth implication (ii) \( \imp \) (i) would do, or (iv) \( \imp \) (i) in place of (iv) \( \imp \) (ii).
 :::
 
 ## The three faces of "by contradiction"
@@ -590,21 +590,21 @@ Let \( a \) and \( b \) be integers. Prove that the following are equivalent, by
 ::: {.solution}
 By @prp-equivalence-cycle, three implications suffice.
 
-- (i) \( \Rightarrow \) (ii): Suppose \( a + b \) is even; choose \( k \) with \( a + b = 2k \) [\( \rulename{\exists E} \)]. Then \( a - b = (a + b) - 2b = 2(k - b) \), so \( a - b \) is even, with the witness \( k - b \) [\( \rulename{\exists I} \)].
-- (ii) \( \Rightarrow \) (iii): Suppose \( a - b \) is even, and choose \( j \) with \( a - b = 2j \) [\( \rulename{\exists E} \)]. By (E1), \( b \) is even or odd [\( \rulename{\vee E} \)].
+- (i) \( \imp \) (ii): Suppose \( a + b \) is even; choose \( k \) with \( a + b = 2k \) [\( \rulename{\exists E} \)]. Then \( a - b = (a + b) - 2b = 2(k - b) \), so \( a - b \) is even, with the witness \( k - b \) [\( \rulename{\exists I} \)].
+- (ii) \( \imp \) (iii): Suppose \( a - b \) is even, and choose \( j \) with \( a - b = 2j \) [\( \rulename{\exists E} \)]. By (E1), \( b \) is even or odd [\( \rulename{\vee E} \)].
   - If \( b = 2m \) [\( \rulename{\exists E} \)], then \( a = 2(j + m) \) is even [\( \rulename{\exists I} \)], so both are even [\( \rulename{\wedge I} \), then \( \rulename{\vee I} \)].
   - If \( b = 2m + 1 \) [\( \rulename{\exists E} \)], then \( a = 2(j + m) + 1 \) is odd [\( \rulename{\exists I} \)], so both are odd [\( \rulename{\wedge I} \), then \( \rulename{\vee I} \)].
-- (iii) \( \Rightarrow \) (i), the closing arrow: Suppose \( a \) and \( b \) are both even or both odd [assumption for \( \rulename{{\to}I} \)]. There are two cases [\( \rulename{\vee E} \)].
+- (iii) \( \imp \) (i), the closing arrow: Suppose \( a \) and \( b \) are both even or both odd [assumption for \( \rulename{{\to}I} \)]. There are two cases [\( \rulename{\vee E} \)].
   - Both even: choose \( s \) and \( t \) with \( a = 2s \) and \( b = 2t \) [\( \rulename{\exists E} \) twice, two fresh names]. Then \( a + b = 2(s + t) \) [\( \rulename{\exists I} \), witness \( s + t \)].
   - Both odd: choose \( s \) and \( t \) with \( a = 2s + 1 \) and \( b = 2t + 1 \) [\( \rulename{\exists E} \) twice]. Then \( a + b = 2(s + t + 1) \) [\( \rulename{\exists I} \), witness \( s + t + 1 \)].
   - In either case \( a + b \) is even [\( \rulename{\vee E} \), closing; may be silent in plain prose].
 
-The closing arrow is (iii) \( \Rightarrow \) (i). Its logic is a two-case \( \rulename{\vee E} \), each case with two \( \rulename{\exists E} \) boxes under distinct names and one \( \rulename{\exists I} \); no \( \rulename{RAA} \) is used. The names \( s \), \( t \) may be reused in the second case: sibling boxes may share a name, as Section 8.6 notes in its entry on reusing a witness name, (N4).
+The closing arrow is (iii) \( \imp \) (i). Its logic is a two-case \( \rulename{\vee E} \), each case with two \( \rulename{\exists E} \) boxes under distinct names and one \( \rulename{\exists I} \); no \( \rulename{RAA} \) is used. The names \( s \), \( t \) may be reused in the second case: sibling boxes may share a name, as Section 8.6 notes in its entry on reusing a witness name, (N4).
 
 **What a complete answer needs.** (10 points)
 Points are given per role, and a correct proof by another cycle earns the same points for the corresponding arrows.
-- 2: an arrow proved by one \( \rulename{\exists E} \) and one \( \rulename{\exists I} \); here that is (i) \( \Rightarrow \) (ii), with \( k \) chosen and the witness \( k - b \).
-- 3: an arrow from a parity hypothesis, by a split with "even or odd", (E1), named (1) and a witness in each case (2); here that is (ii) \( \Rightarrow \) (iii), witness \( j + m \).
+- 2: an arrow proved by one \( \rulename{\exists E} \) and one \( \rulename{\exists I} \); here that is (i) \( \imp \) (ii), with \( k \) chosen and the witness \( k - b \).
+- 3: an arrow from a parity hypothesis, by a split with "even or odd", (E1), named (1) and a witness in each case (2); here that is (ii) \( \imp \) (iii), witness \( j + m \).
 - 3: an arrow from (iii): the two cases (1); two distinct names in each case (1); the witnesses (1).
 - 1: the cycle named, with @prp-equivalence-cycle or the sentence that three implications suffice, and the closing arrow identified.
 - 1: the last sentence says what was shown.

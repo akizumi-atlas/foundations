@@ -174,7 +174,7 @@ Parts (a)–(d) are case checks on the sign of \( x \) (and of \( y \)). The tri
 
 (c) If \( x \ge 0 \), then \( -\abs{x} = -x \le 0 \le x = \abs{x} \), using @prp-ordered-ring-rules (a) for \( -x \le 0 \). If \( x < 0 \), then \( -\abs{x} = -(-x) = x \), and \( x < 0 < -x = \abs{x} \). In both cases \( -\abs{x} \le x \le \abs{x} \).
 
-(d) \( (\Rightarrow) \) Let \( \abs{x} \le r \). By (c), \( x \le \abs{x} \le r \). By (c) and (b) applied to \( -x \), \( -x \le \abs{-x} = \abs{x} \le r \), and negating reverses the inequality (@prp-ordered-ring-rules (a), or equality), so \( -r \le x \). \( (\Leftarrow) \) Let \( -r \le x \le r \). If \( x \ge 0 \), then \( \abs{x} = x \le r \). If \( x < 0 \), then \( \abs{x} = -x \le r \), by negating \( -r \le x \). The strict version is the same argument with \( < \) in place of \( \le \) at the steps that involve \( r \): for instance \( x \le \abs{x} < r \) gives \( x < r \) by transitivity.
+(d) \( (\imp) \) Let \( \abs{x} \le r \). By (c), \( x \le \abs{x} \le r \). By (c) and (b) applied to \( -x \), \( -x \le \abs{-x} = \abs{x} \le r \), and negating reverses the inequality (@prp-ordered-ring-rules (a), or equality), so \( -r \le x \). \( (\impby) \) Let \( -r \le x \le r \). If \( x \ge 0 \), then \( \abs{x} = x \le r \). If \( x < 0 \), then \( \abs{x} = -x \le r \), by negating \( -r \le x \). The strict version is the same argument with \( < \) in place of \( \le \) at the steps that involve \( r \): for instance \( x \le \abs{x} < r \) gives \( x < r \) by transitivity.
 
 (e) By (c), \( -\abs{x} \le x \le \abs{x} \) and \( -\abs{y} \le y \le \abs{y} \). Adding (@prp-ordered-ring-rules (b)),
 \[
@@ -187,7 +187,7 @@ the left end because \( -(u + v) = (-u) + (-v) \). By (d) with \( r \coloneqq \a
 
 The form of (d) that the rest of the chapter uses is about a distance. Apply the strict half of (d) to \( x - a \) with \( r = \varepsilon \), and add \( a \) throughout; adding \( -a \) goes back, so the step is reversible:
 \[
-\abs{x - a} < \varepsilon \iff a - \varepsilon < x < a + \varepsilon .
+\abs{x - a} < \varepsilon \eqv a - \varepsilon < x < a + \varepsilon .
 \]
 In words: \( x \) lies within \( \varepsilon \) of \( a \) exactly when it lies strictly between \( a - \varepsilon \) and \( a + \varepsilon \). In Section 4.3 the role of \( x \) is played by the terms \( a_n \) of a sequence and \( a \) is a candidate limit.
 
@@ -256,7 +256,7 @@ Name the rule behind each step.
 ::: {.solution}
 (a) Since \( 0 \le a < b \), \( b > 0 \) by @prp-ordered-ring-rules (i). First, \( ac < bc \): \( a < b \) and \( c > 0 \), so @prp-ordered-ring-rules (c) applies. Next, \( bc \le bd \): if \( c = d \) the two sides are equal; otherwise \( c < d \) and \( b > 0 \), so \( cb < db \) by @prp-ordered-ring-rules (c), that is, \( bc < bd \) by (F6). Combining \( ac < bc \le bd \) by @prp-ordered-ring-rules (i) gives \( ac < bd \).
 
-(b) \( (\Rightarrow) \) is @prp-ordered-field-halves (c). \( (\Leftarrow) \) Let \( 1/b \le 1/a \). Both are positive, by @prp-reciprocal-order (a). Applying @prp-ordered-field-halves (c) to the positive elements \( 1/b \le 1/a \) gives \( 1/(1/a) \le 1/(1/b) \), and \( 1/(1/a) = (a^{-1})^{-1} = a \), \( 1/(1/b) = b \) by @lem-field-fraction-rules (a). So \( a \le b \).
+(b) \( (\imp) \) is @prp-ordered-field-halves (c). \( (\impby) \) Let \( 1/b \le 1/a \). Both are positive, by @prp-reciprocal-order (a). Applying @prp-ordered-field-halves (c) to the positive elements \( 1/b \le 1/a \) gives \( 1/(1/a) \le 1/(1/b) \), and \( 1/(1/a) = (a^{-1})^{-1} = a \), \( 1/(1/b) = b \) by @lem-field-fraction-rules (a). So \( a \le b \).
 :::
 
 ::: {#exr-rules-and-absolute-value-b3}

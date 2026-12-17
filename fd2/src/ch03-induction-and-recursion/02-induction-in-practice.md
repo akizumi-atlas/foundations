@@ -68,7 +68,7 @@ The base cannot be lowered: \( 23 \) is not of the form. With \( b = 0, 1, 2, 3 
 
 ## Finding \( P(n) \) inside \( P(n + 1) \)
 
-In every induction the step is an implication \( P(n) \Rightarrow P(n + 1) \), proved for an arbitrary \( n \). The work is to find, inside the statement \( P(n + 1) \), the statement \( P(n) \), so that the hypothesis can be used: one more term to split off, one more factor to take out, one more case to bound. The first example is about divisibility (@def-divides).
+In every induction the step is an implication \( P(n) \imp P(n + 1) \), proved for an arbitrary \( n \). The work is to find, inside the statement \( P(n + 1) \), the statement \( P(n) \), so that the hypothesis can be used: one more term to split off, one more factor to take out, one more case to bound. The first example is about divisibility (@def-divides).
 
 ::: {.idea}
 [Scratch work]
@@ -287,8 +287,8 @@ Everything else is correct. The base case (1) is true. For every \( n \ge 2 \) t
 | statement | true? | proved by the argument? |
 |---|---|---|
 | \( P(1) \) | yes | yes, line (1) |
-| \( P(1) \Rightarrow P(2) \) | no | no: line (5) fails |
-| \( P(n) \Rightarrow P(n + 1) \) for \( n \ge 2 \) | yes | yes, lines (2)–(6) |
+| \( P(1) \imp P(2) \) | no | no: line (5) fails |
+| \( P(n) \imp P(n + 1) \) for \( n \ge 2 \) | yes | yes, lines (2)–(6) |
 | \( P(n) \) for every \( n \ge 1 \) | no | no |
 
 This is the failure that *Logic and Proof*, Chapter 4's warning about \( 2^n \ge n^2 \) foreshadowed: a step that holds only from some point on, with a gap at the first transition. A step must be proved for **every** \( n \ge n_0 \), and the place to look for a gap is the smallest \( n \), where the objects the step talks about are smallest.

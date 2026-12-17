@@ -247,7 +247,7 @@ Vectors \( x, y \in \nR^n \) are **parallel** if \( y = cx \) for some \( c \in 
 
 **The one-scalar test.** When \( x \ne 0 \) the two clauses merge into one, and we use this form from now on: *for \( x \ne 0 \), \( y \) is parallel to \( x \) if and only if \( y = tx \) for some \( t \in \nR \).*
 
-\( (\Leftarrow) \) This is the first clause of @def-parallel-rn. \( (\Rightarrow) \) If \( y = cx \), take \( t \coloneqq c \). If \( x = cy \), then \( c \ne 0 \), since \( c = 0 \) would give \( x = 0 \cdot y = 0 \) by @prp-vector-space-laws-rn (i). So \( c^{-1} \) exists, and \( y = 1y = (c^{-1} c) y = c^{-1}(cy) = c^{-1} x \), by (f) and (e) of @prp-vector-space-laws-rn; take \( t \coloneqq c^{-1} \).
+\( (\impby) \) This is the first clause of @def-parallel-rn. \( (\imp) \) If \( y = cx \), take \( t \coloneqq c \). If \( x = cy \), then \( c \ne 0 \), since \( c = 0 \) would give \( x = 0 \cdot y = 0 \) by @prp-vector-space-laws-rn (i). So \( c^{-1} \) exists, and \( y = 1y = (c^{-1} c) y = c^{-1}(cy) = c^{-1} x \), by (f) and (e) of @prp-vector-space-laws-rn; take \( t \coloneqq c^{-1} \).
 
 Parallelism is not coordinatewise: \( y = tx \) asks for **one** \( t \) that works in every coordinate at once. To test it, find \( t \) from one coordinate where \( x_k \ne 0 \), then check the others.
 
@@ -347,9 +347,9 @@ Let \( n \ge 2 \), \( x, y, z \in \nR^n \) and \( c, d \in \nR \). Prove or disp
 ::: {.solution}
 (a) The vector \( (1, t, 2) \) is non-zero, as its first coordinate is \( 1 \). By the one-scalar test, the two are parallel if and only if \( (2, 6, 4) = s(1, t, 2) \) for some \( s \). The first coordinate forces \( s = 2 \); then the third reads \( 4 = 2 \cdot 2 \), true, and the second reads \( 6 = 2t \), so \( t = 3 \). Conversely, \( (2, 6, 4) = 2(1, 3, 2) \). So \( t = 3 \) is the only value.
 
-(b) \( (\Rightarrow) \) Suppose \( b - a = c - d \). Add \( a + d \) to both sides. By (a)–(d), the left side becomes \( b + d \) and the right side \( a + c \): for instance \( (b - a) + (a + d) = b + \bigl((-a) + a\bigr) + d = b + 0 + d = b + d \), regrouping by (a), reordering by (b), then (d) and (c). So \( a + c = b + d \), and multiplying by \( \tfrac{1}{2} \) gives \( \tfrac{1}{2}(a + c) = \tfrac{1}{2}(b + d) \).
+(b) \( (\imp) \) Suppose \( b - a = c - d \). Add \( a + d \) to both sides. By (a)–(d), the left side becomes \( b + d \) and the right side \( a + c \): for instance \( (b - a) + (a + d) = b + \bigl((-a) + a\bigr) + d = b + 0 + d = b + d \), regrouping by (a), reordering by (b), then (d) and (c). So \( a + c = b + d \), and multiplying by \( \tfrac{1}{2} \) gives \( \tfrac{1}{2}(a + c) = \tfrac{1}{2}(b + d) \).
 
-\( (\Leftarrow) \) Suppose \( \tfrac{1}{2}(a + c) = \tfrac{1}{2}(b + d) \). Multiply by \( 2 \): by (e) and (f), \( 2\bigl(\tfrac{1}{2}(a + c)\bigr) = (2 \cdot \tfrac{1}{2})(a + c) = 1(a + c) = a + c \), and likewise on the right, so \( a + c = b + d \). Add \( -a - d \) to both sides; by (a)–(d) as above, \( c - d = b - a \).
+\( (\impby) \) Suppose \( \tfrac{1}{2}(a + c) = \tfrac{1}{2}(b + d) \). Multiply by \( 2 \): by (e) and (f), \( 2\bigl(\tfrac{1}{2}(a + c)\bigr) = (2 \cdot \tfrac{1}{2})(a + c) = 1(a + c) = a + c \), and likewise on the right, so \( a + c = b + d \). Add \( -a - d \) to both sides; by (a)–(d) as above, \( c - d = b - a \).
 :::
 
 ### C. Going deeper
@@ -359,40 +359,40 @@ Let \( n \ge 2 \), \( x, y, z \in \nR^n \) and \( c, d \in \nR \). Prove or disp
 
 Let \( x, y \in \nR^n \). Prove that \( x \) and \( y \) are **not** parallel if and only if, for all \( s, t \in \nR \),
 \[
-sx + ty = 0 \implies s = t = 0 .
+sx + ty = 0 \imp s = t = 0 .
 \]
 ::::
 
 ::: {.solution}
 [Hint 1]
 
-For \( (\Rightarrow) \), suppose \( s \ne 0 \) and solve \( sx + ty = 0 \) for \( x \).
+For \( (\imp) \), suppose \( s \ne 0 \) and solve \( sx + ty = 0 \) for \( x \).
 :::
 
 ::: {.solution}
 [Hint 2]
 
-For \( (\Leftarrow) \), prove the contrapositive: if \( x \) and \( y \) are parallel, choose \( s \) and \( t \), not both zero, with \( sx + ty = 0 \). There are two clauses in @def-parallel-rn.
+For \( (\impby) \), prove the contrapositive: if \( x \) and \( y \) are parallel, choose \( s \) and \( t \), not both zero, with \( sx + ty = 0 \). There are two clauses in @def-parallel-rn.
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Suppose \( x \) and \( y \) are not parallel, and let \( s, t \in \nR \) with \( sx + ty = 0 \). First, \( s = 0 \). Otherwise \( s^{-1} \) exists, and adding \( -(ty) = (-t)y \) to both sides gives \( sx = (-t)y \), so
+\( (\imp) \) Suppose \( x \) and \( y \) are not parallel, and let \( s, t \in \nR \) with \( sx + ty = 0 \). First, \( s = 0 \). Otherwise \( s^{-1} \) exists, and adding \( -(ty) = (-t)y \) to both sides gives \( sx = (-t)y \), so
 \[
 x = s^{-1}(sx) = s^{-1}\bigl((-t)y\bigr) = (-ts^{-1})y ,
 \]
 by (f), (e) and (i) of @prp-vector-space-laws-rn. Then \( x = cy \) with \( c = -ts^{-1} \), so \( x \) and \( y \) are parallel, a contradiction. So \( s = 0 \), and the equation becomes \( 0x + ty = 0 \), that is, \( ty = 0 \) by (i) and (c). Next, \( y \ne 0 \): the zero vector is parallel to every vector (\( 0 = 0x \)), and \( y \) is not parallel to \( x \). By @prp-vector-space-laws-rn (j), \( t = 0 \).
 
-\( (\Leftarrow) \) We prove the contrapositive. Suppose \( x \) and \( y \) are parallel. If \( y = cx \), take \( s \coloneqq c \), \( t \coloneqq -1 \): then \( sx + ty = cx - cx = 0 \), yet \( t \ne 0 \). If \( x = cy \), take \( s \coloneqq -1 \), \( t \coloneqq c \): then \( sx + ty = -cy + cy = 0 \), yet \( s \ne 0 \). In both cases the implication fails.
+\( (\impby) \) We prove the contrapositive. Suppose \( x \) and \( y \) are parallel. If \( y = cx \), take \( s \coloneqq c \), \( t \coloneqq -1 \): then \( sx + ty = cx - cx = 0 \), yet \( t \ne 0 \). If \( x = cy \), take \( s \coloneqq -1 \), \( t \coloneqq c \): then \( sx + ty = -cy + cy = 0 \), yet \( s \ne 0 \). In both cases the implication fails.
 
 **What a complete answer needs.** (10 points)
 
-- 2: sets up \( (\Rightarrow) \): assumes not parallel and \( sx + ty = 0 \), with the goal \( s = t = 0 \).
+- 2: sets up \( (\imp) \): assumes not parallel and \( sx + ty = 0 \), with the goal \( s = t = 0 \).
 - 3: case \( s \ne 0 \): solves for \( x \) as a scalar multiple of \( y \), dividing only after \( s \ne 0 \) is assumed, and reaches a contradiction with the definition.
 - 2: case \( s = 0 \): obtains \( ty = 0 \), **justifies** \( y \ne 0 \), and concludes \( t = 0 \) by (j).
-- 2: \( (\Leftarrow) \) by contrapositive (or contradiction), producing \( (s, t) \ne (0, 0) \) in **both** clauses of the definition.
+- 2: \( (\impby) \) by contrapositive (or contradiction), producing \( (s, t) \ne (0, 0) \) in **both** clauses of the definition.
 - 1: concludes the equivalence.
 
-A contrapositive route for \( (\Rightarrow) \) earns the same 7 points. It earns 2 for the setup: it assumes \( sx + ty = 0 \) with \( (s, t) \ne (0, 0) \), with the goal that \( x \) and \( y \) are parallel. It earns 3 for the case \( s \ne 0 \), writing \( x \) as a multiple of \( y \). It earns 2 for the case \( s = 0 \), \( t \ne 0 \), deducing \( y = 0 \) from \( ty = 0 \) by (j) and noting that \( 0 \) is parallel to \( x \).
+A contrapositive route for \( (\imp) \) earns the same 7 points. It earns 2 for the setup: it assumes \( sx + ty = 0 \) with \( (s, t) \ne (0, 0) \), with the goal that \( x \) and \( y \) are parallel. It earns 3 for the case \( s \ne 0 \), writing \( x \) as a multiple of \( y \). It earns 2 for the case \( s = 0 \), \( t \ne 0 \), deducing \( y = 0 \) from \( ty = 0 \) by (j) and noting that \( 0 \) is parallel to \( x \).
 
 **Slips that lose the step** (0 for the step):
 

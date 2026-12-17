@@ -31,7 +31,7 @@ Let \( F \) and \( L \) be complete ordered fields. By @thm-cof-complete-archime
 \]
 and the same two steps with products give \( \psi(\varphi(ab)) = \psi(\varphi(a)) \, \psi(\varphi(b)) \). Also \( \psi(\varphi(1)) = \psi(1) = 1 \). If \( a < b \), then \( \varphi(a) < \varphi(b) \), since \( \varphi \) is strictly increasing, and then \( \psi(\varphi(a)) < \psi(\varphi(b)) \), since \( \psi \) is.
 
-*The composite is the identity.* The identity map \( \id_F \) is an order-preserving field map \( F \to F \): each of the four conditions reads \( u = u \) or \( a < b \Rightarrow a < b \). Now apply @thm-cof-embedding-into-complete with source \( F \), which is Archimedean, and target \( F \), which is complete: there is **exactly one** order-preserving field map \( F \to F \). Both \( \psi \circ \varphi \) and \( \id_F \) are such maps, so \( \psi \circ \varphi = \id_F \).
+*The composite is the identity.* The identity map \( \id_F \) is an order-preserving field map \( F \to F \): each of the four conditions reads \( u = u \) or \( a < b \imp a < b \). Now apply @thm-cof-embedding-into-complete with source \( F \), which is Archimedean, and target \( F \), which is complete: there is **exactly one** order-preserving field map \( F \to F \). Both \( \psi \circ \varphi \) and \( \id_F \) are such maps, so \( \psi \circ \varphi = \id_F \).
 
 Exchanging the roles of \( F \) and \( L \), the same argument gives \( \varphi \circ \psi = \id_L \).
 
@@ -205,11 +205,11 @@ Let \( (a_n) \) be a sequence in \( F \) and \( a \in F \). Show that \( a_n \to
 :::
 
 ::: {.solution}
-For (\( \Rightarrow \)), let \( \varepsilon \in L_{>0} \), and put \( \varepsilon' \coloneqq \varphi^{-1}(\varepsilon) \). Then \( \varepsilon' > 0 \) by (T2), since \( \varphi(\varepsilon') = \varepsilon > 0 \). Since \( a_n \to a \), there is \( N \in \nN \), depending on \( \varepsilon' \) and so on \( \varepsilon \), with \( \abs{a_n - a} < \varepsilon' \) for every \( n \ge N \). For such \( n \), by (T1), (T3) and (T2),
+For (\( \imp \)), let \( \varepsilon \in L_{>0} \), and put \( \varepsilon' \coloneqq \varphi^{-1}(\varepsilon) \). Then \( \varepsilon' > 0 \) by (T2), since \( \varphi(\varepsilon') = \varepsilon > 0 \). Since \( a_n \to a \), there is \( N \in \nN \), depending on \( \varepsilon' \) and so on \( \varepsilon \), with \( \abs{a_n - a} < \varepsilon' \) for every \( n \ge N \). For such \( n \), by (T1), (T3) and (T2),
 \[
 \abs{\varphi(a_n) - \varphi(a)} = \varphi\bigl(\abs{a_n - a}\bigr) < \varphi(\varepsilon') = \varepsilon .
 \]
-So \( \varphi(a_n) \to \varphi(a) \). For (\( \Leftarrow \)), apply (\( \Rightarrow \)) to \( \varphi^{-1} \), which is allowed by (T5).
+So \( \varphi(a_n) \to \varphi(a) \). For (\( \impby \)), apply (\( \imp \)) to \( \varphi^{-1} \), which is allowed by (T5).
 :::
 
 The step that needs \( \varphi \) to be **onto** is the first: the tolerance \( \varepsilon \) lives in \( L \), and the hypothesis speaks of tolerances in \( F \). For a map that is not onto the transfer can fail: the Newton sequence has no limit in \( \nQ \) (@thm-sqrt2-cauchy-no-rational-limit), while its copy under \( \iota_{\nR} \) converges in \( \nR \) (Exercise B3 of Section 5.4).
@@ -383,13 +383,13 @@ Let \( F \) and \( L \) be complete ordered fields, \( \varphi \colon F \to L \)
 :::
 
 ::: {.solution}
-(\( \Rightarrow \)) Let \( \varepsilon \in L_{>0} \), and put \( \varepsilon' \coloneqq \varphi^{-1}(\varepsilon) \). Since \( \varphi(\varepsilon') = \varepsilon > 0 = \varphi(0) \), and \( \varphi \) reflects order, \( \varepsilon' > 0 \). Since \( (a_n) \) is Cauchy, there is \( N \in \nN \), depending on \( \varepsilon \), with \( \abs{a_m - a_n} < \varepsilon' \) for all \( m, n \ge N \). For such \( m, n \),
+(\( \imp \)) Let \( \varepsilon \in L_{>0} \), and put \( \varepsilon' \coloneqq \varphi^{-1}(\varepsilon) \). Since \( \varphi(\varepsilon') = \varepsilon > 0 = \varphi(0) \), and \( \varphi \) reflects order, \( \varepsilon' > 0 \). Since \( (a_n) \) is Cauchy, there is \( N \in \nN \), depending on \( \varepsilon \), with \( \abs{a_m - a_n} < \varepsilon' \) for all \( m, n \ge N \). For such \( m, n \),
 \[
 \abs{\varphi(a_m) - \varphi(a_n)} = \varphi\bigl(\abs{a_m - a_n}\bigr) < \varphi(\varepsilon') = \varepsilon ,
 \]
 by (T1), (T3) and (T2). So \( (\varphi(a_n)) \) is Cauchy in \( L \).
 
-(\( \Leftarrow \)) The inverse \( \varphi^{-1} \) is an order-preserving field isomorphism \( L \to F \) (T5), so the same argument with the roles of \( F \) and \( L \) exchanged shows that \( (\varphi^{-1}(\varphi(a_n))) = (a_n) \) is Cauchy in \( F \).
+(\( \impby \)) The inverse \( \varphi^{-1} \) is an order-preserving field isomorphism \( L \to F \) (T5), so the same argument with the roles of \( F \) and \( L \) exchanged shows that \( (\varphi^{-1}(\varphi(a_n))) = (a_n) \) is Cauchy in \( F \).
 :::
 
 ### C. Going deeper
@@ -413,7 +413,7 @@ Let \( F \) be a complete ordered field and \( \sigma \colon F \to F \) a map th
 
 **Marking scheme.** (10 points)
 - 2: \( \sigma(0) = 0 \) and \( \sigma(-c) = -\sigma(c) \) from additivity (on the by-hand route, also that \( \sigma \) fixes the rationals, with a reason that uses no order hypothesis).
-- 3: \( a > 0 \Rightarrow \sigma(a) > 0 \) through a square root of \( a \), **including** the proof that \( \sigma(b) \ne 0 \).
+- 3: \( a > 0 \imp \sigma(a) > 0 \) through a square root of \( a \), **including** the proof that \( \sigma(b) \ne 0 \).
 - 2: strict increase from additivity, through \( \sigma(y) - \sigma(x) = \sigma(y - x) \).
 - 3: concludes \( \sigma = \id_F \) by the uniqueness clause, or directly by comparing the rationals below \( x \) and below \( \sigma(x) \), and in either case says that \( F \) is Archimedean by @thm-cof-complete-archimedean.
 Fatal errors (0 for the step): assuming \( \sigma \) order-preserving; using the uniqueness clause or the rationals-below comparison without saying why \( F \) is Archimedean; taking a square root of a negative element; dividing by \( \sigma(b) \) without showing \( \sigma(b) \ne 0 \).

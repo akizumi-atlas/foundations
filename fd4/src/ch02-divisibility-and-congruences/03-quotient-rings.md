@@ -58,7 +58,7 @@ The payoff is a single theorem that builds a ring of classes from any ideal. We 
 Let \( R \) be a commutative ring and \( I \) an ideal of \( R \).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Setting \( a \sim_I b \iff a - b \in I \) defines an equivalence relation \( \sim_I \) on \( R \), and the class of \( a \) is \( [a] = a + I \coloneqq \{ a + x : x \in I \} \).
+1. Setting \( a \sim_I b \eqv a - b \in I \) defines an equivalence relation \( \sim_I \) on \( R \), and the class of \( a \) is \( [a] = a + I \coloneqq \{ a + x : x \in I \} \).
 2. The rules \( [a] + [b] \coloneqq [a + b] \), \( [a] \cdot [b] \coloneqq [ab] \) and \( -[a] \coloneqq [-a] \) are well defined on \( R/I \coloneqq R/{\sim_I} \).
 3. \( R/I \), with these operations, is a commutative ring with zero \( [0] \) and one \( [1] \). The **quotient map** \( q \colon R \to R/I \), \( q(a) \coloneqq [a] \), satisfies \( q(a + b) = q(a) + q(b) \), \( q(ab) = q(a) q(b) \) and \( q(1) = [1] \).
 4. \( [a] = [0] \) if and only if \( a \in I \). In particular \( [1] = [0] \) if and only if \( I = R \).
@@ -91,7 +91,7 @@ by (F1)–(F4) in the first line, and by (F9), (F6) and @fd3:prp-ring-algebra (c
 \]
 using (F9) in \( R \) in the middle; for (F3), \( [a] + [0] = [a + 0] = [a] \); for (F4), \( [a] + (-[a]) = [a] + [-a] = [a + (-a)] = [0] \); for (F7), \( [a][1] = [a \cdot 1] = [a] \). The laws (F1), (F2), (F5) and (F6) go the same way. So \( R/I \) is a commutative ring with zero \( [0] \) and one \( [1] \). The equations for \( q \) are the definitions in (b) read from right to left, and \( q(1) = [1] \) by definition of \( q \).
 
-*(d)* \( [a] = [0] \) holds if and only if \( a \sim_I 0 \) (@fd2:thm-classes-partition (b)), that is, \( a - 0 \in I \); and \( a - 0 = a + 0 = a \), since \( -0 = 0 \) (\( 0 + 0 = 0 \) and @fd3:prp-ring-algebra (a)). So \( [a] = [0] \iff a \in I \). In particular \( [1] = [0] \iff 1 \in I \). If \( 1 \in I \), then \( I = R \), since \( r = r \cdot 1 \in I \) for every \( r \in R \) by (I3); and if \( I = R \), then \( 1 \in I \). This proves the theorem.
+*(d)* \( [a] = [0] \) holds if and only if \( a \sim_I 0 \) (@fd2:thm-classes-partition (b)), that is, \( a - 0 \in I \); and \( a - 0 = a + 0 = a \), since \( -0 = 0 \) (\( 0 + 0 = 0 \) and @fd3:prp-ring-algebra (a)). So \( [a] = [0] \eqv a \in I \). In particular \( [1] = [0] \eqv 1 \in I \). If \( 1 \in I \), then \( I = R \), since \( r = r \cdot 1 \in I \) for every \( r \in R \) by (I3); and if \( I = R \), then \( 1 \in I \). This proves the theorem.
 :::
 
 The answer to the prompt. Absorption with an arbitrary \( r \in R \), the full force of (I3), is used exactly once in the proof of (a) and (b): in the product, at \( ab - a'b = (a - a')b \), where the change of representative \( a - a' \in I \) is multiplied by an arbitrary \( b \in R \). Elsewhere (I3) enters only with \( r = -1 \), through closure under negatives (\( -x = (-1)x \)), and otherwise the proof uses (I1) and (I2). Closure under \( + \) does not suffice for the product because \( b \) need not lie in \( I \): the product changes by a multiple of the error, not by a sum of errors.
@@ -330,9 +330,9 @@ Let \( m, n \in \nZ_{>0} \). Prove that there is a function \( F \colon \nZ/n\nZ
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) Let \( n = lm \). Then \( n\nZ \subseteq m\nZ \), since \( kn = (kl)m \). We apply @fd3:thm-well-defined-on-classes (a) with \( X = Y = \nZ \), congruence modulo \( n \) on \( X \), congruence modulo \( m \) on \( Y \), and \( f(a) \coloneqq a \): if \( a - a' \in n\nZ \), then \( a - a' \in m\nZ \). So \( F \) exists (and is unique).
+\( (\impby) \) Let \( n = lm \). Then \( n\nZ \subseteq m\nZ \), since \( kn = (kl)m \). We apply @fd3:thm-well-defined-on-classes (a) with \( X = Y = \nZ \), congruence modulo \( n \) on \( X \), congruence modulo \( m \) on \( Y \), and \( f(a) \coloneqq a \): if \( a - a' \in n\nZ \), then \( a - a' \in m\nZ \). So \( F \) exists (and is unique).
 
-\( (\Rightarrow) \) Suppose \( F \) exists. Since \( n - 0 = 1 \cdot n \), \( [n]_n = [0]_n \), so
+\( (\imp) \) Suppose \( F \) exists. Since \( n - 0 = 1 \cdot n \), \( [n]_n = [0]_n \), so
 \[
 [n]_m = F([n]_n) = F([0]_n) = [0]_m ,
 \]
@@ -343,11 +343,11 @@ so \( n \in m\nZ \) by @thm-quotient-ring-by-ideal (d), that is, \( m \mid n \).
 This is the general form of @fd2:exm-ill-defined-class-map: \( [a]_6 \mapsto [a]_4 \) fails because \( 4 \nmid 6 \), and \( [a]_6 \mapsto [a]_3 \) works because \( 3 \mid 6 \).
 
 **Marking scheme.** (10 points)
-- 3: \( (\Leftarrow) \) writes \( n = lm \), shows \( n\nZ \subseteq m\nZ \), and invokes @fd3:thm-well-defined-on-classes (a) with \( f(a) = a \).
-- 3: \( (\Rightarrow) \) uses \( [n]_n = [0]_n \) and applies \( F \) to get \( [n]_m = [0]_m \), hence \( m \mid n \).
+- 3: \( (\impby) \) writes \( n = lm \), shows \( n\nZ \subseteq m\nZ \), and invokes @fd3:thm-well-defined-on-classes (a) with \( f(a) = a \).
+- 3: \( (\imp) \) uses \( [n]_n = [0]_n \) and applies \( F \) to get \( [n]_m = [0]_m \), hence \( m \mid n \).
 - 3: computes \( F \) of a sum and of a product on representatives, citing the definition of the operations on both quotient rings.
 - 1: \( F([1]_n) = [1]_m \).
-Fatal errors (0 for the step): defining \( F \) by a formula on representatives without checking that it does not depend on the representative; in \( (\Rightarrow) \), assuming \( n\nZ \subseteq m\nZ \) (circular).
+Fatal errors (0 for the step): defining \( F \) by a formula on representatives without checking that it does not depend on the representative; in \( (\imp) \), assuming \( n\nZ \subseteq m\nZ \) (circular).
 :::
 
 ::: {#exr-quotient-rings-c2}

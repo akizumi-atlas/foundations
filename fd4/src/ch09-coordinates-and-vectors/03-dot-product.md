@@ -84,9 +84,9 @@ For scalars, \( (c x_k) z_k = c (x_k z_k) \) because multiplication is associati
 
 (c) Here \( x_k y_k \) with \( y = x \) is \( x_k x_k = x_k^2 \), which gives the formula. Each term is \( \ge 0 \). If \( x_k \ne 0 \), then \( x_k^2 > 0 \), since the square of a non-zero number is positive. If \( x_k = 0 \), then \( x_k^2 = 0 \). A sum of non-negative terms is non-negative, the empty sum being \( 0 \). So \( \inner{x}{x} \ge 0 \).
 
-\( (\Leftarrow) \) If \( x = 0 \), then \( \inner{x}{x} = \inner{0}{0} = 0 \) by (e).
+\( (\impby) \) If \( x = 0 \), then \( \inner{x}{x} = \inner{0}{0} = 0 \) by (e).
 
-\( (\Rightarrow) \) Suppose \( \inner{x}{x} = 0 \). This is a sum of non-negative terms equal to \( 0 \), so every term is \( 0 \) (@prp-sum-order (e)): \( x_k x_k = 0 \) for each \( k \). Then \( x_k = 0 \), since only \( 0 \) has square \( 0 \). Every coordinate of \( x \) is \( 0 \), so \( x = 0 \) by equality of tuples.
+\( (\imp) \) Suppose \( \inner{x}{x} = 0 \). This is a sum of non-negative terms equal to \( 0 \), so every term is \( 0 \) (@prp-sum-order (e)): \( x_k x_k = 0 \) for each \( k \). Then \( x_k = 0 \), since only \( 0 \) has square \( 0 \). Every coordinate of \( x \) is \( 0 \), so \( x = 0 \) by equality of tuples.
 
 (d) Fix \( k \). The \( j \)-th coordinate of \( e_k \) is \( 1 \) if \( j = k \) and \( 0 \) otherwise (@def-standard-basis-rn). So the terms of \( \inner{x}{e_k} = \sum_{j=1}^{n} x_j (e_k)_j \) are \( x_j \cdot 0 = 0 \) for \( j \ne k \) and \( x_k \cdot 1 = x_k \) for \( j = k \). A sum with one non-zero term is that term (@lem-ring-finite-sums (d)), so \( \inner{x}{e_k} = x_k \). Taking \( x = e_j \) gives \( \inner{e_j}{e_k} = (e_j)_k \), which is \( 1 \) if \( j = k \) and \( 0 \) otherwise. This proves the proposition.
 
@@ -155,7 +155,7 @@ Let \( n \ge 1 \) and \( x, y \in \nR^n \).
 ::: {.proof}
 (a) The hypothesis holds for every \( z \), in particular for \( z = x \). So \( \inner{x}{x} = 0 \), and \( x = 0 \) by @prp-dot-product-laws-rn (c).
 
-(b) (i) \( \Rightarrow \) (ii): equal vectors have equal dot products with every \( z \). (ii) \( \Rightarrow \) (iii): take \( z = e_k \). (iii) \( \Rightarrow \) (i): by @prp-dot-product-laws-rn (d), (iii) says \( x_k = y_k \) for every \( k \). Tuples that agree in every place are equal (@def-real-n-space).
+(b) (i) \( \imp \) (ii): equal vectors have equal dot products with every \( z \). (ii) \( \imp \) (iii): take \( z = e_k \). (iii) \( \imp \) (i): by @prp-dot-product-laws-rn (d), (iii) says \( x_k = y_k \) for every \( k \). Tuples that agree in every place are equal (@def-real-n-space).
 :::
 
 The hypothesis of (a) is a "for every \( z \)" statement, and the proof uses it once, at the one vector that settles the question.

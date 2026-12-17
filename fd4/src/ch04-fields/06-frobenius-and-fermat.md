@@ -250,7 +250,7 @@ Let \( F \) be a field of characteristic \( p > 0 \). Using @thm-binomial-commut
 - 1: \( (xy)^p = x^p y^p \) and \( 1^p = 1 \).
 - 2: injectivity, by @prp-field-homomorphism-properties (c) or by any correct direct argument.
 
-Second route for injectivity: \( x^p = y^p \Rightarrow (x - y)^p = 0 \Rightarrow x = y \) earns the 2 points, 1 for \( (x - y)^p = x^p - y^p \) with its reason (@prp-field-homomorphism-properties (a), or \( (-y)^p = -y^p \) for every prime \( p \), the even one included), and 1 for \( x - y = 0 \) because a field has no zero divisors.
+Second route for injectivity: \( x^p = y^p \imp (x - y)^p = 0 \imp x = y \) earns the 2 points, 1 for \( (x - y)^p = x^p - y^p \) with its reason (@prp-field-homomorphism-properties (a), or \( (-y)^p = -y^p \) for every prime \( p \), the even one included), and 1 for \( x - y = 0 \) because a field has no zero divisors.
 
 Fatal errors (0 for the step): "\( \binom{p}{k} = 0 \)" as an integer; using \( (x + y)^p = x^p + y^p \) in its own proof.
 :::

@@ -9,8 +9,8 @@ The proof of completeness wrote each row of a truth table as a list of signed at
 Normal forms are long conjunctions and disjunctions. Section 4.5 fixed how to write them, in the paragraph on long conjunctions after @prp-standard-equivalences. For formulas \( \chi_1, \dots, \chi_k \) with \( k \ge 1 \), \( \chi_1 \wedge \chi_2 \wedge \dots \wedge \chi_k \) is the conjunction **grouped to the right**, \( \chi_1 \wedge (\chi_2 \wedge (\cdots \wedge \chi_k)) \), and likewise for \( \vee \); for \( k = 1 \) it is \( \chi_1 \) itself. That paragraph proved, by induction on the number of terms, how such formulas are evaluated. For every valuation \( v \),
 \[
 \begin{aligned}
-v(\chi_1 \wedge \dots \wedge \chi_k) = \mathrm{T} &\iff v(\chi_i) = \mathrm{T} \text{ for every } i = 1, \dots, k, \\
-v(\chi_1 \vee \dots \vee \chi_k) = \mathrm{T} &\iff v(\chi_i) = \mathrm{T} \text{ for some } i = 1, \dots, k.
+v(\chi_1 \wedge \dots \wedge \chi_k) = \mathrm{T} &\eqv v(\chi_i) = \mathrm{T} \text{ for every } i = 1, \dots, k, \\
+v(\chi_1 \vee \dots \vee \chi_k) = \mathrm{T} &\eqv v(\chi_i) = \mathrm{T} \text{ for some } i = 1, \dots, k.
 \end{aligned}
 \]{#eq-many-term-values}
 So a long conjunction is true when **all** its parts are, and a long disjunction when **at least one** is, just as the words say.
@@ -79,7 +79,7 @@ C_v \coloneqq p_1^{v} \wedge \dots \wedge p_n^{v} .
 \]
 For every valuation \( w \), each \( p_i^{v} \) is true under \( w \) exactly when \( w(p_i) = v(p_i) \). Indeed, if \( v(p_i) = \mathrm{T} \), then \( p_i^{v} = p_i \); if \( v(p_i) = \mathrm{F} \), then \( p_i^{v} = \neg p_i \), which is true under \( w \) exactly when \( w(p_i) = \mathrm{F} \). By @eq-many-term-values,
 \[
-w(C_v) = \mathrm{T} \iff w(p_i) = v(p_i) \text{ for every } i = 1, \dots, n .
+w(C_v) = \mathrm{T} \eqv w(p_i) = v(p_i) \text{ for every } i = 1, \dots, n .
 \]{#eq-row-conjunct}
 So \( C_v \) is true in the row of \( v \) and in no other row. It is a formula that "names" one row.
 
@@ -156,10 +156,10 @@ Let \( w \) be a valuation. Each literal of \( K_i \) is true under \( w \) exac
 \[
 \begin{aligned}
 w(K) = \mathrm{T}
-&\iff \text{for every } i, \ w(K_i) = \mathrm{T} \\
-&\iff \text{for every } i, \text{ some literal of } C_i \text{ is false under } w \\
-&\iff \text{for every } i, \ w(C_i) = \mathrm{F} \\
-&\iff w(C_1 \vee \dots \vee C_k) = \mathrm{F} .
+&\eqv \text{for every } i, \ w(K_i) = \mathrm{T} \\
+&\eqv \text{for every } i, \text{ some literal of } C_i \text{ is false under } w \\
+&\eqv \text{for every } i, \ w(C_i) = \mathrm{F} \\
+&\eqv w(C_1 \vee \dots \vee C_k) = \mathrm{F} .
 \end{aligned}
 \]
 Since \( C_1 \vee \dots \vee C_k \equiv \neg\varphi \), the last line holds exactly when \( w(\neg\varphi) = \mathrm{F} \), that is, when \( w(\varphi) = \mathrm{T} \). So \( w(K) = w(\varphi) \) for every \( w \), and \( \varphi \equiv K \).
@@ -252,21 +252,21 @@ A CNF is a list of requirements, all of which must hold. That makes one question
 *Try it first (ten minutes): take a clause in which no atom occurs both with and without \( \neg \), such as \( p \vee \neg q \vee r \). Can you find a row that makes it false? What does that row do to a CNF containing this clause?*
 
 ::: {.idea}
-The direction "every clause has a pair \( \Rightarrow \) tautology" is the easy one. The formula \( p \vee \neg p \) is true in every row, so a clause containing both is too, and a conjunction of clauses true in every row is true in every row. The other direction needs an idea. To make a CNF false, it is enough to make **one** clause false, and a clause is false only when **all** its literals are. So set every atom of the clause against its literal: F for a plain atom, T for a negated one. The one thing that could stop us is an atom that appears both plain and negated, since it would have to be both F and T. That is exactly the pair the proposition talks about.
+The direction "every clause has a pair \( \imp \) tautology" is the easy one. The formula \( p \vee \neg p \) is true in every row, so a clause containing both is too, and a conjunction of clauses true in every row is true in every row. The other direction needs an idea. To make a CNF false, it is enough to make **one** clause false, and a clause is false only when **all** its literals are. So set every atom of the clause against its literal: F for a plain atom, T for a negated one. The one thing that could stop us is an atom that appears both plain and negated, since it would have to be both F and T. That is exactly the pair the proposition talks about.
 :::
 
 ::: {.proof}
 *(a)* Let \( K = K_1 \wedge \dots \wedge K_k \) be in CNF.
 
-\( (\Leftarrow) \) Suppose every clause \( K_i \) contains some atom \( p \) and its negation \( \neg p \). Let \( v \) be a valuation. One of \( p \), \( \neg p \) is true under \( v \), by the clause for \( \neg \). So \( v(K_i) = \mathrm{T} \) by @eq-many-term-values. This holds for every \( i \), so \( v(K) = \mathrm{T} \) by @eq-many-term-values. As \( v \) was arbitrary, \( K \) is a tautology (@def-tautology).
+\( (\impby) \) Suppose every clause \( K_i \) contains some atom \( p \) and its negation \( \neg p \). Let \( v \) be a valuation. One of \( p \), \( \neg p \) is true under \( v \), by the clause for \( \neg \). So \( v(K_i) = \mathrm{T} \) by @eq-many-term-values. This holds for every \( i \), so \( v(K) = \mathrm{T} \) by @eq-many-term-values. As \( v \) was arbitrary, \( K \) is a tautology (@def-tautology).
 
-\( (\Rightarrow) \) We prove the contrapositive. Suppose some clause \( K_i \) contains no atom together with its negation. Define a valuation \( v \) by: \( v(p) \coloneqq \mathrm{F} \) if the literal \( p \) occurs in \( K_i \); \( v(p) \coloneqq \mathrm{T} \) if the literal \( \neg p \) occurs in \( K_i \); \( v(p) \coloneqq \mathrm{T} \) for every other atom. This is well defined, because no atom occurs in \( K_i \) both as \( p \) and as \( \neg p \). Every literal of \( K_i \) is false under \( v \), so \( v(K_i) = \mathrm{F} \) by @eq-many-term-values. Hence \( v(K) = \mathrm{F} \), since a long conjunction with a false part is false. So \( K \) is not a tautology.
+\( (\imp) \) We prove the contrapositive. Suppose some clause \( K_i \) contains no atom together with its negation. Define a valuation \( v \) by: \( v(p) \coloneqq \mathrm{F} \) if the literal \( p \) occurs in \( K_i \); \( v(p) \coloneqq \mathrm{T} \) if the literal \( \neg p \) occurs in \( K_i \); \( v(p) \coloneqq \mathrm{T} \) for every other atom. This is well defined, because no atom occurs in \( K_i \) both as \( p \) and as \( \neg p \). Every literal of \( K_i \) is false under \( v \), so \( v(K_i) = \mathrm{F} \) by @eq-many-term-values. Hence \( v(K) = \mathrm{F} \), since a long conjunction with a false part is false. So \( K \) is not a tautology.
 
 *(b)* Let \( D = C_1 \vee \dots \vee C_k \) be in DNF.
 
-\( (\Leftarrow) \) Suppose \( C_i \) contains no atom together with its negation. Define \( v \) by \( v(p) \coloneqq \mathrm{T} \) if \( p \) occurs in \( C_i \), \( v(p) \coloneqq \mathrm{F} \) if \( \neg p \) occurs in \( C_i \), and \( v(p) \coloneqq \mathrm{T} \) otherwise; this is well defined as in (a). Every literal of \( C_i \) is true under \( v \), so \( v(C_i) = \mathrm{T} \) and \( v(D) = \mathrm{T} \) by @eq-many-term-values. So \( D \) is satisfiable (@def-satisfiable).
+\( (\impby) \) Suppose \( C_i \) contains no atom together with its negation. Define \( v \) by \( v(p) \coloneqq \mathrm{T} \) if \( p \) occurs in \( C_i \), \( v(p) \coloneqq \mathrm{F} \) if \( \neg p \) occurs in \( C_i \), and \( v(p) \coloneqq \mathrm{T} \) otherwise; this is well defined as in (a). Every literal of \( C_i \) is true under \( v \), so \( v(C_i) = \mathrm{T} \) and \( v(D) = \mathrm{T} \) by @eq-many-term-values. So \( D \) is satisfiable (@def-satisfiable).
 
-\( (\Rightarrow) \) If every conjunctive clause contains some \( p \) and \( \neg p \), then under every valuation one of these two literals is false, so every conjunctive clause is false and so is \( D \), by @eq-many-term-values. So \( D \) is not satisfiable. This proves the proposition.
+\( (\imp) \) If every conjunctive clause contains some \( p \) and \( \neg p \), then under every valuation one of these two literals is false, so every conjunctive clause is false and so is \( D \), by @eq-many-term-values. So \( D \) is not satisfiable. This proves the proposition.
 
 ::: {.uses}
 @def-truth-value (the clause for negation); @eq-many-term-values (values of long formulas).

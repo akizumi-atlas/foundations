@@ -6,7 +6,7 @@ Every field of Section 4.1 is infinite. Chapter 2 has already met finite ones: i
 
 Fix an integer \( n \ge 1 \). The ring \( \nZ/n\nZ \) of @def-integers-mod-n-ring consists of the classes \( [a] \) of integers \( a \) under congruence modulo \( n \), and two classes are equal exactly when their representatives differ by a multiple of \( n \):
 \[
-[a] = [b] \iff n \mid a - b .
+[a] = [b] \eqv n \mid a - b .
 \]
 This is the class test of Section 2.3 (@thm-quotient-ring-by-ideal (a), read with @def-integers-mod-n-ring). Sums and products are computed on representatives. The first example collects what is known about this arithmetic, in the language of @def-field.
 
@@ -358,7 +358,7 @@ Is the claim true? Does the proof prove it? If not, name the line that fails, th
 :::
 
 ::: {.solution}
-The **claim is true**: it is @thm-zp-field-iff-prime, direction \( (\Leftarrow) \).
+The **claim is true**: it is @thm-zp-field-iff-prime, direction \( (\impby) \).
 
 The **proof is wrong**, at line (3), and line (4) inherits the fault. The classes of \( \nZ/p\nZ \) are classes of **integers**, and "\( [1/a] \)" names a class only when \( 1/a \) is an integer, that is, when \( a = 1 \) or \( a = -1 \). The rule \( [x][y] = [xy] \) of @def-integers-mod-n-ring is stated for integers \( x, y \) only; line (4) applies it to the non-integer \( 1/a \), a general "fact" that no result supplies. This is entry (N9) of @fd1:exm-not-allowed-catalogue: citing a line that is not available. The proof also never uses that \( p \) is prime, a sign that something is wrong: the same lines would "prove" that \( \nZ/6\nZ \) is a field.
 

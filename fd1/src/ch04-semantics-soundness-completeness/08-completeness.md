@@ -6,7 +6,7 @@ Soundness (@thm-soundness) says that the rules of Chapters 1 and 2 never lead fr
 
 Recall the two relations from Section 4.5. \( \Gamma \vdash \psi \) says that **there is** a derivation of \( \psi \) from premises in \( \Gamma \) (@def-derivable). \( \Gamma \models \psi \) says that **every** valuation making all of \( \Gamma \) true makes \( \psi \) true (@def-valid-argument). Soundness is the implication
 \[
-\Gamma \vdash \psi \ \Rightarrow \ \Gamma \models \psi .
+\Gamma \vdash \psi \ \imp \ \Gamma \models \psi .
 \]
 Its converse is not automatic. The rules are a list that people wrote down, and a list can leave something out. Suppose, as a thought experiment, that we struck \( \rulename{RAA} \) (@def-rule-raa) from the list. Every derivation that remains is still a derivation, so soundness still holds. But the tautology \( p \vee \neg p \) would then have no derivation (this is the optional @thm-raa-independent of Section 4.7). So a sound list of rules can be too short. The question is whether **our** list is long enough.
 
@@ -581,13 +581,13 @@ With soundness, completeness closes the circle.
 
 For every list of formulas \( \Gamma \) and every formula \( \psi \),
 \[
-\Gamma \vdash \psi \iff \Gamma \models \psi .
+\Gamma \vdash \psi \eqv \Gamma \models \psi .
 \]
 In particular, whether \( \Gamma \vdash \psi \) holds can be decided by checking the \( 2^n \) rows of a truth table, where \( n \) is the number of atoms occurring in \( \Gamma \) and \( \psi \).
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) is @thm-soundness. \( (\Leftarrow) \) is @thm-completeness. For the second sentence, let \( p_1, \dots, p_n \) be the atoms occurring in \( \Gamma \) and \( \psi \). By @lem-coincidence, the values of the members of \( \Gamma \) and of \( \psi \) under a valuation depend only on its values at \( p_1, \dots, p_n \). So \( \Gamma \models \psi \) holds exactly when it holds in each of the \( 2^n \) rows of the joint truth table. That is a finite check, and by the first sentence it decides \( \Gamma \vdash \psi \).
+\( (\imp) \) is @thm-soundness. \( (\impby) \) is @thm-completeness. For the second sentence, let \( p_1, \dots, p_n \) be the atoms occurring in \( \Gamma \) and \( \psi \). By @lem-coincidence, the values of the members of \( \Gamma \) and of \( \psi \) under a valuation depend only on its values at \( p_1, \dots, p_n \). So \( \Gamma \models \psi \) holds exactly when it holds in each of the \( 2^n \) rows of the joint truth table. That is a finite check, and by the first sentence it decides \( \Gamma \vdash \psi \).
 :::
 
 So a question that looks as if it needs a search through infinitely many possible derivations can be settled by a finite table. The search for a derivation may still be the quicker way to a **yes**, and one row is the quickest way to a **no** (@cor-refuting-row), but neither is needed.
@@ -615,7 +615,7 @@ Section 4.5 set the two meanings of "follows" side by side. Now that both theore
 | shown to hold by | one derivation | every row, or a closed search tree (@prp-search-decides) |
 | shown to fail by | one refuting row (@cor-refuting-row) | one refuting row |
 | more premises, cut | @lem-weakening-cut (Section 2.3): chaining and cut are why a derived rule may be cited | Section 4.5's structural properties: one line about rows each |
-| tied together by | soundness, \( \vdash \Rightarrow \models \) (@thm-soundness) | completeness, \( \models \Rightarrow \vdash \) (@thm-completeness) |
+| tied together by | soundness, \( \vdash \imp \models \) (@thm-soundness) | completeness, \( \models \imp \vdash \) (@thm-completeness) |
 
 ## Two roads to every answer
 

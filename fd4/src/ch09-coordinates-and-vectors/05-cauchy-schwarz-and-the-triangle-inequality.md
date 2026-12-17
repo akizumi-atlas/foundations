@@ -87,9 +87,9 @@ Add \( 2\inner{u}{v} \) to the first line and \( -2 \) to the second, and multip
 \abs{\inner{x}{y}} = \norm{x}\,\norm{y}\,\abs{\inner{u}{v}} \le \norm{x}\,\norm{y} .
 \]
 
-(c) \( (\Leftarrow) \) If \( x = 0 \), both sides are \( 0 \). If \( y = cx \) with \( c \ge 0 \), then \( \inner{x}{y} = c\inner{x}{x} = c\norm{x}^2 \). Also \( \norm{x}\,\norm{cx} = \abs{c}\,\norm{x}^2 = c\norm{x}^2 \), because \( c \ge 0 \).
+(c) \( (\impby) \) If \( x = 0 \), both sides are \( 0 \). If \( y = cx \) with \( c \ge 0 \), then \( \inner{x}{y} = c\inner{x}{x} = c\norm{x}^2 \). Also \( \norm{x}\,\norm{cx} = \abs{c}\,\norm{x}^2 = c\norm{x}^2 \), because \( c \ge 0 \).
 
-\( (\Rightarrow) \) If \( x = 0 \) we are done, and if \( y = 0 \), then \( y = 0x \) with \( c = 0 \). Otherwise \( x, y \ne 0 \). With \( u, v \) as in (a), @eq-cauchy-schwarz-normalized gives \( \norm{x}\,\norm{y}\,\inner{u}{v} = \norm{x}\,\norm{y} \). Cancelling the non-zero factor \( \norm{x}\,\norm{y} \) gives \( \inner{u}{v} = 1 \). Then \( \norm{u - v}^2 = 2 - 2 = 0 \), so \( \norm{u - v} = 0 \), and \( u = v \) because only the zero vector has length \( 0 \). Hence \( y = \norm{y}\,u = c x \) with \( c \coloneqq \norm{y}/\norm{x} > 0 \).
+\( (\imp) \) If \( x = 0 \) we are done, and if \( y = 0 \), then \( y = 0x \) with \( c = 0 \). Otherwise \( x, y \ne 0 \). With \( u, v \) as in (a), @eq-cauchy-schwarz-normalized gives \( \norm{x}\,\norm{y}\,\inner{u}{v} = \norm{x}\,\norm{y} \). Cancelling the non-zero factor \( \norm{x}\,\norm{y} \) gives \( \inner{u}{v} = 1 \). Then \( \norm{u - v}^2 = 2 - 2 = 0 \), so \( \norm{u - v} = 0 \), and \( u = v \) because only the zero vector has length \( 0 \). Hence \( y = \norm{y}\,u = c x \) with \( c \coloneqq \norm{y}/\norm{x} > 0 \).
 
 (c′) Replacing \( y \) by \( -y \) changes the sign of the dot product but not the length: \( \inner{x}{-y} = -\inner{x}{y} \) and \( \norm{-y} = \norm{y} \). So \( \inner{x}{y} = -\norm{x}\,\norm{y} \) holds if and only if \( \inner{x}{-y} = \norm{x}\,\norm{-y} \). By (c) applied to \( x \) and \( -y \), this holds if and only if \( x = 0 \) or \( -y = cx \) with \( c \ge 0 \). That is, \( y = (-c)x \) with \( -c \le 0 \).
 

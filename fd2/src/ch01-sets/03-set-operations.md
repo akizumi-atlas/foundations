@@ -14,9 +14,9 @@ Here is the standard example of a new set. Let \( A \) be the set of integers di
 Let \( A \) and \( B \) be sets.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. The **union** \( A \cup B \) is the set whose elements are exactly the objects lying in \( A \) **or** in \( B \): \( x \in A \cup B \iff (x \in A \vee x \in B) \).
-2. The **intersection** \( A \cap B \) is the set \( \{ x \in A : x \in B \} \): so \( x \in A \cap B \iff (x \in A \wedge x \in B) \).
-3. The **difference** \( A \setminus B \) is the set \( \{ x \in A : x \notin B \} \): so \( x \in A \setminus B \iff (x \in A \wedge x \notin B) \).
+1. The **union** \( A \cup B \) is the set whose elements are exactly the objects lying in \( A \) **or** in \( B \): \( x \in A \cup B \eqv (x \in A \vee x \in B) \).
+2. The **intersection** \( A \cap B \) is the set \( \{ x \in A : x \in B \} \): so \( x \in A \cap B \eqv (x \in A \wedge x \in B) \).
+3. The **difference** \( A \setminus B \) is the set \( \{ x \in A : x \notin B \} \): so \( x \in A \setminus B \eqv (x \in A \wedge x \notin B) \).
 :::
 
 Sets \( A \) and \( B \) are **disjoint** if \( A \cap B = \emptyset \). If \( A \subseteq X \), the difference \( X \setminus A \) is called the **complement of \( A \) in \( X \)**.
@@ -68,7 +68,7 @@ Unwinding the three definitions turns every question about \( \cup \), \( \cap \
 
 The dictionary makes an idea precise. Fix an object \( x \) and write \( p \), \( q \), \( r \) for the statements \( x \in A \), \( x \in B \), \( x \in C \). Then membership of \( x \) in any set built from \( A \), \( B \), \( C \) by \( \cup \), \( \cap \), \( \setminus \) is a propositional formula in \( p \), \( q \), \( r \): for instance,
 \[
-x \in A \cap (B \cup C) \iff p \wedge (q \vee r) .
+x \in A \cap (B \cup C) \eqv p \wedge (q \vee r) .
 \]
 Two such sets are equal if their membership formulas can each be derived from the other, for then \( x \) lies in one exactly when it lies in the other, and \( x \) was arbitrary. So a law of propositional logic, with letters replaced by membership statements, is a law of sets. That is the thesis of this chapter.
 
@@ -140,11 +140,11 @@ The two difference laws look alike, but their element-chases are not alike. The 
 ::: {#exm-method-chain-of-iff}
 [Method: a chain of equivalences]
 
-**Template.** For \( L = R \): let \( x \) be arbitrary, and write \( x \in L \iff \dots \iff x \in R \), one step per line. Each step either unwinds a definition (@def-set-operations) or applies a propositional equivalence to membership statements, with its name on the line; a step may act on a part of the line (@fd1:prp-replacement). Since \( \dashv\vdash \) is used like \( = \) (@fd1:prp-provable-equivalence-basics (b)), the chain gives \( x \in L \dashv\vdash x \in R \), so \( x \in L \leftrightarrow x \in R \) by (a), and @def-set-equality finishes.
+**Template.** For \( L = R \): let \( x \) be arbitrary, and write \( x \in L \eqv \dots \eqv x \in R \), one step per line. Each step either unwinds a definition (@def-set-operations) or applies a propositional equivalence to membership statements, with its name on the line; a step may act on a part of the line (@fd1:prp-replacement). Since \( \dashv\vdash \) is used like \( = \) (@fd1:prp-provable-equivalence-basics (b)), the chain gives \( x \in L \dashv\vdash x \in R \), so \( x \in L \leftrightarrow x \in R \) by (a), and @def-set-equality finishes.
 
 **When to use it.** Identities built from \( \cup \), \( \cap \), \( \setminus \) and families, where every step is reversible.
 
-**The usual failure.** A step that holds in one direction only, written as \( \iff \): for example \( x \in A \implies x \in A \cup B \). When a chain will not close, look for a small witness instead (@exm-method-counterexample); a truth table in the statements \( x \in A \), \( x \in B \), \( x \in C \) finds one, each row saying which of \( A \), \( B \), \( C \) a witness should lie in.
+**The usual failure.** A step that holds in one direction only, written as \( \eqv \): for example \( x \in A \imp x \in A \cup B \). When a chain will not close, look for a small witness instead (@exm-method-counterexample); a truth table in the statements \( x \in A \), \( x \in B \), \( x \in C \) finds one, each row saying which of \( A \), \( B \), \( C \) a witness should lie in.
 :::
 
 ::: {#exm-difference-chain}
@@ -160,9 +160,9 @@ Work from both ends. Unwind the left side as far as the definitions go, then the
 
 | Givens | Goal |
 |---|---|
-| \( x \) arbitrary | \( x \in (A \setminus B) \setminus C \iff x \in A \setminus (B \cup C) \) |
+| \( x \) arbitrary | \( x \in (A \setminus B) \setminus C \eqv x \in A \setminus (B \cup C) \) |
 | left unwound: \( x \in A \wedge x \notin B \wedge x \notin C \) | right unwound: \( x \in A \wedge \neg(x \in B \vee x \in C) \) |
-| gap: \( x \notin B \wedge x \notin C \iff \neg(x \in B \vee x \in C) \) | closed by De Morgan (a), (b) (@fd1:prp-de-morgan) |
+| gap: \( x \notin B \wedge x \notin C \eqv \neg(x \in B \vee x \in C) \) | closed by De Morgan (a), (b) (@fd1:prp-de-morgan) |
 
 The gap is a propositional law with \( x \in B \) and \( x \in C \) in the places of \( P \) and \( Q \), so the chain will close.
 :::
@@ -187,7 +187,7 @@ Which step of the chain fails if \( B \cup C \) is replaced by \( B \cap C \)? S
 :::
 
 ::: {.solution}
-The De Morgan step. De Morgan's laws give \( \neg(q \wedge r) \iff \neg q \vee \neg r \), not \( \neg q \wedge \neg r \). Take \( A = \{1, 2\} \), \( B = \{1\} \), \( C = \{2\} \): then \( B \cap C = \emptyset \), so the right side is \( \{1, 2\} \), while the left side is \( \{2\} \setminus \{2\} = \emptyset \).
+The De Morgan step. De Morgan's laws give \( \neg(q \wedge r) \eqv \neg q \vee \neg r \), not \( \neg q \wedge \neg r \). Take \( A = \{1, 2\} \), \( B = \{1\} \), \( C = \{2\} \): then \( B \cap C = \emptyset \), so the right side is \( \{1, 2\} \), while the left side is \( \{2\} \setminus \{2\} = \emptyset \).
 :::
 
 
@@ -210,7 +210,7 @@ The operations so far build sets whose elements are elements of the old sets. Th
 
 Let \( X \) be a set. The **power set** of \( X \) is the set \( \powerset{X} \) whose elements are exactly the subsets of \( X \):
 \[
-S \in \powerset{X} \iff S \subseteq X .
+S \in \powerset{X} \eqv S \subseteq X .
 \]
 :::
 
@@ -233,7 +233,7 @@ Compute \( \powerset{\emptyset} \), \( \powerset{\{\emptyset\}} \), and \( \powe
 In each case the number of subsets is a power of two: \( 1 \), \( 2 \), \( 4 \), for sets with \( 0 \), \( 1 \), \( 2 \) elements, because each element is independently in or out. That a set with \( n \) elements has exactly \( 2^n \) subsets is proved in Section 4.1, where counting is made exact. The name "power set" comes from this count.
 
 ::: {.warning}
-**The elements of \( \powerset{X} \) are subsets, not elements, of \( X \).** For \( X = \{1, 2\} \): \( 1 \in X \) but \( 1 \notin \powerset{X} \), since \( 1 \) is a number, not a subset; whereas \( \{1\} \in \powerset{X} \) and \( \{1\} \notin X \). The correct translations are \( a \in X \iff \{a\} \in \powerset{X} \), and \( S \subseteq X \iff S \in \powerset{X} \).
+**The elements of \( \powerset{X} \) are subsets, not elements, of \( X \).** For \( X = \{1, 2\} \): \( 1 \in X \) but \( 1 \notin \powerset{X} \), since \( 1 \) is a number, not a subset; whereas \( \{1\} \in \powerset{X} \) and \( \{1\} \notin X \). The correct translations are \( a \in X \eqv \{a\} \in \powerset{X} \), and \( S \subseteq X \eqv S \in \powerset{X} \).
 :::
 
 ## Families of sets
@@ -260,7 +260,7 @@ Let \( (A_i)_{i \in I} \) be a family of sets.
 ::: {.enumerate options="label=(\alph*)"}
 1. The **union** \( \bigcup_{i \in I} A_i \) is the set whose elements are exactly the objects lying in \( A_i \) for **some** \( i \in I \):
 \[
-x \in \bigcup_{i \in I} A_i \iff \exists i \in I\ (x \in A_i).
+x \in \bigcup_{i \in I} A_i \eqv \exists i \in I\ (x \in A_i).
 \]
 2. If \( (A_i)_{i \in I} \) is a family of subsets of a set \( X \), the **intersection** is
 \[
@@ -517,17 +517,17 @@ For all sets \( A \), \( B \), \( C \), decide which of these hold. Prove each t
 ::: {.solution}
 Throughout, \( x \) is arbitrary, and \( p \), \( q \), \( r \) stand for \( x \in A \), \( x \in B \), \( x \in C \).
 
-(a) **True.** \( x \in A \setminus (A \setminus B) \iff p \wedge \neg(p \wedge \neg q) \). By De Morgan (d) and (c) (@fd1:prp-de-morgan) and double negation, this is \( \iff p \wedge (\neg p \vee q) \); the direction \( (\Rightarrow) \) is classical, since it uses (d) and removes a double negation. By distributivity (@fd1:prp-distributivity) it is \( \iff (p \wedge \neg p) \vee (p \wedge q) \), and \( \iff p \wedge q \), since the first disjunct is impossible: in \( \rulename{\vee E} \) its case gives \( \bot \) by \( \rulename{\wedge E} \) and \( \rulename{\neg E} \), hence \( p \wedge q \) by \( \rulename{\bot E} \), and the way back is \( \rulename{\vee I} \). That is, \( x \in A \cap B \). The De Morgan and double negation steps act on the second conjunct, the double negation inside a disjunct there (@fd1:prp-replacement).
+(a) **True.** \( x \in A \setminus (A \setminus B) \eqv p \wedge \neg(p \wedge \neg q) \). By De Morgan (d) and (c) (@fd1:prp-de-morgan) and double negation, this is \( \eqv p \wedge (\neg p \vee q) \); the direction \( (\imp) \) is classical, since it uses (d) and removes a double negation. By distributivity (@fd1:prp-distributivity) it is \( \eqv (p \wedge \neg p) \vee (p \wedge q) \), and \( \eqv p \wedge q \), since the first disjunct is impossible: in \( \rulename{\vee E} \) its case gives \( \bot \) by \( \rulename{\wedge E} \) and \( \rulename{\neg E} \), hence \( p \wedge q \) by \( \rulename{\bot E} \), and the way back is \( \rulename{\vee I} \). That is, \( x \in A \cap B \). The De Morgan and double negation steps act on the second conjunct, the double negation inside a disjunct there (@fd1:prp-replacement).
 
 (b) **False.** Take \( A = B = \{1\} \). Then \( (A \cup B) \setminus B = \{1\} \setminus \{1\} = \emptyset \), while \( A = \{1\} \).
 
-(c) **True.** \( x \in (A \cup B) \setminus B \iff (p \vee q) \wedge \neg q \iff \neg q \wedge (p \vee q) \), by commutativity of \( \wedge \) (@fd1:prp-and-commutes), \( \iff (\neg q \wedge p) \vee (\neg q \wedge q) \), by distributivity (@fd1:prp-distributivity), \( \iff (p \wedge \neg q) \vee (q \wedge \neg q) \), by commutativity of \( \wedge \) in each disjunct (@fd1:prp-replacement), \( \iff p \wedge \neg q \), since the second disjunct is impossible, as in (a); that is, \( x \in A \setminus B \).
+(c) **True.** \( x \in (A \cup B) \setminus B \eqv (p \vee q) \wedge \neg q \eqv \neg q \wedge (p \vee q) \), by commutativity of \( \wedge \) (@fd1:prp-and-commutes), \( \eqv (\neg q \wedge p) \vee (\neg q \wedge q) \), by distributivity (@fd1:prp-distributivity), \( \eqv (p \wedge \neg q) \vee (q \wedge \neg q) \), by commutativity of \( \wedge \) in each disjunct (@fd1:prp-replacement), \( \eqv p \wedge \neg q \), since the second disjunct is impossible, as in (a); that is, \( x \in A \setminus B \).
 
 (d) **False.** Take \( A = C = \{1\} \) and \( B = \emptyset \). Then \( A \cup (B \setminus C) = \{1\} \cup \emptyset = \{1\} \), while \( (A \cup B) \setminus C = \{1\} \setminus \{1\} = \emptyset \).
 
-(e) **True.** \( x \in A \cap (B \setminus C) \iff p \wedge (q \wedge \neg r) \iff (p \wedge q) \wedge \neg r \), by regrouping \( \wedge \) (associativity), that is, \( x \in (A \cap B) \setminus C \).
+(e) **True.** \( x \in A \cap (B \setminus C) \eqv p \wedge (q \wedge \neg r) \eqv (p \wedge q) \wedge \neg r \), by regrouping \( \wedge \) (associativity), that is, \( x \in (A \cap B) \setminus C \).
 
-In each true case the chain ends with \( x \in L \iff x \in R \) for arbitrary \( x \), and @def-set-equality gives \( L = R \). The false ones (b) and (d) are the minimal changes of (c) and (e): (b) forgets that the elements of \( A \cap B \) are removed, and (d) forgets that \( C \) is removed from \( A \) too.
+In each true case the chain ends with \( x \in L \eqv x \in R \) for arbitrary \( x \), and @def-set-equality gives \( L = R \). The false ones (b) and (d) are the minimal changes of (c) and (e): (b) forgets that the elements of \( A \cap B \) are removed, and (d) forgets that \( C \) is removed from \( A \) too.
 :::
 
 ### C. Going deeper
@@ -552,7 +552,7 @@ In (a), test the empty set against both sides. In (b), one inclusion always hold
 ::: {.solution}
 [Hint 2]
 
-For (b) \( (\Rightarrow) \), argue by the contrapositive: if \( A \not\subseteq B \) and \( B \not\subseteq A \), choose \( a \in A \setminus B \) and \( b \in B \setminus A \).
+For (b) \( (\imp) \), argue by the contrapositive: if \( A \not\subseteq B \) and \( B \not\subseteq A \), choose \( a \in A \setminus B \) and \( b \in B \setminus A \).
 :::
 
 ::: {.solution}
@@ -564,20 +564,20 @@ Now let \( S \in \powerset{A \setminus B} \) be non-empty, and choose \( s \in S
 
 *One inclusion always holds.* If \( S \in \powerset{A} \), then \( S \subseteq A \subseteq A \cup B \) (@prp-subset-transitive), so \( S \in \powerset{A \cup B} \); likewise for \( S \in \powerset{B} \). So \( \powerset{A} \cup \powerset{B} \subseteq \powerset{A \cup B} \).
 
-\( (\Leftarrow) \) Suppose \( A \subseteq B \). Then \( A \cup B = B \) (if \( x \in A \cup B \), then \( x \in A \subseteq B \) or \( x \in B \); and \( B \subseteq A \cup B \)). Let \( S \in \powerset{A \cup B} \). Then \( S \subseteq B \), so \( S \in \powerset{B} \subseteq \powerset{A} \cup \powerset{B} \). With the inclusion above, equality holds. The case \( B \subseteq A \) is the same with \( A \) and \( B \) exchanged.
+\( (\impby) \) Suppose \( A \subseteq B \). Then \( A \cup B = B \) (if \( x \in A \cup B \), then \( x \in A \subseteq B \) or \( x \in B \); and \( B \subseteq A \cup B \)). Let \( S \in \powerset{A \cup B} \). Then \( S \subseteq B \), so \( S \in \powerset{B} \subseteq \powerset{A} \cup \powerset{B} \). With the inclusion above, equality holds. The case \( B \subseteq A \) is the same with \( A \) and \( B \) exchanged.
 
-\( (\Rightarrow) \) We prove the contrapositive. Suppose that neither \( A \subseteq B \) nor \( B \subseteq A \). By the negation of \( \subseteq \) (@exr-sets-and-subsets-a1 (a) records it), there is \( a \in A \) with \( a \notin B \), and there is \( b \in B \) with \( b \notin A \); choose such \( a \) and \( b \). Let \( S \coloneqq \{a, b\} \). Then \( S \subseteq A \cup B \), so \( S \in \powerset{A \cup B} \). But \( S \not\subseteq A \), because \( b \in S \) and \( b \notin A \); and \( S \not\subseteq B \), because \( a \in S \) and \( a \notin B \). So \( S \notin \powerset{A} \cup \powerset{B} \), and the two sets differ. Two steps here are classical: turning "\( A \not\subseteq B \)" into a witness uses the classical directions of quantifier negation and of the law for negated implications (*Logic and Proof*, Chapter 6; see @exr-sets-and-subsets-a1 (a)), and concluding the implication from its contrapositive is @fd1:prp-contrapositive-converse.
+\( (\imp) \) We prove the contrapositive. Suppose that neither \( A \subseteq B \) nor \( B \subseteq A \). By the negation of \( \subseteq \) (@exr-sets-and-subsets-a1 (a) records it), there is \( a \in A \) with \( a \notin B \), and there is \( b \in B \) with \( b \notin A \); choose such \( a \) and \( b \). Let \( S \coloneqq \{a, b\} \). Then \( S \subseteq A \cup B \), so \( S \in \powerset{A \cup B} \). But \( S \not\subseteq A \), because \( b \in S \) and \( b \notin A \); and \( S \not\subseteq B \), because \( a \in S \) and \( a \notin B \). So \( S \notin \powerset{A} \cup \powerset{B} \), and the two sets differ. Two steps here are classical: turning "\( A \not\subseteq B \)" into a witness uses the classical directions of quantifier negation and of the law for negated implications (*Logic and Proof*, Chapter 6; see @exr-sets-and-subsets-a1 (a)), and concluding the implication from its contrapositive is @fd1:prp-contrapositive-converse.
 
 **Marking scheme.** (10 points)
 - 2: (a) the empty set as the witness that the equality never holds, with both memberships checked.
 - 2: (a) a non-empty \( S \subseteq A \setminus B \) is shown to lie in \( \powerset{A} \) and, via an element outside \( B \), not in \( \powerset{B} \).
 - 1: (b) a counterexample with the offending subset named.
-- 2: (b) the inclusion \( \powerset{A} \cup \powerset{B} \subseteq \powerset{A \cup B} \) and the direction \( (\Leftarrow) \).
-- 3: (b) \( (\Rightarrow) \): witnesses \( a \in A \setminus B \) and \( b \in B \setminus A \) named, and \( \{a, b\} \) shown to lie in \( \powerset{A \cup B} \) and in neither \( \powerset{A} \) nor \( \powerset{B} \).
+- 2: (b) the inclusion \( \powerset{A} \cup \powerset{B} \subseteq \powerset{A \cup B} \) and the direction \( (\impby) \).
+- 3: (b) \( (\imp) \): witnesses \( a \in A \setminus B \) and \( b \in B \setminus A \) named, and \( \{a, b\} \) shown to lie in \( \powerset{A \cup B} \) and in neither \( \powerset{A} \) nor \( \powerset{B} \).
 
 A direct proof also earns the 3: assume equality and \( A \not\subseteq B \), fix \( a \in A \setminus B \) (1 point); for arbitrary \( b \in B \), \( \{a, b\} \in \powerset{A \cup B} = \powerset{A} \cup \powerset{B} \), and \( \{a, b\} \not\subseteq B \) because \( a \notin B \), so \( \{a, b\} \subseteq A \) and \( b \in A \), giving \( B \subseteq A \) (2 points). Both routes also end with a classical step: excluded middle on \( A \subseteq B \) in the direct route, the contrapositive in the book's.
 
-Fatal errors (0 for the step): in (a), testing only non-empty subsets and concluding equality; in (b) \( (\Rightarrow) \), in the contrapositive route, using one witness \( a \) for both failures, or a set such as \( \{a\} \) that lies in \( \powerset{A} \).
+Fatal errors (0 for the step): in (a), testing only non-empty subsets and concluding equality; in (b) \( (\imp) \), in the contrapositive route, using one witness \( a \) for both failures, or a set such as \( \{a\} \) that lies in \( \powerset{A} \).
 :::
 
 ::: {#exr-set-operations-c2}

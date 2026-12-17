@@ -24,7 +24,7 @@ The definition is short, and so it promises little. Nothing in it says that \( 5
 
 ## Order and arithmetic
 
-Cancellation in sums, \( m + k = n + k \Rightarrow m = n \), needs no order at all, and it is what makes the \( j \) of the definition unique. With it, the order clauses (c) and (e) follow one pattern: translate \( m < n \) into an equation \( n = m + j \) with \( j \ne 0 \), compute with the laws of @thm-omega-arithmetic-laws, and translate back; the rest are inductions or successor arguments.
+Cancellation in sums, \( m + k = n + k \imp m = n \), needs no order at all, and it is what makes the \( j \) of the definition unique. With it, the order clauses (c) and (e) follow one pattern: translate \( m < n \) into an equation \( n = m + j \) with \( j \ne 0 \), compute with the laws of @thm-omega-arithmetic-laws, and translate back; the rest are inductions or successor arguments.
 
 ::: {#prp-omega-order-arithmetic}
 [Order and Arithmetic on \( \nN \)]
@@ -49,7 +49,7 @@ Cancellation (b) needs no order: induct on \( k \) and peel off one successor at
 ::: {.proof}
 All inductions are by @thm-omega-induction (b), and "Law (x)" refers to clause (x) of @thm-omega-arithmetic-laws. We prove (b) first, since (a) uses it.
 
-(b) Induct on \( k \) for "for all \( m, n \): \( m + k = n + k \Rightarrow m = n \)". For \( k = 0 \), \( m + 0 = m \) and \( n + 0 = n \). If the statement holds for \( k \) and \( m + (k + 1) = n + (k + 1) \), then \( (m + k) + 1 = (n + k) + 1 \) by @def-omega-arithmetic (a), so \( m + k = n + k \) by @cor-omega-successor-cancellation, and \( m = n \) by the hypothesis.
+(b) Induct on \( k \) for "for all \( m, n \): \( m + k = n + k \imp m = n \)". For \( k = 0 \), \( m + 0 = m \) and \( n + 0 = n \). If the statement holds for \( k \) and \( m + (k + 1) = n + (k + 1) \), then \( (m + k) + 1 = (n + k) + 1 \) by @def-omega-arithmetic (a), so \( m + k = n + k \) by @cor-omega-successor-cancellation, and \( m = n \) by the hypothesis.
 
 (a) The equivalence is @def-omega-order.
 
@@ -71,7 +71,7 @@ by @def-omega-arithmetic (a), which contradicts @cor-omega-successor-cancellatio
 
 (e) Let \( m < n \) and \( k \ne 0 \). By (a), \( n = m + j \) with \( j \ne 0 \), so \( nk = (m + j)k = mk + jk \) by Law (d). By (d), \( jk \ne 0 \), since \( j \ne 0 \) and \( k \ne 0 \). By (a), \( mk < nk \).
 
-(f) Fix \( k \ne 0 \), and induct on \( m \) for "for every \( n \in \nN \), \( mk = nk \Rightarrow m = n \)". For \( m = 0 \): if \( 0 \cdot k = nk \), then \( nk = 0 \) by Law (e), so \( n = 0 \) by (d), since \( k \ne 0 \). Suppose the statement holds for \( m \), and let \( (m + 1)k = nk \). By @prp-peano-predecessor (a), \( k = i + 1 \) for some \( i \in \nN \), so
+(f) Fix \( k \ne 0 \), and induct on \( m \) for "for every \( n \in \nN \), \( mk = nk \imp m = n \)". For \( m = 0 \): if \( 0 \cdot k = nk \), then \( nk = 0 \) by Law (e), so \( n = 0 \) by (d), since \( k \ne 0 \). Suppose the statement holds for \( m \), and let \( (m + 1)k = nk \). By @prp-peano-predecessor (a), \( k = i + 1 \) for some \( i \in \nN \), so
 \[
 (m + 1)k = mk + k = mk + (i + 1) = (mk + i) + 1 \ne 0
 \]
@@ -125,7 +125,7 @@ by @def-omega-arithmetic (a) and Law (a), so \( n + 1 \le m \).
 
 (a) *Irreflexive:* \( n < n \) would need \( n \ne n \). *Transitive:* let \( k < m \) and \( m < n \). Then \( k \le n \) by (PO3). If \( k = n \), then \( k \le m \) and \( m \le k \), so \( k = m \) by (PO2), against \( k < m \). So \( k < n \). *Trichotomy:* at least one of the three holds, since by totality \( m \le n \) or \( n \le m \), and each of these is "\( < \) or \( = \)". At most one: \( m < n \) excludes \( m = n \) by definition, and \( m < n \) together with \( n < m \) would give \( m = n \) by (PO2).
 
-(b) \( (\Leftarrow) \) If \( n = m + j \), then \( \mathrm{S}(n) = n + 1 = m + (j + 1) \), and \( j + 1 \ne 0 \), so \( m < \mathrm{S}(n) \) by Order (a). \( (\Rightarrow) \) If \( m < \mathrm{S}(n) \), then by Order (a) and @prp-peano-predecessor (a), \( \mathrm{S}(n) = m + (i + 1) = \mathrm{S}(m + i) \) for some \( i \), so \( n = m + i \) by (P4), and \( m \le n \). Finally, if \( n < k < \mathrm{S}(n) \), then \( k \le n \), so \( k < n \) or \( k = n \), and either contradicts \( n < k \) by trichotomy.
+(b) \( (\impby) \) If \( n = m + j \), then \( \mathrm{S}(n) = n + 1 = m + (j + 1) \), and \( j + 1 \ne 0 \), so \( m < \mathrm{S}(n) \) by Order (a). \( (\imp) \) If \( m < \mathrm{S}(n) \), then by Order (a) and @prp-peano-predecessor (a), \( \mathrm{S}(n) = m + (i + 1) = \mathrm{S}(m + i) \) for some \( i \), so \( n = m + i \) by (P4), and \( m \le n \). Finally, if \( n < k < \mathrm{S}(n) \), then \( k \le n \), so \( k < n \) or \( k = n \), and either contradicts \( n < k \) by trichotomy.
 
 (c) If \( k \le 0 \), then \( 0 = k + j \) for some \( j \), and \( k = 0 \) by zero sums; and \( 0 \le 0 \). So \( \{0, \dots, 0\} = \{0\} \). By (b), \( k \le \mathrm{S}(n) \), that is, \( k < \mathrm{S}(n) \) or \( k = \mathrm{S}(n) \), holds if and only if \( k \le n \) or \( k = \mathrm{S}(n) \); this is the union. Since \( n \le n \), (b) gives \( n < \mathrm{S}(n) \), so \( \mathrm{S}(n) \le n \) fails by trichotomy.
 
@@ -298,9 +298,9 @@ Prove that for all \( m, n \in \nN \), \( m \le n \) if and only if \( \{0, \dot
 :::
 
 ::: {.solution}
-\( (\Rightarrow) \) Let \( m \le n \), say \( n = m + j \), and let \( k \in \{0, \dots, m\} \), say \( m = k + i \). Then \( n = k + (i + j) \) by @thm-omega-arithmetic-laws (c), so \( k \le n \) and \( k \in \{0, \dots, n\} \).
+\( (\imp) \) Let \( m \le n \), say \( n = m + j \), and let \( k \in \{0, \dots, m\} \), say \( m = k + i \). Then \( n = k + (i + j) \) by @thm-omega-arithmetic-laws (c), so \( k \le n \) and \( k \in \{0, \dots, n\} \).
 
-\( (\Leftarrow) \) Since \( m = m + 0 \), \( m \in \{0, \dots, m\} \subseteq \{0, \dots, n\} \), so \( m \le n \).
+\( (\impby) \) Since \( m = m + 0 \), \( m \in \{0, \dots, m\} \subseteq \{0, \dots, n\} \), so \( m \le n \).
 
 *The strict case.* Let \( m < n \). The inclusion holds by the first part, and \( n \in \{0, \dots, n\} \) while \( n \notin \{0, \dots, m\} \), because \( n \le m \) would contradict \( m < n \) by trichotomy (@thm-omega-order (a)). So the inclusion is proper. Conversely, if the inclusion is proper, then \( m \le n \) by the first part, and \( m \ne n \), since \( m = n \) would make the two sets equal. So \( m < n \).
 :::

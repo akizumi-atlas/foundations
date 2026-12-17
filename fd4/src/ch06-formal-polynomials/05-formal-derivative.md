@@ -242,11 +242,11 @@ Now let \( n \coloneqq \deg f \ge 1 \), so that \( f_n \ne 0 \) and \( f_k = 0 \
 
 By @prp-characteristic-divides (a), with \( c = p \): for \( k \in \nN \), \( k \cdot 1 = 0 \) **if and only if** \( p \mid k \).
 
-\( \text{(i)} \Rightarrow \text{(ii)} \). Let \( f' = 0 \) and let \( k \in \nN \) with \( p \nmid k \). Then \( k \ne 0 \), since \( p \mid 0 \); so \( k \ge 1 \), and \( (k \cdot 1) f_k = 0 \) by \( (\ast) \). By @prp-characteristic-divides (a), \( k \cdot 1 \ne 0 \), so \( f_k = 0 \) by @thm-field-basic-properties (f).
+\( \text{(i)} \imp \text{(ii)} \). Let \( f' = 0 \) and let \( k \in \nN \) with \( p \nmid k \). Then \( k \ne 0 \), since \( p \mid 0 \); so \( k \ge 1 \), and \( (k \cdot 1) f_k = 0 \) by \( (\ast) \). By @prp-characteristic-divides (a), \( k \cdot 1 \ne 0 \), so \( f_k = 0 \) by @thm-field-basic-properties (f).
 
-\( \text{(ii)} \Rightarrow \text{(i)} \). Let \( k \ge 1 \). If \( p \nmid k \), then \( f_k = 0 \) by (ii); if \( p \mid k \), then \( k \cdot 1 = 0 \) by @prp-characteristic-divides (a). Either way \( (k \cdot 1) f_k = 0 \) (@fd3:prp-ring-algebra (b)), so \( f' = 0 \) by \( (\ast) \).
+\( \text{(ii)} \imp \text{(i)} \). Let \( k \ge 1 \). If \( p \nmid k \), then \( f_k = 0 \) by (ii); if \( p \mid k \), then \( k \cdot 1 = 0 \) by @prp-characteristic-divides (a). Either way \( (k \cdot 1) f_k = 0 \) (@fd3:prp-ring-algebra (b)), so \( f' = 0 \) by \( (\ast) \).
 
-\( \text{(ii)} \Rightarrow \text{(iii)} \). Choose \( N \in \nN \) with \( f_k = 0 \) for every \( k > N \), and define \( g \colon \nN \to F \) by \( g_j \coloneqq f_{pj} \). For \( j > N \) we have \( pj \ge j > N \), so \( g_j = 0 \), and \( g \in F[x] \). By @def-polynomial-composition, then the power law \( (x^p)^j = x^{pj} \) in the commutative ring \( F[x] \) (@lem-finite-sums-and-powers (c)) and @thm-polynomial-ring-laws (c),
+\( \text{(ii)} \imp \text{(iii)} \). Choose \( N \in \nN \) with \( f_k = 0 \) for every \( k > N \), and define \( g \colon \nN \to F \) by \( g_j \coloneqq f_{pj} \). For \( j > N \) we have \( pj \ge j > N \), so \( g_j = 0 \), and \( g \in F[x] \). By @def-polynomial-composition, then the power law \( (x^p)^j = x^{pj} \) in the commutative ring \( F[x] \) (@lem-finite-sums-and-powers (c)) and @thm-polynomial-ring-laws (c),
 \[
 g \circ x^p = \sum_{j=0}^{N} g_j \, (x^p)^j = \sum_{j=0}^{N} f_{pj} \, x^{pj} .
 \]
@@ -257,7 +257,7 @@ We compare the coefficients of both sides with those of \( f \) at an index \( k
 
 In every case the \( k \)-th coefficients agree, so \( g \circ x^p = f \).
 
-\( \text{(iii)} \Rightarrow \text{(ii)} \). Let \( f = g \circ x^p \), and choose \( N \) with \( g_j = 0 \) for \( j > N \). The computation above gives \( f = \sum_{j=0}^{N} g_j \, x^{pj} \), and by the first bullet, the coefficient of this sum at any \( k \) with \( p \nmid k \) is \( 0 \). This proves the proposition.
+\( \text{(iii)} \imp \text{(ii)} \). Let \( f = g \circ x^p \), and choose \( N \) with \( g_j = 0 \) for \( j > N \). The computation above gives \( f = \sum_{j=0}^{N} g_j \, x^{pj} \), and by the first bullet, the coefficient of this sum at any \( k \) with \( p \nmid k \) is \( 0 \). This proves the proposition.
 :::
 
 So in characteristic \( p \) the polynomials with derivative \( 0 \) are exactly the polynomials in \( x^p \). Over \( \nF_2 \), \( x^2 + 1 = (x + 1) \circ x^2 \); over \( \nF_3 \), \( x^6 + 2x^3 + 1 = (x^2 + 2x + 1) \circ x^3 \), and indeed its derivative is \( (6 \cdot 1) x^5 + (6 \cdot 1) x^2 = 0 \), since \( 6 \cdot 1 = 0 \) in \( \nF_3 \). Part (a) is the case where the school statement survives, and its proof spends the hypothesis at exactly one place: \( k \cdot 1 \ne 0 \).

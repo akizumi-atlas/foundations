@@ -211,7 +211,7 @@ The form in which the next section uses the property is about reciprocals, as in
 
 In an Archimedean ordered field \( F \), **for every** \( \varepsilon \in F_{>0} \) **there is** \( N \in \nZ_{>0} \) such that \( 1/(n \cdot 1_F) < \varepsilon \) **for every** \( n \in \nN \) with \( n \ge N \). In symbols,
 \[
-\forall \varepsilon \in F_{>0} \ \ \exists N \in \nZ_{>0} \ \ \forall n \in \nN \ \ \Bigl( n \ge N \Rightarrow \frac{1}{n \cdot 1_F} < \varepsilon \Bigr) .
+\forall \varepsilon \in F_{>0} \ \ \exists N \in \nZ_{>0} \ \ \forall n \in \nN \ \ \Bigl( n \ge N \imp \frac{1}{n \cdot 1_F} < \varepsilon \Bigr) .
 \]
 :::
 

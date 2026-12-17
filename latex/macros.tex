@@ -30,6 +30,22 @@
 % ======================================================================================
 
 % ======================================================================================
+% STANDARD-MATH-SYMBOLS
+% ======================================================================================
+% The series' notation registry (standard-math-symbols). latex/sms.sty and
+% latex/sms-mathjax.json are copies of its generated/ files (standard-math-symbols 7f55533,
+% 2026-12-17); refresh both together, never edit them here. The PDF loads sms.sty; the
+% engine reads sms-mathjax.json for the website because this file loads sms.
+% Every name sms defines belongs to the registry: do not define it again below, or the PDF
+% and the website disagree. sms replaces the engine template's \abs, \norm, \floor, \ceil,
+% \id, \dd, \Span and \im with the registry's (fixed-size delimiters; \dd with operator
+% spacing). Removed from this file for that reason: \nC \nF \nN \nQ \nR \nZ, \O, \abs,
+% \norm, \card, \powerset, \inner, \conj, \id, \dd, \td, \pd, \ind, \floor, \ceil,
+% \interior; and, unused and in conflict with the registry, \ip, \closure (now \clos),
+% \diff, \pdd, \tdd, \defeq (now \coloneqq).
+\usepackage{sms}
+
+% ======================================================================================
 % NUMBER SETS
 % ======================================================================================
 % \mathbb (amssymb/msbm10), not bbm's \mathbb: bbm ships no Type 1 face in common TeX
@@ -39,10 +55,8 @@
 % \ensuremath so the macros work in text mode too (e.g. in an environment title).
 \def \nA {\ensuremath{\mathbb{A}}}
 \def \nB {\ensuremath{\mathbb{B}}}
-\def \nC {\ensuremath{\mathbb{C}}}
 \def \nD {\ensuremath{\mathbb{D}}}
 \def \nE {\ensuremath{\mathbb{E}}}
-\def \nF {\ensuremath{\mathbb{F}}}
 \def \nG {\ensuremath{\mathbb{G}}}
 \def \nH {\ensuremath{\mathbb{H}}}
 \def \nI {\ensuremath{\mathbb{I}}}
@@ -50,11 +64,8 @@
 \def \nK {\ensuremath{\mathbb{K}}}
 \def \nL {\ensuremath{\mathbb{L}}}
 \def \nM {\ensuremath{\mathbb{M}}}
-\def \nN {\ensuremath{\mathbb{N}}}
 \def \nO {\ensuremath{\mathbb{O}}}
 \def \nP {\ensuremath{\mathbb{P}}}
-\def \nQ {\ensuremath{\mathbb{Q}}}
-\def \nR {\ensuremath{\mathbb{R}}}
 \def \nS {\ensuremath{\mathbb{S}}}
 \def \nT {\ensuremath{\mathbb{T}}}
 \def \nU {\ensuremath{\mathbb{U}}}
@@ -62,7 +73,6 @@
 \def \nW {\ensuremath{\mathbb{W}}}
 \def \nX {\ensuremath{\mathbb{X}}}
 \def \nY {\ensuremath{\mathbb{Y}}}
-\def \nZ {\ensuremath{\mathbb{Z}}}
 
 % ======================================================================================
 % CALLIGRAPHIC LETTERS
@@ -140,7 +150,6 @@
 \def \L {\mathbf{L}}
 \def \M {\mathbf{M}}
 \def \N {\mathbf{N}}
-\def \O {\mathbf{O}}
 \def \P {\mathbf{P}}
 \def \Q {\mathbf{Q}}
 \def \R {\mathbf{R}}
@@ -159,14 +168,6 @@
 % ======================================================================================
 % DELIMITERS
 % ======================================================================================
-\providecommand{\abs}[1]{\left| #1 \right|}
-\providecommand{\norm}[1]{\left\| #1 \right\|}
-\providecommand{\card}[1]{\left| #1 \right|}
-\providecommand{\powerset}[1]{\mathcal{P}\left( #1 \right)}
-\providecommand{\inner}[2]{\langle #1, #2 \rangle}
-\providecommand{\ip}[2]{\ensuremath{\langle#1,#2\rangle}}
-\providecommand{\conj}[1]{\overline{#1}}
-\providecommand{\closure}[1]{\overline{#1}}
 
 % ======================================================================================
 % THE TWO-SLOT BRACKET PATTERN
@@ -183,29 +184,18 @@
 % ======================================================================================
 % COMMON OPERATORS
 % ======================================================================================
-\def\id{\operatorname{id}}
 \def\sgn{\operatorname{sgn}}
 
 % ======================================================================================
 % DERIVATIVES, LIMITS, DIFFERENTIALS
 % ======================================================================================
-\def \dd {\mathrm{d}}
-\providecommand*{\diff}{\mathop{}\:\!\mathrm d}
-\providecommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
-\providecommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
-\providecommand{\td}[2]{\frac{d #1}{d #2}}
-\providecommand{\tdd}[2]{\frac{d^2 #1}{d #2^2}}
 \providecommand{\limi}[1]{\lim_{#1 \to \infty}}
 \providecommand{\limz}[1]{\lim_{#1 \to 0}}
 
 % ======================================================================================
 % MISCELLANY
 % ======================================================================================
-% "is defined to be". \coloneqq itself comes from mathtools in the PDF and from
-% build/macros.py's WEB_DEFAULTS on the web.
-\providecommand{\defeq}{\stackrel{\smash{\textnormal{\tiny def}}}{=}}
 % Topology
-\providecommand{\interior}[1]{\text{int}\left( #1 \right)}
 \providecommand{\boundary}[1]{\partial #1}
 % One-letter alphabet switches, for the odd letter that has no macro of its own
 \providecommand{\bb}[1]{\mathbb{#1}}
@@ -224,10 +214,6 @@
 \providecommand{\supp}{\operatorname{supp}}
 \providecommand{\esssup}{\operatorname*{ess\,sup}}
 \providecommand{\osc}{\operatorname{osc}}
-% Indicator (characteristic) function of a set: \ind_{A}
-\providecommand{\ind}{\mathbf{1}}
-\providecommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
-\providecommand{\ceil}[1]{\left\lceil #1 \right\rceil}
 % Natural deduction (Part 0). Derivations themselves are fitch.sty's nd environment, in a
 % raw LaTeX block (see latex/fitch-book.sty); these two are for rule names in running prose.
 % \rulename{\wedge I} typesets a rule name; \lines{2}{5} a range of cited lines (2–5).

@@ -550,9 +550,9 @@ Let \( z, w \in \nC \) with \( z \ne 0 \). Prove that \( z\conj{w} \) is a non-n
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) If \( w = cz \) with \( c \in \nR \), \( c \ge 0 \), then \( \conj{c} = c \), because the imaginary part of \( c \) is \( 0 \). So by @thm-conjugate-properties (b) and (c), \( z\conj{w} = z\,\conj{c}\,\conj{z} = c\abs{z}^2 \), a non-negative real.
+\( (\impby) \) If \( w = cz \) with \( c \in \nR \), \( c \ge 0 \), then \( \conj{c} = c \), because the imaginary part of \( c \) is \( 0 \). So by @thm-conjugate-properties (b) and (c), \( z\conj{w} = z\,\conj{c}\,\conj{z} = c\abs{z}^2 \), a non-negative real.
 
-\( (\Rightarrow) \) Let \( z\conj{w} = r \) with \( r \in \nR \), \( r \ge 0 \). By @thm-conjugate-properties (a) and (b), \( w\conj{z} = \conj{z\conj{w}} = \conj{r} = r \). Since \( z \ne 0 \), \( \abs{z}^2 = z\conj{z} \ne 0 \) (@thm-conjugate-properties (c), (e)), so
+\( (\imp) \) Let \( z\conj{w} = r \) with \( r \in \nR \), \( r \ge 0 \). By @thm-conjugate-properties (a) and (b), \( w\conj{z} = \conj{z\conj{w}} = \conj{r} = r \). Since \( z \ne 0 \), \( \abs{z}^2 = z\conj{z} \ne 0 \) (@thm-conjugate-properties (c), (e)), so
 \[
 w = \frac{w\conj{z}}{z\conj{z}}\, z = \frac{r}{\abs{z}^2}\, z .
 \]

@@ -21,7 +21,7 @@ Let \( X \) be a set. A **partial order on \( X \)** is a relation \( \preceq \)
 
 The pair \( (X, \preceq) \) is a **partially ordered set**. Elements \( x, y \in X \) are **comparable** if \( x \preceq y \) or \( y \preceq x \). The partial order is **total** if **every** two elements of \( X \) are comparable. The **strict part** of \( \preceq \) is the relation \( \prec \) on \( X \) given by
 \[
-x \prec y \iff x \preceq y \ \text{ and } \ x \ne y .
+x \prec y \eqv x \preceq y \ \text{ and } \ x \ne y .
 \]
 We also write \( y \succeq x \) for \( x \preceq y \).
 :::
@@ -146,7 +146,7 @@ For (a), anything strictly above the greatest element would also be below it, an
 
 *(b)* Let \( \preceq \) be total and \( m \) a maximal element of \( A \), and let \( a \in A \). By totality, \( a \preceq m \) or \( m \preceq a \). *Case 1:* \( a \preceq m \). This is what we want. *Case 2:* \( m \preceq a \). If \( m \ne a \), then \( m \prec a \) with \( a \in A \), which maximality excludes. So \( m = a \), and \( a \preceq m \) by (PO1). In either case \( a \preceq m \). Since \( a \in A \) was arbitrary and \( m \in A \), \( m \) is a greatest element.
 
-For least and minimal elements, apply (a) and (b) to the partial order \( \succeq \): its greatest and maximal elements are the least and minimal elements for \( \preceq \), and it is total when \( \preceq \) is. (That \( \succeq \) satisfies (PO1)–(PO3), and is total when \( \preceq \) is, comes from reading those clauses with the two variables exchanged. Its strict part is \( x \succ y \iff y \prec x \), since \( x \ne y \) is symmetric in \( x \) and \( y \). So "no \( a \in A \) with \( m \succ a \)" is "no \( a \in A \) with \( a \prec m \)", and "\( a \succeq l \) for every \( a \in A \)" is "\( l \preceq a \) for every \( a \in A \)".)
+For least and minimal elements, apply (a) and (b) to the partial order \( \succeq \): its greatest and maximal elements are the least and minimal elements for \( \preceq \), and it is total when \( \preceq \) is. (That \( \succeq \) satisfies (PO1)–(PO3), and is total when \( \preceq \) is, comes from reading those clauses with the two variables exchanged. Its strict part is \( x \succ y \eqv y \prec x \), since \( x \ne y \) is symmetric in \( x \) and \( y \). So "no \( a \in A \) with \( m \succ a \)" is "no \( a \in A \) with \( a \prec m \)", and "\( a \succeq l \) for every \( a \in A \)" is "\( l \preceq a \) for every \( a \in A \)".)
 :::
 
 Part (b) uses totality once, in the case split of its second sentence, and the case split is where it fails without it. The proof of @prp-finite-max in Section 3.3 compares two elements at a time and keeps the larger. Its maximum half uses nothing about \( \le \) on \( \nR \) beyond reflexivity, transitivity and the comparability of any two elements, so it works word for word in any totally ordered set. The minimum half passes to \( -x_1, \dots, -x_n \), which needs an ordered field; in a totally ordered set, apply the maximum half to the reverse order \( \succeq \) instead, which is total by the last paragraph of the proof above. In particular the whole proposition holds in any ordered field, which is how *Analysis on the Real Line*, Chapter 1 reads it.
@@ -316,7 +316,7 @@ Let \( (X, \preceq) \) be a totally ordered set and \( A \subseteq X \). Prove t
 :::
 
 ::: {.solution}
-*The reverse order.* \( \succeq \) is the relation \( x \succeq y \iff y \preceq x \). (PO1): \( x \preceq x \), so \( x \succeq x \). (PO2): if \( x \succeq y \) and \( y \succeq x \), then \( y \preceq x \) and \( x \preceq y \), so \( x = y \). (PO3): if \( x \succeq y \) and \( y \succeq z \), then \( z \preceq y \) and \( y \preceq x \), so \( z \preceq x \), that is, \( x \succeq z \). Totality: for \( x, y \in X \), \( x \preceq y \) or \( y \preceq x \), that is, \( y \succeq x \) or \( x \succeq y \). Its strict part is \( x \succ y \iff y \prec x \), since \( x \ne y \) is symmetric in \( x, y \).
+*The reverse order.* \( \succeq \) is the relation \( x \succeq y \eqv y \preceq x \). (PO1): \( x \preceq x \), so \( x \succeq x \). (PO2): if \( x \succeq y \) and \( y \succeq x \), then \( y \preceq x \) and \( x \preceq y \), so \( x = y \). (PO3): if \( x \succeq y \) and \( y \succeq z \), then \( z \preceq y \) and \( y \preceq x \), so \( z \preceq x \), that is, \( x \succeq z \). Totality: for \( x, y \in X \), \( x \preceq y \) or \( y \preceq x \), that is, \( y \succeq x \) or \( x \succeq y \). Its strict part is \( x \succ y \eqv y \prec x \), since \( x \ne y \) is symmetric in \( x, y \).
 
 *Translating.* In the order \( \succeq \), "\( x \) lies below \( y \)" is written \( x \succeq y \), and "strictly below" is \( x \succ y \). Now \( m \) is minimal for \( \preceq \): \( m \in A \) and no \( a \in A \) has \( a \prec m \), that is, no \( a \in A \) has \( m \succ a \). That is exactly "\( m \) is maximal for \( \succeq \)". Likewise "\( l \) is greatest for \( \succeq \)" says \( l \in A \) and \( a \succeq l \) for every \( a \in A \), that is, \( l \preceq a \) for every \( a \in A \): "\( l \) is least for \( \preceq \)".
 
@@ -428,7 +428,7 @@ Complete the square: \( f(x) = (x + 2)^2 - 4 \). We use, as school facts, that s
 
 *\( f([-3, 1]) = [-4, 5] \).* \( (\subseteq) \) If \( -3 \le x \le 1 \), then \( -1 \le x + 2 \le 3 \), so \( \abs{x + 2} \le 3 \), \( 0 \le (x + 2)^2 \le 9 \), and \( -4 \le f(x) \le 5 \). \( (\supseteq) \) For \( -4 \le y \le 5 \), take \( x \coloneqq -2 + \sqrt{y + 4} \). Then \( 0 \le \sqrt{y + 4} \le 3 \), so \( x \in [-2, 1] \subseteq [-3, 1] \), and \( f(x) = (y + 4) - 4 = y \).
 
-*\( f^{-1}([-3, 0]) = [-4, -3] \cup [-1, 0] \).* For \( x \in \nR \): \( -3 \le f(x) \le 0 \iff 1 \le (x + 2)^2 \le 4 \iff 1 \le \abs{x + 2} \le 2 \), and splitting by the sign of \( x + 2 \), this holds exactly when \( x + 2 \in [-2, -1] \cup [1, 2] \), that is, \( x \in [-4, -3] \cup [-1, 0] \).
+*\( f^{-1}([-3, 0]) = [-4, -3] \cup [-1, 0] \).* For \( x \in \nR \): \( -3 \le f(x) \le 0 \eqv 1 \le (x + 2)^2 \le 4 \eqv 1 \le \abs{x + 2} \le 2 \), and splitting by the sign of \( x + 2 \), this holds exactly when \( x + 2 \in [-2, -1] \cup [1, 2] \), that is, \( x \in [-4, -3] \cup [-1, 0] \).
 
 *\( f(\nR) = [-4, \infty) \),* by the argument for \( f([-3, 1]) \): \( f(x) \ge -4 \) always, and \( y \ge -4 \) is \( f(-2 + \sqrt{y + 4}) \).
 

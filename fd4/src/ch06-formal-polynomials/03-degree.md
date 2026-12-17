@@ -174,7 +174,7 @@ Decide which of the following are integral domains: \( \nZ \); a field, and in p
 
 *A field: yes.* A field has \( 1 \ne 0 \) (@def-field) and no zero divisors (@thm-field-basic-properties (f)). So \( \nQ \) (@fd3:thm-rationals-field) and \( \nZ/p\nZ \) for \( p \) prime (@thm-integers-mod-prime-field) are integral domains.
 
-*\( \nZ/n\nZ \) for \( n \ge 2 \) not prime: no.* By @fd2:def-prime, \( n \) has a positive divisor \( r \notin \{1, n\} \); write \( n = rs \). As in the proof of @thm-integers-mod-prime-field (\( \Rightarrow \)), \( 1 < r < n \) and \( 0 < s < n \). Then \( [r] \ne [0] \): otherwise \( n \mid r \) with \( n, r > 0 \), and @fd3:prp-divisibility-rules-integers (e) would give \( n \le r \), against \( r < n \). Likewise \( [s] \ne [0] \). But \( [r][s] = [rs] = [n] = [0] \), by the multiplication of @def-integers-mod-n-ring (@thm-quotient-ring-by-ideal (b)).
+*\( \nZ/n\nZ \) for \( n \ge 2 \) not prime: no.* By @fd2:def-prime, \( n \) has a positive divisor \( r \notin \{1, n\} \); write \( n = rs \). As in the proof of @thm-integers-mod-prime-field (\( \imp \)), \( 1 < r < n \) and \( 0 < s < n \). Then \( [r] \ne [0] \): otherwise \( n \mid r \) with \( n, r > 0 \), and @fd3:prp-divisibility-rules-integers (e) would give \( n \le r \), against \( r < n \). Likewise \( [s] \ne [0] \). But \( [r][s] = [rs] = [n] = [0] \), by the multiplication of @def-integers-mod-n-ring (@thm-quotient-ring-by-ideal (b)).
 
 *\( \nZ/1\nZ \): no.* It has \( [1] = [0] \) (@thm-integers-mod-n-ring (c)); it is the zero ring.
 

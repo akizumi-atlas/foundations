@@ -109,11 +109,11 @@ Let \( f \colon \nR \to (-1, 1) \), \( f(x) = x/(1 + \abs{x}) \). Show that \( f
 
 *Surjectivity, backwards.* The absolute value suggests cases on the sign of \( y \) (@exm-method-cases). For \( y \ge 0 \), look for \( x \ge 0 \):
 \[
-y = \frac{x}{1 + x} \iff y + yx = x \iff x = \frac{y}{1 - y} .
+y = \frac{x}{1 + x} \eqv y + yx = x \eqv x = \frac{y}{1 - y} .
 \]
 For \( y < 0 \), look for \( x < 0 \):
 \[
-y = \frac{x}{1 - x} \iff y - yx = x \iff x = \frac{y}{1 + y} .
+y = \frac{x}{1 - x} \eqv y - yx = x \eqv x = \frac{y}{1 + y} .
 \]
 Both answers are \( x = y/(1 - \abs{y}) \), one formula, and it needs \( \abs{y} \ne 1 \). That is why the codomain is the open interval. As givens and goal:
 
@@ -432,7 +432,7 @@ Is \( n \mapsto n^2 \) injective as a map \( \nN \to \nN \)? As a map \( \nZ \to
 :::
 
 ::: {.solution}
-On \( \nN \) it is injective, because it is strictly increasing. Let \( n < m \). If \( m^2 \le n^2 \), then \( m \le n \) by \( (\Leftarrow) \) of @fd1:thm-squares-order (both numbers are \( \ge 0 \)), which trichotomy excludes, since \( n < m \). So \( n^2 < m^2 \), and @prp-strictly-monotone-injective applies with \( A = B = \nN \). On \( \nZ \) it is not injective: \( (-1)^2 = 1 = 1^2 \). Neither map is surjective: \( 2 \) is not the square of an integer, since \( \abs{n} \le 1 \) gives \( n^2 \le 1 \), and \( \abs{n} \ge 2 \) gives \( n^2 \ge 4 \).
+On \( \nN \) it is injective, because it is strictly increasing. Let \( n < m \). If \( m^2 \le n^2 \), then \( m \le n \) by \( (\impby) \) of @fd1:thm-squares-order (both numbers are \( \ge 0 \)), which trichotomy excludes, since \( n < m \). So \( n^2 < m^2 \), and @prp-strictly-monotone-injective applies with \( A = B = \nN \). On \( \nZ \) it is not injective: \( (-1)^2 = 1 = 1^2 \). Neither map is surjective: \( 2 \) is not the square of an integer, since \( \abs{n} \le 1 \) gives \( n^2 \le 1 \), and \( \abs{n} \ge 2 \) gives \( n^2 \ge 4 \).
 :::
 
 ## Cancellation
@@ -454,7 +454,7 @@ Injections cancel on the left, and surjections on the right.
 ::: {.idea}
 [Scratch work]
 
-The two directions \( (\Rightarrow) \) only unwind @prp-function-equality: to show \( g = h \), compare the values at an arbitrary point. The directions \( (\Leftarrow) \) are the content. Their hypothesis speaks about functions and their goal about points, so the gap is to turn points into functions. For (a), the bridge is that a point of \( X \) is as good as a function from a one-element set into \( X \): the point \( x \) gives the function \( \{0\} \to X \), \( 0 \mapsto x \).
+The two directions \( (\imp) \) only unwind @prp-function-equality: to show \( g = h \), compare the values at an arbitrary point. The directions \( (\impby) \) are the content. Their hypothesis speaks about functions and their goal about points, so the gap is to turn points into functions. For (a), the bridge is that a point of \( X \) is as good as a function from a one-element set into \( X \): the point \( x \) gives the function \( \{0\} \to X \), \( 0 \mapsto x \).
 
 | Givens | Goal |
 |---|---|
@@ -466,17 +466,17 @@ For (b), argue by contrapositive. If a point \( y_0 \in Y \) is missed by \( f \
 :::
 
 ::: {.proof}
-(a) \( (\Rightarrow) \) Suppose \( f \) is injective. Let \( W \) be a set and \( g, h \colon W \to X \) functions with \( f \circ g = f \circ h \), and let \( w \in W \). Then \( f(g(w)) = f(h(w)) \) by @def-composition, so \( g(w) = h(w) \) by the injectivity of \( f \). Since \( g \) and \( h \) have the same domain and codomain and agree at every point, \( g = h \) (@prp-function-equality).
+(a) \( (\imp) \) Suppose \( f \) is injective. Let \( W \) be a set and \( g, h \colon W \to X \) functions with \( f \circ g = f \circ h \), and let \( w \in W \). Then \( f(g(w)) = f(h(w)) \) by @def-composition, so \( g(w) = h(w) \) by the injectivity of \( f \). Since \( g \) and \( h \) have the same domain and codomain and agree at every point, \( g = h \) (@prp-function-equality).
 
-\( (\Leftarrow) \) Suppose the cancellation property of (a) holds, and let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \). Define \( g, h \colon \{0\} \to X \) by \( g(0) \coloneqq x_1 \) and \( h(0) \coloneqq x_2 \); each is a function, with one input and one value. The composites agree at \( 0 \), the only point of their domain: \( (f \circ g)(0) = f(x_1) = f(x_2) = (f \circ h)(0) \). So \( f \circ g = f \circ h \) (@prp-function-equality), and the hypothesis with \( W = \{0\} \) gives \( g = h \). Therefore \( x_1 = g(0) = h(0) = x_2 \), and \( f \) is injective.
+\( (\impby) \) Suppose the cancellation property of (a) holds, and let \( x_1, x_2 \in X \) with \( f(x_1) = f(x_2) \). Define \( g, h \colon \{0\} \to X \) by \( g(0) \coloneqq x_1 \) and \( h(0) \coloneqq x_2 \); each is a function, with one input and one value. The composites agree at \( 0 \), the only point of their domain: \( (f \circ g)(0) = f(x_1) = f(x_2) = (f \circ h)(0) \). So \( f \circ g = f \circ h \) (@prp-function-equality), and the hypothesis with \( W = \{0\} \) gives \( g = h \). Therefore \( x_1 = g(0) = h(0) = x_2 \), and \( f \) is injective.
 
-(b) \( (\Rightarrow) \) Suppose \( f \) is surjective. Let \( Z \) be a set and \( g, h \colon Y \to Z \) functions with \( g \circ f = h \circ f \), and let \( y \in Y \). By surjectivity there is \( x \in X \) with \( f(x) = y \) [\( \rulename{\exists E} \): the name \( x \) is fresh], and then
+(b) \( (\imp) \) Suppose \( f \) is surjective. Let \( Z \) be a set and \( g, h \colon Y \to Z \) functions with \( g \circ f = h \circ f \), and let \( y \in Y \). By surjectivity there is \( x \in X \) with \( f(x) = y \) [\( \rulename{\exists E} \): the name \( x \) is fresh], and then
 \[
 g(y) = g(f(x)) = (g \circ f)(x) = (h \circ f)(x) = h(f(x)) = h(y) .
 \]
 So \( g = h \) (@prp-function-equality).
 
-\( (\Leftarrow) \) It suffices to prove the contrapositive: if \( f \) is not surjective, then the cancellation property of (b) fails. The step back from the contrapositive to \( (\Leftarrow) \) is @fd1:prp-contrapositive-converse, which uses \( \rulename{RAA} \). Suppose \( f \) is not surjective. Negating the bounded quantifiers of @def-surjective (@fd1:prp-bounded-quantifier-negation, a classical law), there is \( y_0 \in Y \) with \( f(x) \ne y_0 \) for every \( x \in X \). Let \( Z \coloneqq \{0, 1\} \), let \( g \colon Y \to Z \) be the constant function \( 0 \), and let \( h \coloneqq \ind_{\{y_0\}} \colon Y \to Z \). For every \( x \in X \) we have \( f(x) \ne y_0 \), so \( h(f(x)) = 0 = g(f(x)) \); hence \( g \circ f = h \circ f \) (@prp-function-equality). But \( h(y_0) = 1 \ne 0 = g(y_0) \), so \( g \ne h \). This proves the contrapositive, and with it \( (\Leftarrow) \).
+\( (\impby) \) It suffices to prove the contrapositive: if \( f \) is not surjective, then the cancellation property of (b) fails. The step back from the contrapositive to \( (\impby) \) is @fd1:prp-contrapositive-converse, which uses \( \rulename{RAA} \). Suppose \( f \) is not surjective. Negating the bounded quantifiers of @def-surjective (@fd1:prp-bounded-quantifier-negation, a classical law), there is \( y_0 \in Y \) with \( f(x) \ne y_0 \) for every \( x \in X \). Let \( Z \coloneqq \{0, 1\} \), let \( g \colon Y \to Z \) be the constant function \( 0 \), and let \( h \coloneqq \ind_{\{y_0\}} \colon Y \to Z \). For every \( x \in X \) we have \( f(x) \ne y_0 \), so \( h(f(x)) = 0 = g(f(x)) \); hence \( g \circ f = h \circ f \) (@prp-function-equality). But \( h(y_0) = 1 \ne 0 = g(y_0) \), so \( g \ne h \). This proves the contrapositive, and with it \( (\impby) \).
 :::
 
 The proofs needed only \( W = \{0\} \) and \( Z = \{0, 1\} \): maps from a one-point set detect injectivity, and maps into a two-point set detect surjectivity.
@@ -518,7 +518,7 @@ The function \( u \colon \nR \to \nR \), \( u(t) = 2t + 1 \), is canceled on the
 :::
 
 ::: {.second-reading title="Part (a) by cancellation"}
-Part (a) of @prp-composite-partial-converse has a second proof by cancellation. Suppose \( g \circ f \) is injective, and let \( u, v \colon W \to X \) with \( f \circ u = f \circ v \). Then \( (g \circ f) \circ u = g \circ (f \circ u) = g \circ (f \circ v) = (g \circ f) \circ v \) by @prp-composition-associative, so \( u = v \), because the injective \( g \circ f \) cancels on the left (@thm-cancellation (a), \( (\Rightarrow) \)). So \( f \) cancels on the left, and it is injective by the same theorem, \( (\Leftarrow) \). Part (b) is the mirror image, with surjections canceled on the right.
+Part (a) of @prp-composite-partial-converse has a second proof by cancellation. Suppose \( g \circ f \) is injective, and let \( u, v \colon W \to X \) with \( f \circ u = f \circ v \). Then \( (g \circ f) \circ u = g \circ (f \circ u) = g \circ (f \circ v) = (g \circ f) \circ v \) by @prp-composition-associative, so \( u = v \), because the injective \( g \circ f \) cancels on the left (@thm-cancellation (a), \( (\imp) \)). So \( f \) cancels on the left, and it is injective by the same theorem, \( (\impby) \). Part (b) is the mirror image, with surjections canceled on the right.
 :::
 
 ::: {.remark}

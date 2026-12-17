@@ -50,11 +50,11 @@ Let \( p, p' \in \nR^n \) and \( v, v' \in \nR^n \setminus \{0\} \). Then \( p +
 :::
 
 ::: {.idea}
-For \( (\Rightarrow) \), two points of the second line, \( p' \) and \( p' + v' \), must lie on the first; subtracting their parametrizations exposes \( v' \) as a multiple of \( v \). For \( (\Leftarrow) \), rewrite a point of each line in the other's parametrization.
+For \( (\imp) \), two points of the second line, \( p' \) and \( p' + v' \), must lie on the first; subtracting their parametrizations exposes \( v' \) as a multiple of \( v \). For \( (\impby) \), rewrite a point of each line in the other's parametrization.
 :::
 
 ::: {.proof}
-\( (\Leftarrow) \) Let \( p' = p + sv \) and \( v' = \lambda v \) with \( \lambda \ne 0 \). For every \( t \in \nR \),
+\( (\impby) \) Let \( p' = p + sv \) and \( v' = \lambda v \) with \( \lambda \ne 0 \). For every \( t \in \nR \),
 \[
 p' + tv' = p + (s + t\lambda) v \in p + \nR v .
 \]
@@ -64,7 +64,7 @@ p + tv = p' + \frac{t - s}{\lambda} \, v' \in p' + \nR v' ,
 \]
 since the right side is \( p + sv + (t - s)v \); the division is allowed because \( \lambda \ne 0 \). The two inclusions give equality.
 
-\( (\Rightarrow) \) The points \( p' \) and \( p' + v' \) (parameters \( 0 \) and \( 1 \)) lie on \( p' + \nR v' = p + \nR v \). So \( p' = p + sv \) and \( p' + v' = p + uv \) for some \( s, u \in \nR \); in particular \( p' \in p + \nR v \). Subtracting, \( v' = (u - s)v \). If \( u - s \) were \( 0 \), then \( v' = 0v = 0 \), against the hypothesis \( v' \ne 0 \). So \( \lambda \coloneqq u - s \) is non-zero, as claimed.
+\( (\imp) \) The points \( p' \) and \( p' + v' \) (parameters \( 0 \) and \( 1 \)) lie on \( p' + \nR v' = p + \nR v \). So \( p' = p + sv \) and \( p' + v' = p + uv \) for some \( s, u \in \nR \); in particular \( p' \in p + \nR v \). Subtracting, \( v' = (u - s)v \). If \( u - s \) were \( 0 \), then \( v' = 0v = 0 \), against the hypothesis \( v' \ne 0 \). So \( \lambda \coloneqq u - s \) is non-zero, as claimed.
 
 ::: {.uses}
 @prp-vector-space-laws-rn (e), (h) (regrouping multiples), (i) (\( 0v = 0 \)).
@@ -214,7 +214,7 @@ For any three points the triangle inequality gives \( \norm{p - q} \le \norm{p -
 
 Let \( p, q, x \in \nR^n \). Then
 \[
-x \in [p, q] \iff \norm{p - x} + \norm{x - q} = \norm{p - q} .
+x \in [p, q] \eqv \norm{p - x} + \norm{x - q} = \norm{p - q} .
 \]
 Moreover, if \( x = (1 - t)p + tq \) with \( t \in [0, 1] \), then
 \[
@@ -225,7 +225,7 @@ Moreover, if \( x = (1 - t)p + tq \) with \( t \in [0, 1] \), then
 ::: {.idea}
 [Scratch work]
 
-The direction \( (\Rightarrow) \) is a computation: the two pieces of the segment are multiples of \( q - p \) by \( t \) and \( 1 - t \). For \( (\Leftarrow) \) we have an equality and want a parameter. Name the two displacements, \( u \coloneqq x - p \) and \( w \coloneqq q - x \), so that \( u + w = q - p \), and plan with a table.
+The direction \( (\imp) \) is a computation: the two pieces of the segment are multiples of \( q - p \) by \( t \) and \( 1 - t \). For \( (\impby) \) we have an equality and want a parameter. Name the two displacements, \( u \coloneqq x - p \) and \( w \coloneqq q - x \), so that \( u + w = q - p \), and plan with a table.
 
 | We know | We want |
 |---|---|
@@ -238,13 +238,13 @@ The step from \( \norm{u} + \norm{w} = \norm{u + w} \) to "\( u = 0 \) or \( w =
 :::
 
 ::: {.proof}
-\( (\Rightarrow) \) and the moreover clause. Let \( x = (1 - t)p + tq \) with \( t \in [0, 1] \). Then \( x - p = t(q - p) \) and \( q - x = (1 - t)(q - p) \). Since \( t \ge 0 \) and \( 1 - t \ge 0 \), the rule \( \norm{cv} = \abs{c} \, \norm{v} \) of @prp-norm-basic-rn (b) gives
+\( (\imp) \) and the moreover clause. Let \( x = (1 - t)p + tq \) with \( t \in [0, 1] \). Then \( x - p = t(q - p) \) and \( q - x = (1 - t)(q - p) \). Since \( t \ge 0 \) and \( 1 - t \ge 0 \), the rule \( \norm{cv} = \abs{c} \, \norm{v} \) of @prp-norm-basic-rn (b) gives
 \[
 \norm{p - x} = \norm{x - p} = t \norm{q - p} , \qquad \norm{x - q} = (1 - t) \norm{q - p} .
 \]
 Here \( \norm{p - x} = \norm{x - p} \) and \( \norm{q - x} = \norm{x - q} \) are the same rule with \( c = -1 \). Also \( \norm{q - p} = \norm{p - q} \). This is the moreover clause, and adding the two equations gives \( \norm{p - x} + \norm{x - q} = (t + 1 - t) \norm{p - q} = \norm{p - q} \).
 
-\( (\Leftarrow) \) Let \( u \coloneqq x - p \) and \( w \coloneqq q - x \), so that \( u + w = q - p \). Since \( \norm{-v} = \norm{v} \) for every \( v \), the hypothesis reads \( \norm{u} + \norm{w} = \norm{u + w} \). By @thm-triangle-inequality-rn (a), \( u = 0 \) or \( w = cu \) for some real \( c \ge 0 \).
+\( (\impby) \) Let \( u \coloneqq x - p \) and \( w \coloneqq q - x \), so that \( u + w = q - p \). Since \( \norm{-v} = \norm{v} \) for every \( v \), the hypothesis reads \( \norm{u} + \norm{w} = \norm{u + w} \). By @thm-triangle-inequality-rn (a), \( u = 0 \) or \( w = cu \) for some real \( c \ge 0 \).
 
 *Case \( u = 0 \).* Then \( x = p = (1 - 0)p + 0q \in [p, q] \).
 
@@ -320,7 +320,7 @@ Being the midpoint takes two equations, one for each distance. Keeping only "equ
 1. Parametrize the line through \( (1, -1, 2) \) and \( (3, 0, 0) \). Is \( (5, 1, -2) \) on it?
 2. Find the midpoint of the segment between these two points.
 3. Show that \( (1, 2) \), \( (3, 5) \) and \( (7, 11) \) are collinear, and find one of them that lies on the segment between the other two.
-4. In the proof of @thm-betweenness, direction \( (\Leftarrow) \), where is \( c \ge 0 \) used? Take \( p = 0 \), \( q = (1, 0) \) and \( x = (2, 0) \), a point of the line through \( p \) and \( q \). Which hypothesis of the theorem fails, and what does the equality case of the triangle inequality say about \( u = x - p \) and \( w = q - x \)?
+4. In the proof of @thm-betweenness, direction \( (\impby) \), where is \( c \ge 0 \) used? Take \( p = 0 \), \( q = (1, 0) \) and \( x = (2, 0) \), a point of the line through \( p \) and \( q \). Which hypothesis of the theorem fails, and what does the equality case of the triangle inequality say about \( u = x - p \) and \( w = q - x \)?
 :::
 ::::
 
@@ -333,7 +333,7 @@ Being the midpoint takes two equations, one for each distance. Keeping only "equ
 
 (d) It is used twice. It gives \( 1 + c \ge 1 > 0 \), so \( t = 1/(1 + c) \) exists and \( t > 0 \). Taking reciprocals in \( 1 \le 1 + c \) gives \( t \le 1 \). Positivity alone would not do: with \( c = -\frac12 \), \( 1 + c > 0 \) but \( t = 2 > 1 \).
 
-For \( x = (2, 0) \): \( \norm{p - x} + \norm{x - q} = 2 + 1 = 3 \ne 1 = \norm{p - q} \), so the hypothesis of \( (\Leftarrow) \) fails. Here \( u = (2, 0) \) and \( w = (-1, 0) = -\frac12 u \). Since \( u \ne 0 \), the only \( c \) with \( w = cu \) is \( -\frac12 < 0 \). By the equality case of @thm-triangle-inequality-rn (a), equality fails, in agreement with \( 1 < 3 \). Indeed \( q - p = \frac12 u \), so \( x = p + 2(q - p) \) lies on the line beyond \( q \).
+For \( x = (2, 0) \): \( \norm{p - x} + \norm{x - q} = 2 + 1 = 3 \ne 1 = \norm{p - q} \), so the hypothesis of \( (\impby) \) fails. Here \( u = (2, 0) \) and \( w = (-1, 0) = -\frac12 u \). Since \( u \ne 0 \), the only \( c \) with \( w = cu \) is \( -\frac12 < 0 \). By the equality case of @thm-triangle-inequality-rn (a), equality fails, in agreement with \( 1 < 3 \). Indeed \( q - p = \frac12 u \), so \( x = p + 2(q - p) \) lies on the line beyond \( q \).
 :::
 
 ### B. Practice
@@ -345,13 +345,13 @@ Let \( p, v \in \nR^n \) with \( v \ne 0 \), and let \( a < b \) be real numbers
 :::
 
 ::: {.solution}
-\( (\Leftarrow) \) Let \( a \le t \le b \) and \( s \coloneqq (t - a)/(b - a) \), allowed since \( b - a > 0 \). From \( 0 \le t - a \le b - a \), dividing by \( b - a > 0 \) gives \( s \in [0, 1] \). Then
+\( (\impby) \) Let \( a \le t \le b \) and \( s \coloneqq (t - a)/(b - a) \), allowed since \( b - a > 0 \). From \( 0 \le t - a \le b - a \), dividing by \( b - a > 0 \) gives \( s \in [0, 1] \). Then
 \[
 (1 - s)(p + av) + s(p + bv) = p + \bigl( a + s(b - a) \bigr) v = p + tv ,
 \]
 so \( p + tv \in [p + av, p + bv] \).
 
-\( (\Rightarrow) \) Let \( p + tv = (1 - s)(p + av) + s(p + bv) \) with \( s \in [0, 1] \). The right side is \( p + (a + s(b - a))v \). A point of \( p + \nR v \) has only one parameter (\( p + tv = p + uv \) forces \( t = u \)), so \( t = a + s(b - a) \). Since \( 0 \le s(b - a) \le b - a \) (@fd3:prp-ordered-field-halves (d)), adding \( a \) gives \( a \le t \le b \).
+\( (\imp) \) Let \( p + tv = (1 - s)(p + av) + s(p + bv) \) with \( s \in [0, 1] \). The right side is \( p + (a + s(b - a))v \). A point of \( p + \nR v \) has only one parameter (\( p + tv = p + uv \) forces \( t = u \)), so \( t = a + s(b - a) \). Since \( 0 \le s(b - a) \le b - a \) (@fd3:prp-ordered-field-halves (d)), adding \( a \) gives \( a \le t \le b \).
 :::
 
 :::: {#exr-lines-and-segments-b2}
@@ -366,9 +366,9 @@ Let \( v, v' \in \nR^2 \) be non-zero.
 ::::
 
 ::: {.solution}
-(a) \( (\Rightarrow) \) If \( v' = \lambda v \), then \( v_1 v'_2 - v_2 v'_1 = v_1 \lambda v_2 - v_2 \lambda v_1 = 0 \).
+(a) \( (\imp) \) If \( v' = \lambda v \), then \( v_1 v'_2 - v_2 v'_1 = v_1 \lambda v_2 - v_2 \lambda v_1 = 0 \).
 
-\( (\Leftarrow) \) Let \( v_1 v'_2 = v_2 v'_1 \). If \( v_1 \ne 0 \), put \( \lambda \coloneqq v'_1/v_1 \). Then \( \lambda v_1 = v'_1 \) and \( \lambda v_2 = v'_1 v_2 / v_1 = v_1 v'_2 / v_1 = v'_2 \), so \( v' = \lambda v \). If \( v_1 = 0 \), then \( v_2 \ne 0 \) because \( v \ne 0 \), and the hypothesis reads \( 0 = v_2 v'_1 \), so \( v'_1 = 0 \) (no zero divisors, @fd3:prp-ordered-ring-rules (f)). Put \( \lambda \coloneqq v'_2/v_2 \): then \( \lambda v_1 = 0 = v'_1 \) and \( \lambda v_2 = v'_2 \).
+\( (\impby) \) Let \( v_1 v'_2 = v_2 v'_1 \). If \( v_1 \ne 0 \), put \( \lambda \coloneqq v'_1/v_1 \). Then \( \lambda v_1 = v'_1 \) and \( \lambda v_2 = v'_1 v_2 / v_1 = v_1 v'_2 / v_1 = v'_2 \), so \( v' = \lambda v \). If \( v_1 = 0 \), then \( v_2 \ne 0 \) because \( v \ne 0 \), and the hypothesis reads \( 0 = v_2 v'_1 \), so \( v'_1 = 0 \) (no zero divisors, @fd3:prp-ordered-ring-rules (f)). Put \( \lambda \coloneqq v'_2/v_2 \): then \( \lambda v_1 = 0 = v'_1 \) and \( \lambda v_2 = v'_2 \).
 
 (b) By @exm-method-parametrize, with \( s \) on the first line and \( t \) on the second. Let \( d \coloneqq p' - p \). Then \( p + sv = p' + tv' \) if and only if
 \[
@@ -436,7 +436,7 @@ Let the three points lie on the line \( p + \nR v \), \( v \ne 0 \). Each has on
 - 2: puts the three points on one parametrization, with distinct parameters, and says why they are distinct.
 - 2: orders the parameters.
 - 2: shows that the point with the middle parameter is between the others (by B1 or directly).
-- 2: excludes \( x_1 \), either by B1's \( (\Rightarrow) \) (citing it suffices) or by comparing distances with @thm-betweenness.
+- 2: excludes \( x_1 \), either by B1's \( (\imp) \) (citing it suffices) or by comparing distances with @thm-betweenness.
 - 2: excludes \( x_3 \) in the same way.
 
 A route through @thm-betweenness (comparing \( \norm{x_1 - x_3} = (t_3 - t_1)\norm{v} \) with the sums of the other distances) earns the same points step for step.

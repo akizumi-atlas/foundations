@@ -297,7 +297,7 @@ Chapter 4 said that \( \Gamma \) entails \( \psi \) when every row that makes \(
 
 Let \( \Gamma \) be a list of formulas and \( \varphi \) a formula. We say \( \Gamma \) **semantically entails** \( \varphi \), and write \( \Gamma \models \varphi \), if for **every** structure \( \fM \) for the symbols occurring in \( \Gamma \) and \( \varphi \), and **every** assignment \( \ell \) in \( \fM \),
 \[
-\fM, \ell \models \Gamma \quad \Rightarrow \quad \fM, \ell \models \varphi .
+\fM, \ell \models \Gamma \quad \imp \quad \fM, \ell \models \varphi .
 \]
 We write \( \models \varphi \) when \( \Gamma \) is empty. If \( \Gamma \models \varphi \) fails, we write \( \Gamma \not\models \varphi \); a structure \( \fM \) with an assignment \( \ell \) such that \( \fM, \ell \models \Gamma \) and \( \fM, \ell \not\models \varphi \) is a **counter-model** to \( \Gamma \models \varphi \).
 :::

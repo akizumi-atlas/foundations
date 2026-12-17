@@ -32,7 +32,7 @@ For example, \( \norm{(3, 4)} = \sqrt{9 + 16} = \sqrt{25} = 5 \), because \( 5 \
 
 Two facts about roots carry most of the proofs in this section. The first is the uniqueness clause just used: *if \( s \ge 0 \) and \( s^2 = t \), then \( s = \sqrt t \).* The second is the rule of **comparing squares** from Section 3.3, a consequence of @fd3:prp-ordered-ring-rules (g) together with trichotomy: for real \( p, q \ge 0 \),
 \[
-p \le q \iff p^2 \le q^2 , \qquad p = q \iff p^2 = q^2 ,
+p \le q \eqv p^2 \le q^2 , \qquad p = q \eqv p^2 = q^2 ,
 \]
 and likewise with \( < \) on both sides. The hypothesis \( p \ge 0 \) matters: \( -2 \le 1 \), but \( (-2)^2 > 1^2 \). Swapping the roles shows that \( q \ge 0 \) matters too.
 
@@ -179,7 +179,7 @@ Norms do not expand: \( \norm{x + y} \) is the root of a sum, and nothing splits
 
 Let \( x, y \in \nR^n \). Then
 \[
-\norm{x + y}^2 = \norm{x}^2 + \norm{y}^2 \iff x \perp y ,
+\norm{x + y}^2 = \norm{x}^2 + \norm{y}^2 \eqv x \perp y ,
 \]
 and the same holds with \( x - y \) in place of \( x + y \).
 :::
@@ -191,10 +191,10 @@ We want an equivalence between a statement about norms and a statement about a d
 
 | We know | We want |
 |---|---|
-| \( x, y \in \nR^n \) | \( \norm{x + y}^2 = \norm{x}^2 + \norm{y}^2 \iff \inner{x}{y} = 0 \) |
-| \( \norm{v}^2 = \inner{v}{v} \) (@prp-norm-basic-rn (c)) | \( \inner{x + y}{x + y} = \inner{x}{x} + \inner{y}{y} \iff \inner{x}{y} = 0 \) |
-| linearity and symmetry (@prp-dot-product-laws-rn (a), (b)) | \( \inner{x}{x} + 2\inner{x}{y} + \inner{y}{y} = \inner{x}{x} + \inner{y}{y} \iff \inner{x}{y} = 0 \) |
-| cancel \( \inner{x}{x} + \inner{y}{y} \); \( 2 \ne 0 \) | \( 2\inner{x}{y} = 0 \iff \inner{x}{y} = 0 \), which is true |
+| \( x, y \in \nR^n \) | \( \norm{x + y}^2 = \norm{x}^2 + \norm{y}^2 \eqv \inner{x}{y} = 0 \) |
+| \( \norm{v}^2 = \inner{v}{v} \) (@prp-norm-basic-rn (c)) | \( \inner{x + y}{x + y} = \inner{x}{x} + \inner{y}{y} \eqv \inner{x}{y} = 0 \) |
+| linearity and symmetry (@prp-dot-product-laws-rn (a), (b)) | \( \inner{x}{x} + 2\inner{x}{y} + \inner{y}{y} = \inner{x}{x} + \inner{y}{y} \eqv \inner{x}{y} = 0 \) |
+| cancel \( \inner{x}{x} + \inner{y}{y} \); \( 2 \ne 0 \) | \( 2\inner{x}{y} = 0 \eqv \inner{x}{y} = 0 \), which is true |
 
 The case \( x - y \) is the same table with \( -2\inner{x}{y} \) in the third row.
 :::
