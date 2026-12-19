@@ -12,7 +12,7 @@ This section is part of the optional Chapter 7, and nothing outside the chapter 
 
 ## Two models on one page
 
-With both models in view, one letter \( \nR \) is not enough. In this section only, \( \nR_{\mathrm C} \) denotes the field \( \nR \) of Chapter 5, the quotient set \( \sC/{\sim} \) of @def-reals-cauchy-classes, and \( \nR_{\mathrm D} \) the field of cuts of @def-dedekind-cut. Each contains its own copy of \( \nQ \), given by the map of @thm-rationals-embed-ordered-field. In \( \nR_{\mathrm D} \) that copy is \( q \mapsto D_q \) (@thm-rationals-embed-cuts). In \( \nR_{\mathrm C} \) we write
+With both models in view, one letter \( \nR \) is not enough. In this section only, \( \nR_{\mathrm C} \) denotes the field \( \nR \) of Chapter 5, the quotient set \( \cC/{\sim} \) of @def-reals-cauchy-classes, and \( \nR_{\mathrm D} \) the field of cuts of @def-dedekind-cut. Each contains its own copy of \( \nQ \), given by the map of @thm-rationals-embed-ordered-field. In \( \nR_{\mathrm D} \) that copy is \( q \mapsto D_q \) (@thm-rationals-embed-cuts). In \( \nR_{\mathrm C} \) we write
 \[
 \iota \coloneqq \iota_{\nR_{\mathrm C}} \colon \nQ \to \nR_{\mathrm C} ,
 \]
@@ -221,7 +221,7 @@ Write \( \varepsilon_n \coloneqq 2^{-n} \). By @lem-power-two-bound with \( F = 
 \[
 -\varepsilon < -\varepsilon_m < a_m - a_n < \varepsilon_n < \varepsilon ,
 \]
-so \( \abs{a_m - a_n} < \varepsilon \) (@prp-absolute-value-ordered-field (d)). Hence \( (a_n) \in \sC \).
+so \( \abs{a_m - a_n} < \varepsilon \) (@prp-absolute-value-ordered-field (d)). Hence \( (a_n) \in \cC \).
 
 (c) Let \( x \coloneqq [(a_n)] \in \nR_{\mathrm C} \). By @thm-dedekind-same-reals (c), \( \Psi(x) = \{ q \in \nQ : \iota(q) < x \} \), and \( \iota = \kappa \) (@thm-rational-embedding (d)). So it suffices to show \( \kappa(q) < x \iff q \in \alpha \) for every \( q \in \nQ \).
 

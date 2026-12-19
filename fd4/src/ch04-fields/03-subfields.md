@@ -168,15 +168,15 @@ Subfields can be intersected, and that gives, for any set \( S \) of elements, a
 Let \( L \) be a field.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. If \( \sK \) is a **non-empty** set of subfields of \( L \), then \( \bigcap \sK \) is a subfield of \( L \).
-2. For every subset \( S \subseteq L \) there is a **smallest** subfield of \( L \) containing \( S \): a subfield \( K_S \) with \( S \subseteq K_S \), contained in every subfield of \( L \) that contains \( S \). It is \( K_S = \bigcap \sK_S \), where \( \sK_S \) is the set of subfields of \( L \) that contain \( S \).
+1. If \( \cK \) is a **non-empty** set of subfields of \( L \), then \( \bigcap \cK \) is a subfield of \( L \).
+2. For every subset \( S \subseteq L \) there is a **smallest** subfield of \( L \) containing \( S \): a subfield \( K_S \) with \( S \subseteq K_S \), contained in every subfield of \( L \) that contains \( S \). It is \( K_S = \bigcap \cK_S \), where \( \cK_S \) is the set of subfields of \( L \) that contain \( S \).
 :::
 :::
 
 ::: {.proof}
-(a) The intersection \( \bigcap \sK = \{ x \in L : x \in K \text{ for every } K \in \sK \} \) is defined because \( \sK \) is a non-empty set of subsets of \( L \) (@fd2:def-family-union-intersection). We check @prp-subfield-test (c). Every \( K \in \sK \) contains \( 1 \), so \( 1 \in \bigcap \sK \). If \( a, b \in \bigcap \sK \), then \( a, b \in K \) for every \( K \in \sK \), so \( a - b \in K \) for every \( K \in \sK \), by (c) applied to \( K \); hence \( a - b \in \bigcap \sK \). In the same way, \( ab^{-1} \in \bigcap \sK \) when \( b \ne 0 \).
+(a) The intersection \( \bigcap \cK = \{ x \in L : x \in K \text{ for every } K \in \cK \} \) is defined because \( \cK \) is a non-empty set of subsets of \( L \) (@fd2:def-family-union-intersection). We check @prp-subfield-test (c). Every \( K \in \cK \) contains \( 1 \), so \( 1 \in \bigcap \cK \). If \( a, b \in \bigcap \cK \), then \( a, b \in K \) for every \( K \in \cK \), so \( a - b \in K \) for every \( K \in \cK \), by (c) applied to \( K \); hence \( a - b \in \bigcap \cK \). In the same way, \( ab^{-1} \in \bigcap \cK \) when \( b \ne 0 \).
 
-(b) \( \sK_S \) is a set: it is cut out of the power set of \( L \) (@fd2:def-power-set) by a property (@fd2:def-set-builder). It is non-empty, since \( L \in \sK_S \). By (a), \( K_S \coloneqq \bigcap \sK_S \) is a subfield of \( L \). Every \( K \in \sK_S \) contains \( S \), so \( S \subseteq K_S \). And if \( K \) is a subfield containing \( S \), then \( K \in \sK_S \), so \( K_S \subseteq K \). Two smallest subfields containing \( S \) would each contain the other, so \( K_S \) is the only one.
+(b) \( \cK_S \) is a set: it is cut out of the power set of \( L \) (@fd2:def-power-set) by a property (@fd2:def-set-builder). It is non-empty, since \( L \in \cK_S \). By (a), \( K_S \coloneqq \bigcap \cK_S \) is a subfield of \( L \). Every \( K \in \cK_S \) contains \( S \), so \( S \subseteq K_S \). And if \( K \) is a subfield containing \( S \), then \( K \in \cK_S \), so \( K_S \subseteq K \). Two smallest subfields containing \( S \) would each contain the other, so \( K_S \) is the only one.
 :::
 
 The case \( S = \emptyset \) asks for no element at all, and gives a subfield contained in every subfield. It has a name.

@@ -26,7 +26,7 @@ Uniqueness is an ordinary induction: two solutions agree at \( 0 \), and if they
 
 ② **Claim:** for every \( n \in \nN \) there is exactly one function on \( \{0, \dots, n\} \) obeying the two equations wherever they make sense (a **partial solution**). Its graph is the graph of the previous one with one pair added.
 
-③ **Glue:** collect the graphs of all partial solutions in one set \( \sS \) and take the union. The partial solutions agree where they overlap, so the union is the graph of a function on all of \( \nN \), and that function obeys the equations.
+③ **Glue:** collect the graphs of all partial solutions in one set \( \cS \) and take the union. The partial solutions agree where they overlap, so the union is the graph of a function on all of \( \nN \), and that function obeys the equations.
 
 *Before reading on: self-explain the Claim's inductive step.*
 :::
@@ -75,11 +75,11 @@ G_m = G_n \cap \bigl(\{0, \dots, m\} \times X\bigr) \subseteq G_n \qquad (m \le 
 
 **Step 3 (existence).** Let
 \[
-\sS \coloneqq \bigl\{ G \in \powerset{\nN \times X} : G \text{ is the graph of a partial solution up to some } n \in \nN \bigr\} ,
+\cS \coloneqq \bigl\{ G \in \powerset{\nN \times X} : G \text{ is the graph of a partial solution up to some } n \in \nN \bigr\} ,
 \]
-a set by @def-set-builder and @def-power-set. By the claim, the elements of \( \sS \) are exactly the graphs \( G_n \). Let \( F \coloneqq \bigcup \sS \) (@def-family-union-intersection), so a pair lies in \( F \) if and only if it lies in some \( G_n \); in particular \( F \subseteq \nN \times X \). We check the clauses of @def-function for \( F \).
+a set by @def-set-builder and @def-power-set. By the claim, the elements of \( \cS \) are exactly the graphs \( G_n \). Let \( F \coloneqq \bigcup \cS \) (@def-family-union-intersection), so a pair lies in \( F \) if and only if it lies in some \( G_n \); in particular \( F \subseteq \nN \times X \). We check the clauses of @def-function for \( F \).
 
-(Fn1): for \( n \in \nN \), the pair \( (n, f_n(n)) \) lies in \( G_n \in \sS \), hence in \( F \).
+(Fn1): for \( n \in \nN \), the pair \( (n, f_n(n)) \) lies in \( G_n \in \cS \), hence in \( F \).
 
 (Fn2): let \( (k, y) \in F \) and \( (k, y') \in F \), say \( (k, y) \in G_m \) and \( (k, y') \in G_n \). If \( m \le n \), then \( G_m \subseteq G_n \), so both pairs lie in \( G_n \), and \( y = y' \) because \( G_n \) satisfies (Fn2). If \( n < m \), the same argument with \( m \) and \( n \) exchanged gives \( y = y' \).
 
@@ -90,7 +90,7 @@ f(n + 1) = f_{n+1}(n + 1) = g\bigl(n, f_{n+1}(n)\bigr) = g\bigl(n, f(n)\bigr) ,
 where the middle equation holds because \( f_{n+1} \) is a partial solution. This proves existence, and with Step 1, the theorem.
 :::
 
-The starting value was used in both halves: Step 1 needs \( f(0) = f'(0) \) as its base case, and Step 2 needs it to fix the first partial solution. The set \( \sS \) is cut out of a power set by a condition, so no family \( n \mapsto f_n \) had to be formed before the union was taken. No choice is made anywhere: at every stage the claim leaves exactly one candidate. From now on, a definition of the form "\( f(0) \coloneqq a \), \( f(n + 1) \coloneqq g(n, f(n)) \)" is legitimate whenever \( a \in X \) and \( g \) is a function \( \nN \times X \to X \), and we say that \( f \) is **defined by recursion**.
+The starting value was used in both halves: Step 1 needs \( f(0) = f'(0) \) as its base case, and Step 2 needs it to fix the first partial solution. The set \( \cS \) is cut out of a power set by a condition, so no family \( n \mapsto f_n \) had to be formed before the union was taken. No choice is made anywhere: at every stage the claim leaves exactly one candidate. From now on, a definition of the form "\( f(0) \coloneqq a \), \( f(n + 1) \coloneqq g(n, f(n)) \)" is legitimate whenever \( a \in X \) and \( g \) is a function \( \nN \times X \to X \), and we say that \( f \) is **defined by recursion**.
 
 ::: {.remark}
 Because the rule may depend on \( n \), the theorem also covers constructions in which the step uses outside data indexed by \( n \). *Analysis on the Real Line*, Chapter 1 builds closed intervals \( I_{n+1} \) from \( I_n \) and the \( (n{+}1) \)-st number of a given list in exactly this way, with no choice principle involved. The values may be sets as well as numbers. With \( X = \powerset{\nN} \), \( A_0 \coloneqq \nN \) and \( A_{n+1} \coloneqq A_n \setminus \{n\} \) define a sequence of sets of the kind Section 1.3 promised, and an induction that follows the same two clauses shows \( A_n = \{ k \in \nN : k \ge n \} \): the base is @lem-naturals-arithmetic (a), and the step removes \( n \) from \( \{ k : k \ge n \} \), leaving \( \{ k : k > n \} = \{ k : k \ge n + 1 \} \) by @lem-naturals-arithmetic (e).
@@ -426,7 +426,7 @@ These questions are about the proof of @thm-recursion.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Why does uniqueness need only an induction, while existence needs the claim about partial solutions?
-2. In Step 3, which property of the graphs \( G_n \) makes \( \bigcup \sS \) satisfy (Fn2), and which part of the proof supplies it?
+2. In Step 3, which property of the graphs \( G_n \) makes \( \bigcup \cS \) satisfy (Fn2), and which part of the proof supplies it?
 3. Run the construction for \( X = \nR \), \( a = 1 \) and \( g(n, x) = (n + 1)x \): write the graphs \( G_0 \), \( G_1 \), \( G_2 \). Which familiar function is \( f \)?
 4. State the idea of the proof in two sentences.
 5. Write \( \sum_{k=1}^{n} a_k \) and \( n! \) as instances of @thm-recursion: name \( X \), \( a \) and \( g \) for each.
@@ -436,7 +436,7 @@ These questions are about the proof of @thm-recursion.
 ::: {.solution}
 (a) Uniqueness is a statement about two functions that are **given**: it compares their values, and comparing values at \( n + 1 \) through the values at \( n \) is an induction. Existence asks for a function that is not given. Induction proves statements and does not build objects, so the proof proves a statement (the claim) whose content is that the finite pieces exist and are unique, and then builds \( f \) from them as a union.
 
-(b) The graphs agree where they overlap: \( G_m \subseteq G_n \) for \( m \le n \), more precisely \( G_m = G_n \cap (\{0, \dots, m\} \times X) \). This comes from the **uniqueness** half of the claim: the restriction of \( f_n \) to \( \{0, \dots, m\} \) is a partial solution up to \( m \), so it is \( f_m \). With it, two pairs \( (k, y) \in G_m \) and \( (k, y') \in G_n \) lie in the larger graph, whose (Fn2) gives \( y = y' \). So it verifies (Fn2) of @def-function for \( \bigcup \sS \).
+(b) The graphs agree where they overlap: \( G_m \subseteq G_n \) for \( m \le n \), more precisely \( G_m = G_n \cap (\{0, \dots, m\} \times X) \). This comes from the **uniqueness** half of the claim: the restriction of \( f_n \) to \( \{0, \dots, m\} \) is a partial solution up to \( m \), so it is \( f_m \). With it, two pairs \( (k, y) \in G_m \) and \( (k, y') \in G_n \) lie in the larger graph, whose (Fn2) gives \( y = y' \). So it verifies (Fn2) of @def-function for \( \bigcup \cS \).
 
 (c) \( G_0 = \{(0, 1)\} \). Then \( g(0, 1) = 1 \cdot 1 = 1 \), so \( G_1 = \{(0, 1), (1, 1)\} \). Then \( g(1, 1) = 2 \cdot 1 = 2 \), so \( G_2 = \{(0, 1), (1, 1), (2, 2)\} \). The function \( f \) is \( n \mapsto n! \): by @def-sum-product, \( 0! = 1 \) and \( (n + 1)! = n! \, (n + 1) = g(n, n!) \), so \( n \mapsto n! \) satisfies both equations, and by the uniqueness in @thm-recursion it is \( f \).
 

@@ -268,10 +268,10 @@ x \in \bigcup_{i \in I} A_i \eqv \exists i \in I\ (x \in A_i).
 \]
 :::
 
-For a set \( \sS \) whose elements are sets, \( \bigcup \sS \coloneqq \bigcup_{A \in \sS} A \); and for a **non-empty** set \( \sS \subseteq \powerset{X} \), \( \bigcap \sS \coloneqq \bigcap_{A \in \sS} A \). In both, the family is indexed by \( \sS \) itself, the member with index \( A \) being \( A \).
+For a set \( \cS \) whose elements are sets, \( \bigcup \cS \coloneqq \bigcup_{A \in \cS} A \); and for a **non-empty** set \( \cS \subseteq \powerset{X} \), \( \bigcap \cS \coloneqq \bigcap_{A \in \cS} A \). In both, the family is indexed by \( \cS \) itself, the member with index \( A \) being \( A \).
 :::
 
-In words, clause by clause. The union exists by (W3), like the union of two sets; when all \( A_i \subseteq X \), it may also be written \( \{ x \in X : \exists i \in I\ (x \in A_i) \} \), since then every element of the union lies in \( X \), and this form names its ambient set as Section 1.2 requires. The intersection is cut out of \( X \) by specification. The last sentence covers sets of sets that come with no index: \( \bigcap \sS \) is the set of objects lying in every set that belongs to \( \sS \). For example, *Analysis on the Real Line*, Chapter 1 defines \( \nN \) inside \( \nR \) as \( \bigcap \sS \), where \( \sS \) is the set of all subsets of \( \nR \) that contain \( 0 \) and are closed under \( x \mapsto x + 1 \); \( \sS \) is non-empty because \( \nR \) itself belongs to it.
+In words, clause by clause. The union exists by (W3), like the union of two sets; when all \( A_i \subseteq X \), it may also be written \( \{ x \in X : \exists i \in I\ (x \in A_i) \} \), since then every element of the union lies in \( X \), and this form names its ambient set as Section 1.2 requires. The intersection is cut out of \( X \) by specification. The last sentence covers sets of sets that come with no index: \( \bigcap \cS \) is the set of objects lying in every set that belongs to \( \cS \). For example, *Analysis on the Real Line*, Chapter 1 defines \( \nN \) inside \( \nR \) as \( \bigcap \cS \), where \( \cS \) is the set of all subsets of \( \nR \) that contain \( 0 \) and are closed under \( x \mapsto x + 1 \); \( \cS \) is non-empty because \( \nR \) itself belongs to it.
 
 With two sets the new definitions give the old ones back. For \( I = \{1, 2\} \), "\( \exists i \in \{1, 2\} \) with \( x \in A_i \)" says "\( x \in A_1 \) or \( x \in A_2 \)", since an \( i \in \{1, 2\} \) is \( 1 \) or \( 2 \); so \( \bigcup_{i \in \{1, 2\}} A_i = A_1 \cup A_2 \), and likewise \( \bigcap_{i \in \{1, 2\}} A_i = A_1 \cap A_2 \). The dictionary gains two rows:
 
@@ -284,7 +284,7 @@ With two sets the new definitions give the old ones back. For \( I = \{1, 2\} \)
 \[
 \bigcap_{i \in \emptyset} A_i = X, \qquad \bigcup_{i \in \emptyset} A_i = \emptyset .
 \]
-The union needs no ambient set, because its condition \( \exists i \in \emptyset\ (x \in A_i) \) is false for every \( x \); the empty union is empty. For a **non-empty** index set the choice of \( X \) does not matter: if some \( i_0 \in I \) exists and \( x \) lies in every \( A_i \), then in particular \( x \in A_{i_0} \subseteq X \), so the condition "\( x \in X \)" adds nothing. Only the empty family sees \( X \), and there it must. This is also why \( \bigcap \sS \) above asks \( \sS \) to be non-empty: a set of sets with no index carries no ambient set with it.
+The union needs no ambient set, because its condition \( \exists i \in \emptyset\ (x \in A_i) \) is false for every \( x \); the empty union is empty. For a **non-empty** index set the choice of \( X \) does not matter: if some \( i_0 \in I \) exists and \( x \) lies in every \( A_i \), then in particular \( x \in A_{i_0} \subseteq X \), so the condition "\( x \in X \)" adds nothing. Only the empty family sees \( X \), and there it must. This is also why \( \bigcap \cS \) above asks \( \cS \) to be non-empty: a set of sets with no index carries no ambient set with it.
 
 ### The smallest set closed under some steps
 
@@ -295,7 +295,7 @@ Let \( X \) be a set, and consider some **starting elements** of \( X \) and som
 ::: {#prp-smallest-closed-set}
 [Smallest Closed Set]
 
-Let \( X \) be a set with given starting elements and steps, and let \( \sS \subseteq \powerset{X} \) be the set of closed subsets of \( X \). Then \( \sS \) is non-empty, and \( M \coloneqq \bigcap \sS \) is closed and lies inside every closed set: \( M \) is the **smallest** closed subset of \( X \).
+Let \( X \) be a set with given starting elements and steps, and let \( \cS \subseteq \powerset{X} \) be the set of closed subsets of \( X \). Then \( \cS \) is non-empty, and \( M \coloneqq \bigcap \cS \) is closed and lies inside every closed set: \( M \) is the **smallest** closed subset of \( X \).
 :::
 
 ::: {.idea}
@@ -303,10 +303,10 @@ An element of \( M \) is an object lying in every closed set. So \( M \) lies in
 :::
 
 ::: {.proof}
-The set \( \sS \) is non-empty, since \( X \) itself is closed; so \( \bigcap \sS \) is defined (@def-family-union-intersection).
+The set \( \cS \) is non-empty, since \( X \) itself is closed; so \( \bigcap \cS \) is defined (@def-family-union-intersection).
 
-- **\( M \) lies inside every closed set.** If \( S \in \sS \) and \( x \in M \), then \( x \) lies in every member of \( \sS \), in particular in \( S \).
-- **\( M \) is closed.** Each starting element lies in every \( S \in \sS \), hence in \( M \). If a step is applied to elements of \( M \), those elements lie in every \( S \in \sS \); since each such \( S \) is closed, the result lies in every \( S \in \sS \), hence in \( M \).
+- **\( M \) lies inside every closed set.** If \( S \in \cS \) and \( x \in M \), then \( x \) lies in every member of \( \cS \), in particular in \( S \).
+- **\( M \) is closed.** Each starting element lies in every \( S \in \cS \), hence in \( M \). If a step is applied to elements of \( M \), those elements lie in every \( S \in \cS \); since each such \( S \) is closed, the result lies in every \( S \in \cS \), hence in \( M \).
 
 This proves the proposition.
 :::

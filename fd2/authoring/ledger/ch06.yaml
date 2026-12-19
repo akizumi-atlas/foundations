@@ -1221,16 +1221,16 @@ items:
     hash: 35256edb4e1a
     date: '2026-10-25'
     model: claude-opus-5-5
-    evidence: 01-chains-and-zorn.md:60 \sP gets a second meaning in fd2 (set of sets ordered by ⊆) against
-      NOTATION's \sP = a partition (F2.5 §02); Ch5's \sC, \sK (chains of sets) have no NOTATION row.
+    evidence: 01-chains-and-zorn.md:60 \cP gets a second meaning in fd2 (set of sets ordered by ⊆) against
+      NOTATION's \cP = a partition (F2.5 §02); Ch5's \cC, \cK (chains of sets) have no NOTATION row.
   - stage: S7r
     verdict: minor
     by: rereferee
     hash: 92ac43291991
     date: '2026-10-25'
     model: claude-opus-5-5
-    evidence: 'The \sP clash is fixed: the statement and the paragraph before it now use \sS, which is
-      the NOTATION.md:60 row for a set of sets. Still open: the local chains-of-sets letters \sC and \sK
+    evidence: 'The \cP clash is fixed: the statement and the paragraph before it now use \cS, which is
+      the NOTATION.md:60 row for a set of sets. Still open: the local chains-of-sets letters \cC and \cK
       have no NOTATION row (F006 part 2, deferred to NOTATION.md). The mathematics is correct.'
   - stage: S7r
     verdict: correct
@@ -1238,8 +1238,8 @@ items:
     hash: 92ac43291991
     date: '2026-10-25'
     model: claude-opus-5-5
-    evidence: The only change is the rename \sP→\sS. The statement is unchanged mathematically and the
-      proof uses only \sC.
+    evidence: The only change is the rename \cP→\cS. The statement is unchanged mathematically and the
+      proof uses only \cC.
 - key: proof:lem-chain-union
   kind: proof
   file: 02-chains-and-zorn.md
@@ -2007,7 +2007,7 @@ items:
     date: '2026-10-25'
     model: claude-opus-5-5
     evidence: The 'proof' now has C_0 ∈ P and the maximal-chain step, so it lacks only the check that
-      ⋃\sK is a chain, which is exactly the error the solution names. The counterexample (finite subsets
+      ⋃\cK is a chain, which is exactly the error the solution names. The counterexample (finite subsets
       of ℕ) and the repair via lem-chain-union (b) are correct. The marking scheme sums to 2+3+3+2=10.
   - stage: S5a
     verdict: correct
@@ -2148,7 +2148,7 @@ items:
     date: '2026-10-25'
     model: claude-opus-5-5
     evidence: 'Now an exit check, with Hint 1 reworded so it no longer gives away the exchange. The solution
-      is correct: \sT ≠ ∅ by thm-order-extension; in the case b ⪯ a, (PO2) with a ≠ b; in the incomparable
+      is correct: \cT ≠ ∅ by thm-order-extension; in the case b ⪯ a, (PO2) with a ≠ b; in the incomparable
       case, the lemma with a and b exchanged gives (b,a) ∈ R ⊆ T, so (a,b) ∉ T. The marking scheme sums
       to 1+1+2+2+2+2=10.'
   - stage: S5a

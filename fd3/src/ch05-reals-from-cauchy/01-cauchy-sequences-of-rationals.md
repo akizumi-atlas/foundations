@@ -1,6 +1,6 @@
 # Sequences That Should Converge
 
-Chapter 4 ended with a rational sequence that is Cauchy in \( \nQ \) and converges to no rational (@thm-sqrt2-cauchy-no-rational-limit). Its terms crowd around a place where \( \nQ \) has a hole. This chapter builds the number that belongs in the hole, and the first step is to notice that many different sequences crowd around the same hole. This section sets up the raw material, the set \( \sC \) of Cauchy sequences of rationals, and the relation that will decide when two of them aim at the same number: their difference dies out. Nothing about real numbers is assumed. Every tolerance, bound and threshold in this section is a rational number.
+Chapter 4 ended with a rational sequence that is Cauchy in \( \nQ \) and converges to no rational (@thm-sqrt2-cauchy-no-rational-limit). Its terms crowd around a place where \( \nQ \) has a hole. This chapter builds the number that belongs in the hole, and the first step is to notice that many different sequences crowd around the same hole. This section sets up the raw material, the set \( \cC \) of Cauchy sequences of rationals, and the relation that will decide when two of them aim at the same number: their difference dies out. Nothing about real numbers is assumed. Every tolerance, bound and threshold in this section is a rational number.
 
 ## Two sequences aimed at one hole
 
@@ -67,7 +67,7 @@ The raw material is every sequence that behaves as if it had a limit.
 ::: {#def-rational-cauchy-sequences}
 [Cauchy Sequences of Rationals]
 
-\( \sC \) is the set of all sequences \( a \colon \nN \to \nQ \) (@def-sequence-ordered-field, \( F = \nQ \)) that are Cauchy sequences in \( \nQ \) (@def-cauchy-sequence-ordered-field): **for every** \( \varepsilon \in \nQ_{>0} \) **there is** \( N \in \nN \) with \( \abs{a_m - a_n} < \varepsilon \) **for all** \( m, n \ge N \). In symbols, \( a \in \sC \) means
+\( \cC \) is the set of all sequences \( a \colon \nN \to \nQ \) (@def-sequence-ordered-field, \( F = \nQ \)) that are Cauchy sequences in \( \nQ \) (@def-cauchy-sequence-ordered-field): **for every** \( \varepsilon \in \nQ_{>0} \) **there is** \( N \in \nN \) with \( \abs{a_m - a_n} < \varepsilon \) **for all** \( m, n \ge N \). In symbols, \( a \in \cC \) means
 \[
 \begin{aligned}
 &\forall \varepsilon \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall m \in \nN \ \ \forall n \in \nN \\
@@ -81,14 +81,14 @@ We write a sequence as a single letter, \( a = (a_n)_{n \in \nN} \), and do arit
 
 Nothing is new here except the name: this is Chapter 4's definition with \( F = \nQ \), so every tolerance \( \varepsilon \) is **rational**. That is the point. The definition can be read by someone who knows only \( \nQ \), and it will be used to build a larger field without assuming anything about it.
 
-**Examples.** Every constant sequence \( (q)_n \) is in \( \sC \), with \( N = 0 \) for every \( \varepsilon \). The sequence \( (1/(n + 1))_n \) is null (@exm-first-sequences-ordered-field (b)), so it is in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)). The Newton sequence \( (x_n) \) is in \( \sC \), by (NS3), and is not null, since \( x_n > 1 \) for every \( n \). The sequence \( (n)_n \) is not in \( \sC \): a Cauchy sequence is bounded (@prp-cauchy-bounded-ordered-field), and for every \( M \in \nQ_{>0} \) some \( n \in \nN \) has \( n > M \) (@thm-rationals-archimedean).
+**Examples.** Every constant sequence \( (q)_n \) is in \( \cC \), with \( N = 0 \) for every \( \varepsilon \). The sequence \( (1/(n + 1))_n \) is null (@exm-first-sequences-ordered-field (b)), so it is in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)). The Newton sequence \( (x_n) \) is in \( \cC \), by (NS3), and is not null, since \( x_n > 1 \) for every \( n \). The sequence \( (n)_n \) is not in \( \cC \): a Cauchy sequence is bounded (@prp-cauchy-bounded-ordered-field), and for every \( M \in \nQ_{>0} \) some \( n \in \nN \) has \( n > M \) (@thm-rationals-archimedean).
 
 **The toolkit from Chapter 4, with \( F = \nQ \).** This chapter uses the following facts so often that we list them once. Each was proved in Chapter 4 for an arbitrary ordered field; here \( F = \nQ \).
 
-- Constant sequences and null sequences are in \( \sC \), and \( \sC \) is closed under \( + \), \( - \), \( \cdot \) and negatives (@thm-cauchy-algebra-ordered-field).
+- Constant sequences and null sequences are in \( \cC \), and \( \cC \) is closed under \( + \), \( - \), \( \cdot \) and negatives (@thm-cauchy-algebra-ordered-field).
 - Sums, negatives and constant multiples of null sequences are null (@thm-limit-laws-ordered-field (a), (b)).
 - A null sequence times a bounded sequence is null (@prp-null-times-bounded-ordered-field).
-- Every member of \( \sC \) is bounded (@prp-cauchy-bounded-ordered-field).
+- Every member of \( \cC \) is bounded (@prp-cauchy-bounded-ordered-field).
 - Changing finitely many terms changes no limit, and so no nullity (@prp-tail-change-ordered-field (a)).
 - A sequence squeezed, from some index on, between two sequences with the same limit has that limit too (@prp-limit-preserves-order-ordered-field (c)); in particular one squeezed between \( (0)_n \), or \( (-u_n)_n \), and a null \( (u_n)_n \) is null.
 
@@ -101,13 +101,13 @@ The Newton sequence and the truncations should name one number, yet they share n
 ::: {#def-cauchy-equivalent}
 [Equivalent Cauchy Sequences]
 
-For \( a, b \in \sC \), we write \( a \sim b \), and say that \( a \) is **equivalent** to \( b \), if the sequence \( a - b = (a_n - b_n)_n \) is null. In symbols, \( a \sim b \) means
+For \( a, b \in \cC \), we write \( a \sim b \), and say that \( a \) is **equivalent** to \( b \), if the sequence \( a - b = (a_n - b_n)_n \) is null. In symbols, \( a \sim b \) means
 \[
 \forall \varepsilon \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ \bigl( n \ge N \imp \abs{a_n - b_n} < \varepsilon \bigr) .
 \]
 :::
 
-In words: whatever rational tolerance is named, **from some index on**, the two sequences agree to within it **at the same index**. The threshold \( N \) comes after \( \varepsilon \), so it may depend on \( \varepsilon \). The comparison is always between \( a_n \) and \( b_n \) with the same \( n \); nothing is said about \( a_m \) against \( b_n \). The relation is defined only on \( \sC \): both sequences must be Cauchy before we ask whether they are equivalent.
+In words: whatever rational tolerance is named, **from some index on**, the two sequences agree to within it **at the same index**. The threshold \( N \) comes after \( \varepsilon \), so it may depend on \( \varepsilon \). The comparison is always between \( a_n \) and \( b_n \) with the same \( n \); nothing is said about \( a_m \) against \( b_n \). The relation is defined only on \( \cC \): both sequences must be Cauchy before we ask whether they are equivalent.
 
 **Examples.**
 
@@ -115,20 +115,20 @@ In words: whatever rational tolerance is named, **from some index on**, the two 
 - *A null sequence and zero.* \( (1/(n + 1))_n \sim (0)_n \): the difference is \( (1/(n + 1))_n \), null by @exm-first-sequences-ordered-field (b). No term of the first sequence is \( 0 \).
 - *The truncations and the Newton sequence.* \( (d_k) \sim (x_k) \); this is @exm-truncations-equivalent below.
 
-**Non-example by a minimal change.** Shift the null sequence of the second example up by one: \( b_n \coloneqq 1 + 1/(n + 1) \). It is still in \( \sC \) (a constant plus a null sequence, @thm-cauchy-algebra-ordered-field (a), (b)), and \( b - (1)_n = (1/(n + 1))_n \) is still null, so \( b \sim (1)_n \). But \( b \not\sim (0)_n \): the clause that fails is "for every \( \varepsilon \)". With \( \varepsilon = 1 \), every \( n \) has \( \abs{b_n - 0} = 1 + 1/(n + 1) \ge 1 \), so no threshold exists.
+**Non-example by a minimal change.** Shift the null sequence of the second example up by one: \( b_n \coloneqq 1 + 1/(n + 1) \). It is still in \( \cC \) (a constant plus a null sequence, @thm-cauchy-algebra-ordered-field (a), (b)), and \( b - (1)_n = (1/(n + 1))_n \) is still null, so \( b \sim (1)_n \). But \( b \not\sim (0)_n \): the clause that fails is "for every \( \varepsilon \)". With \( \varepsilon = 1 \), every \( n \) has \( \abs{b_n - 0} = 1 + 1/(n + 1) \ge 1 \), so no threshold exists.
 
 **Why this definition.**
 
 - *Why "null", and not "same limit".* Two sequences with a common limit in \( \nQ \) have null difference (@thm-limit-laws-ordered-field (b)). Conversely, if \( a \to L \) and \( b \to L' \) with \( a - b \) null, then \( a - b \) tends to both \( L - L' \) and \( 0 \), so \( L = L' \) (@thm-limit-unique-ordered-field). So for convergent sequences the new relation says exactly "same limit". But it is stated without mentioning any limit, so it applies equally to \( (x_k) \) and \( (d_k) \), which have none in \( \nQ \).
 - *Why not "eventually equal".* Then \( (x_k) \) and \( (d_k) \) would name different numbers, and so would \( (1/(n + 1))_n \) and \( (0)_n \). Sequences that agree ever more closely, without ever agreeing exactly, would never be identified.
-- *Why only on \( \sC \).* On all sequences of rationals the same relation would not respect products, and Section 5.2 needs it to. For instance \( (1/(n + 1))_n \) and \( (0)_n \) have null difference, but multiplying both termwise by \( (n + 1)_n \), which is not Cauchy, gives \( (1)_n \) and \( (0)_n \), whose difference is not null. Inside \( \sC \) every multiplier is bounded, and that is what saves the product.
+- *Why only on \( \cC \).* On all sequences of rationals the same relation would not respect products, and Section 5.2 needs it to. For instance \( (1/(n + 1))_n \) and \( (0)_n \) have null difference, but multiplying both termwise by \( (n + 1)_n \), which is not Cauchy, gives \( (1)_n \) and \( (0)_n \), whose difference is not null. Inside \( \cC \) every multiplier is bounded, and that is what saves the product.
 
 It must be checked that \( \sim \) really sorts sequences into groups, that is, that it is an equivalence relation in the sense of *Sets and Functions*, Section 5.2.
 
 ::: {#prp-cauchy-equivalent-relation}
 [Equivalence of Cauchy Sequences Is an Equivalence Relation]
 
-The relation \( \sim \) of @def-cauchy-equivalent is an equivalence relation on \( \sC \) (@fd2:def-equivalence-relation).
+The relation \( \sim \) of @def-cauchy-equivalent is an equivalence relation on \( \cC \) (@fd2:def-equivalence-relation).
 :::
 
 ::: {.idea}
@@ -136,7 +136,7 @@ Each of the three clauses becomes a statement about one difference sequence. Ref
 :::
 
 ::: {.proof}
-Let \( a, b, c \in \sC \).
+Let \( a, b, c \in \cC \).
 
 (Eq1) \( a - a = (0)_n \), which is null (@exm-first-sequences-ordered-field (a)). So \( a \sim a \).
 
@@ -148,12 +148,12 @@ a_n - c_n = (a_n - b_n) + (b_n - c_n) ,
 \]
 so \( a - c = (a - b) + (b - c) \), a sum of two null sequences. By the sum rule @thm-limit-laws-ordered-field (a), it is null (\( 0 + 0 = 0 \)). So \( a \sim c \).
 
-This proves that \( \sim \) is an equivalence relation on \( \sC \).
+This proves that \( \sim \) is an equivalence relation on \( \cC \).
 :::
 
 The answer to the prompt: transitivity uses the sum rule of the limit laws, @thm-limit-laws-ordered-field (a), and the triangle inequality is inside its proof, where \( \abs{(a_n - b_n) + (b_n - c_n)} \le \abs{a_n - b_n} + \abs{b_n - c_n} \) splits the tolerance into two halves. Written out directly: give \( a - b \) and \( b - c \) the tolerance \( \varepsilon/2 \) each, and take the larger threshold.
 
-By @fd2:thm-classes-partition, \( \sC \) now falls apart into disjoint classes, and two Cauchy sequences lie in the same class exactly when their difference is null. Section 5.2 takes these classes as the real numbers.
+By @fd2:thm-classes-partition, \( \cC \) now falls apart into disjoint classes, and two Cauchy sequences lie in the same class exactly when their difference is null. Section 5.2 takes these classes as the real numbers.
 
 ## The truncations and the Newton sequence
 
@@ -203,11 +203,11 @@ Here \( d_k < 2 \), since \( 0 \le d_k \) and \( d_k^2 \le 2 < 4 = 2^2 \) (@prp-
 ::: {#exm-truncations-equivalent}
 [The Truncations and the Newton Sequence Are Equivalent]
 
-Show that \( (d_k) \) is non-decreasing, that \( (d_k) \in \sC \), and that \( (d_k) \sim (x_k) \).
+Show that \( (d_k) \) is non-decreasing, that \( (d_k) \in \cC \), and that \( (d_k) \sim (x_k) \).
 :::
 
 ::: {.solution}
-*\( (d_k) \) is non-decreasing, and in \( \sC \).* The first claim is (T1), and \( (d_k) \in \sC \) by (T2). Now let \( \varepsilon \in \nQ_{>0} \). By @cor-rationals-archimedean-epsilon there is \( n_\varepsilon \in \nZ_{>0} \) with \( 1/m < \varepsilon \) for every integer \( m \ge n_\varepsilon \). Let \( N \coloneqq n_\varepsilon \), which depends on \( \varepsilon \) only. For \( j, k \ge N \), say with \( j \ge k \) (the other case is symmetric, as \( \abs{d_j - d_k} = \abs{d_k - d_j} \)), @eq-truncation-cauchy-bound gives \( \abs{d_j - d_k} < 1/(k + 1) < \varepsilon \), since \( k + 1 > N \). So \( (d_k) \in \sC \).
+*\( (d_k) \) is non-decreasing, and in \( \cC \).* The first claim is (T1), and \( (d_k) \in \cC \) by (T2). Now let \( \varepsilon \in \nQ_{>0} \). By @cor-rationals-archimedean-epsilon there is \( n_\varepsilon \in \nZ_{>0} \) with \( 1/m < \varepsilon \) for every integer \( m \ge n_\varepsilon \). Let \( N \coloneqq n_\varepsilon \), which depends on \( \varepsilon \) only. For \( j, k \ge N \), say with \( j \ge k \) (the other case is symmetric, as \( \abs{d_j - d_k} = \abs{d_k - d_j} \)), @eq-truncation-cauchy-bound gives \( \abs{d_j - d_k} < 1/(k + 1) < \varepsilon \), since \( k + 1 > N \). So \( (d_k) \in \cC \).
 
 *\( (d_k) \sim (x_k) \).* Let \( k \ge 1 \). By (NS2), \( x_k > 1 \), and \( d_k \ge 1 \) by (T1), so \( x_k + d_k > 1 + 1 > 1 + 0 = 1 \) (@prp-ordered-ring-rules (b), with \( 1 > 0 \) by (e)). Since \( \abs{x_k - d_k} \ge 0 \), @prp-ordered-field-halves (d) gives
 \[
@@ -220,7 +220,7 @@ by @prp-absolute-value-ordered-field (b) and (e) (with \( (x_k - d_k)(x_k + d_k)
 \[
 u_k \coloneqq \frac{1}{k + 1} + \frac{5}{10^k} .
 \]
-Then \( -u_k \le x_k - d_k \le u_k \) for every \( k \ge 1 \) (@prp-absolute-value-ordered-field (d)). The sequence \( (u_k) \) is null: \( (1/(k + 1)) \) is null (@exm-first-sequences-ordered-field (b)); \( (1/10^k) \) is null by the squeeze @prp-limit-preserves-order-ordered-field (c) between \( (0)_k \) and \( (1/(k + 1)) \), using @eq-ten-power-reciprocal; \( (5/10^k) \) is null by @thm-limit-laws-ordered-field (b) with \( c = 5 \); and the sum of two null sequences is null (@thm-limit-laws-ordered-field (a)). So \( (-u_k) \) is null too, by (b) with \( c = -1 \). The squeeze @prp-limit-preserves-order-ordered-field (c), with \( N_0 = 1 \), lower sequence \( (-u_k) \) and upper sequence \( (u_k) \), shows that \( (x_k - d_k) \) is null. Both sequences are in \( \sC \) (by (NS3) and (T2)), so \( (x_k) \sim (d_k) \), and \( (d_k) \sim (x_k) \) by symmetry.
+Then \( -u_k \le x_k - d_k \le u_k \) for every \( k \ge 1 \) (@prp-absolute-value-ordered-field (d)). The sequence \( (u_k) \) is null: \( (1/(k + 1)) \) is null (@exm-first-sequences-ordered-field (b)); \( (1/10^k) \) is null by the squeeze @prp-limit-preserves-order-ordered-field (c) between \( (0)_k \) and \( (1/(k + 1)) \), using @eq-ten-power-reciprocal; \( (5/10^k) \) is null by @thm-limit-laws-ordered-field (b) with \( c = 5 \); and the sum of two null sequences is null (@thm-limit-laws-ordered-field (a)). So \( (-u_k) \) is null too, by (b) with \( c = -1 \). The squeeze @prp-limit-preserves-order-ordered-field (c), with \( N_0 = 1 \), lower sequence \( (-u_k) \) and upper sequence \( (u_k) \), shows that \( (x_k - d_k) \) is null. Both sequences are in \( \cC \) (by (NS3) and (T2)), so \( (x_k) \sim (d_k) \), and \( (d_k) \sim (x_k) \) by symmetry.
 
 The bound \( \abs{x_k - d_k} \le 1/(4k) + 5/10^k \) is crude but honest: at \( k = 1 \) it gives \( \abs{x_1 - d_1} \le 1/4 + 5/10 = 3/4 \), while in fact \( x_1 - d_1 = 3/2 - 7/5 = 1/10 \).
 :::
@@ -235,15 +235,15 @@ A class will contain far more than the two sequences of the hook. The next examp
 [Finite Changes and Shifts]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( a \in \sC \), let \( b \colon \nN \to \nQ \), and suppose there is \( N_0 \in \nN \) with \( a_n = b_n \) for every \( n \ge N_0 \). Show that \( b \in \sC \) and \( a \sim b \).
-2. Let \( a \in \sC \), and let \( s \coloneqq (a_{n+1})_{n \in \nN} \) be the shifted sequence. Show that \( s \in \sC \) and \( s \sim a \).
+1. Let \( a \in \cC \), let \( b \colon \nN \to \nQ \), and suppose there is \( N_0 \in \nN \) with \( a_n = b_n \) for every \( n \ge N_0 \). Show that \( b \in \cC \) and \( a \sim b \).
+2. Let \( a \in \cC \), and let \( s \coloneqq (a_{n+1})_{n \in \nN} \) be the shifted sequence. Show that \( s \in \cC \) and \( s \sim a \).
 :::
 :::
 
 ::: {.solution}
-(a) \( b \in \sC \) by the tail-change remark after @def-cauchy-sequence-ordered-field (Section 4.5). For \( n \ge N_0 \), \( a_n - b_n = 0 \). So \( a - b \) agrees with the null sequence \( (0)_n \) from \( N_0 \) on, and is null by @prp-tail-change-ordered-field (a). Hence \( a \sim b \).
+(a) \( b \in \cC \) by the tail-change remark after @def-cauchy-sequence-ordered-field (Section 4.5). For \( n \ge N_0 \), \( a_n - b_n = 0 \). So \( a - b \) agrees with the null sequence \( (0)_n \) from \( N_0 \) on, and is null by @prp-tail-change-ordered-field (a). Hence \( a \sim b \).
 
-(b) Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold for \( a \) with tolerance \( \varepsilon \) (@def-rational-cauchy-sequences). For \( m, n \ge N \), also \( m + 1, n + 1 \ge N \), so \( \abs{s_m - s_n} = \abs{a_{m+1} - a_{n+1}} < \varepsilon \): \( s \in \sC \), with the same thresholds. For \( n \ge N \), apply the Cauchy condition to the pair \( (n + 1, n) \), both indices \( \ge N \):
+(b) Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold for \( a \) with tolerance \( \varepsilon \) (@def-rational-cauchy-sequences). For \( m, n \ge N \), also \( m + 1, n + 1 \ge N \), so \( \abs{s_m - s_n} = \abs{a_{m+1} - a_{n+1}} < \varepsilon \): \( s \in \cC \), with the same thresholds. For \( n \ge N \), apply the Cauchy condition to the pair \( (n + 1, n) \), both indices \( \ge N \):
 \[
 \abs{s_n - a_n} = \abs{a_{n+1} - a_n} < \varepsilon .
 \]
@@ -257,17 +257,17 @@ By (a), a representative of a class may begin with **any** finite list of ration
 :::
 
 ::: {.check}
-Let \( a \coloneqq (1, 0, 1, 0, \dots) \), with \( a_n = 1 \) for even \( n \) and \( a_n = 0 \) for odd \( n \); and let \( b \coloneqq (1, 0, 1/2, 0, 1/3, 0, \dots) \), with \( b_{2k} = 1/(k + 1) \) and \( b_{2k+1} = 0 \). Which of them lies in \( \sC \)? For the one that does, find a constant sequence equivalent to it.
+Let \( a \coloneqq (1, 0, 1, 0, \dots) \), with \( a_n = 1 \) for even \( n \) and \( a_n = 0 \) for odd \( n \); and let \( b \coloneqq (1, 0, 1/2, 0, 1/3, 0, \dots) \), with \( b_{2k} = 1/(k + 1) \) and \( b_{2k+1} = 0 \). Which of them lies in \( \cC \)? For the one that does, find a constant sequence equivalent to it.
 :::
 
 ::: {.solution}
-\( a \notin \sC \). The negation of the Cauchy condition (moving \( \neg \) inward as in @fd1:prp-bounded-quantifier-negation) reads
+\( a \notin \cC \). The negation of the Cauchy condition (moving \( \neg \) inward as in @fd1:prp-bounded-quantifier-negation) reads
 \[
 \exists \varepsilon \in \nQ_{>0} \ \ \forall N \in \nN \ \ \exists m, n \ge N \ \ \abs{a_m - a_n} \ge \varepsilon ,
 \]
 and it holds with \( \varepsilon = 1/2 \): for any \( N \), the indices \( m = N \) and \( n = N + 1 \) have one even and one odd (@prp-omega-powers-parity (d)), so \( \abs{a_m - a_n} = 1 \ge 1/2 \).
 
-\( b \in \sC \), and \( b \sim (0)_n \). Indeed \( b \) is null: given \( \varepsilon \in \nQ_{>0} \), @cor-rationals-archimedean-epsilon gives \( K \in \nZ_{>0} \) with \( 1/m < \varepsilon \) for every integer \( m \ge K \). For \( n \ge 2K \), \( n \) is odd or of the form \( 2k \) (@prp-omega-powers-parity (d)), and in the second case \( k \ge K \). So either \( n \) is odd and \( b_n = 0 < \varepsilon \), or \( n = 2k \) with \( k \ge K \) and \( b_n = 1/(k + 1) < \varepsilon \). So \( b \) is null, hence in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)), and \( b - (0)_n = b \) is null. The pattern "a non-zero term every other index" is the same in \( a \) and \( b \); what differs is whether those terms die out.
+\( b \in \cC \), and \( b \sim (0)_n \). Indeed \( b \) is null: given \( \varepsilon \in \nQ_{>0} \), @cor-rationals-archimedean-epsilon gives \( K \in \nZ_{>0} \) with \( 1/m < \varepsilon \) for every integer \( m \ge K \). For \( n \ge 2K \), \( n \) is odd or of the form \( 2k \) (@prp-omega-powers-parity (d)), and in the second case \( k \ge K \). So either \( n \) is odd and \( b_n = 0 < \varepsilon \), or \( n = 2k \) with \( k \ge K \) and \( b_n = 1/(k + 1) < \varepsilon \). So \( b \) is null, hence in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)), and \( b - (0)_n = b \) is null. The pattern "a non-zero term every other index" is the same in \( a \) and \( b \); what differs is whether those terms die out.
 :::
 
 The relation is in place, and it is an equivalence relation. The next section takes its classes as the real numbers and gives them an arithmetic.
@@ -280,8 +280,8 @@ The relation is in place, and it is an equivalence relation. The next section ta
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. For each sequence of rationals, decide whether it lies in \( \sC \) and whether it is null, with a one-line reason: \( ((-1)^n/(n + 1))_n \); \( (n)_n \); \( (1 + 1/(n + 1))_n \); \( (d_k)_k \); \( ((-1)^n)_n \).
-2. Write "\( a \not\sim b \)", for \( a, b \in \sC \), in symbols, with no \( \neg \) in front of a quantifier.
+1. For each sequence of rationals, decide whether it lies in \( \cC \) and whether it is null, with a one-line reason: \( ((-1)^n/(n + 1))_n \); \( (n)_n \); \( (1 + 1/(n + 1))_n \); \( (d_k)_k \); \( ((-1)^n)_n \).
+2. Write "\( a \not\sim b \)", for \( a, b \in \cC \), in symbols, with no \( \neg \) in front of a quantifier.
 3. True or false: if \( a \sim b \), then \( a_n = b_n \) for at least one \( n \). Give a reason.
 :::
 :::
@@ -289,10 +289,10 @@ The relation is in place, and it is an equivalence relation. The next section ta
 ::: {.solution}
 (a)
 
-- \( ((-1)^n/(n + 1)) \): in \( \sC \) and null. Its absolute value is \( 1/(n + 1) \) (@prp-absolute-value-ordered-field (b), \( \abs{(-1)^n} = 1 \)), which is below any \( \varepsilon \in \nQ_{>0} \) from some index on (@exm-first-sequences-ordered-field (b)); null sequences are in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)).
+- \( ((-1)^n/(n + 1)) \): in \( \cC \) and null. Its absolute value is \( 1/(n + 1) \) (@prp-absolute-value-ordered-field (b), \( \abs{(-1)^n} = 1 \)), which is below any \( \varepsilon \in \nQ_{>0} \) from some index on (@exm-first-sequences-ordered-field (b)); null sequences are in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)).
 - \( (n) \): neither. It is not bounded (@thm-rationals-archimedean), so it is not Cauchy (@prp-cauchy-bounded-ordered-field), and not null (a null sequence is convergent, hence bounded, @prp-convergent-bounded-ordered-field).
-- \( (1 + 1/(n + 1)) \): in \( \sC \), not null. It converges to \( 1 \) (@thm-limit-laws-ordered-field (a)), so it is Cauchy (@prp-convergent-cauchy-ordered-field), and its limit is not \( 0 \) (@thm-limit-unique-ordered-field).
-- \( (d_k) \): in \( \sC \) (@exm-truncations-equivalent), not null: \( d_k \ge 1 \) for every \( k \), so the tolerance \( \varepsilon = 1 \) has no threshold.
+- \( (1 + 1/(n + 1)) \): in \( \cC \), not null. It converges to \( 1 \) (@thm-limit-laws-ordered-field (a)), so it is Cauchy (@prp-convergent-cauchy-ordered-field), and its limit is not \( 0 \) (@thm-limit-unique-ordered-field).
+- \( (d_k) \): in \( \cC \) (@exm-truncations-equivalent), not null: \( d_k \ge 1 \) for every \( k \), so the tolerance \( \varepsilon = 1 \) has no threshold.
 - \( ((-1)^n) \): neither. Consecutive terms differ by \( 2 \), so \( \varepsilon = 1 \) has no Cauchy threshold; and it is not null, since every term has absolute value \( 1 \).
 
 (b) By @fd1:prp-bounded-quantifier-negation and @fd1:prp-negated-implication, reading \( \neg(x < \varepsilon) \) as \( x \ge \varepsilon \):
@@ -316,7 +316,7 @@ One rational tolerance is beaten at indices beyond every threshold.
 :::
 
 ::: {.solution}
-(a) Both sequences are null: the first by @exm-first-sequences-ordered-field (b); the second is the first shifted by one, \( (a_{n+1})_n \) with \( a_n = 1/(n + 1) \), so it is null by @prp-tail-change-ordered-field (b). Null sequences lie in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)), and a null sequence \( a \) satisfies \( a \sim (0)_n \), since \( a - (0)_n = a \). By symmetry and transitivity (@prp-cauchy-equivalent-relation), \( (1/(n + 1)) \sim (0)_n \sim (1/(n + 2)) \) gives \( (1/(n + 1)) \sim (1/(n + 2)) \).
+(a) Both sequences are null: the first by @exm-first-sequences-ordered-field (b); the second is the first shifted by one, \( (a_{n+1})_n \) with \( a_n = 1/(n + 1) \), so it is null by @prp-tail-change-ordered-field (b). Null sequences lie in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)), and a null sequence \( a \) satisfies \( a \sim (0)_n \), since \( a - (0)_n = a \). By symmetry and transitivity (@prp-cauchy-equivalent-relation), \( (1/(n + 1)) \sim (0)_n \sim (1/(n + 2)) \) gives \( (1/(n + 1)) \sim (1/(n + 2)) \).
 
 (b) Only \( c = 3 \). The difference \( (3 + 1/(n + 1)) - (c)_n = (3 - c) + 1/(n + 1) \) converges to \( 3 - c \), by the sum rule (@thm-limit-laws-ordered-field (a)) with the constant \( 3 - c \) and the null \( (1/(n + 1)) \). By uniqueness of limits (@thm-limit-unique-ordered-field) it is null if and only if \( 3 - c = 0 \). Hence \( (3 + 1/(n + 1)) \sim (c)_n \) exactly when \( c = 3 \); this is consistent with the degenerate example after @def-cauchy-equivalent, since two constants equivalent to one sequence are equivalent to each other, hence equal.
 :::
@@ -325,19 +325,19 @@ One rational tolerance is beaten at indices beyond every threshold.
 [B2: Null differences preserve Cauchy]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( a \in \sC \), and let \( b \colon \nN \to \nQ \) be a sequence such that \( a - b \) is null. Prove that \( b \in \sC \) and \( b \sim a \).
-2. Hence show that \( (2/x_n)_n \in \sC \) and \( (2/x_n)_n \sim (x_n)_n \), where \( (x_n) \) is the Newton sequence.
+1. Let \( a \in \cC \), and let \( b \colon \nN \to \nQ \) be a sequence such that \( a - b \) is null. Prove that \( b \in \cC \) and \( b \sim a \).
+2. Hence show that \( (2/x_n)_n \in \cC \) and \( (2/x_n)_n \sim (x_n)_n \), where \( (x_n) \) is the Newton sequence.
 :::
 :::
 
 ::: {.solution}
-(a) For every \( n \), \( b_n = a_n - (a_n - b_n) \), so \( b = a - (a - b) \). Here \( a \in \sC \), and \( a - b \) is null, hence in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)); the difference of two members of \( \sC \) is in \( \sC \) (@thm-cauchy-algebra-ordered-field (b)). So \( b \in \sC \). Then \( a \sim b \) by definition, and \( b \sim a \) by symmetry.
+(a) For every \( n \), \( b_n = a_n - (a_n - b_n) \), so \( b = a - (a - b) \). Here \( a \in \cC \), and \( a - b \) is null, hence in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)); the difference of two members of \( \cC \) is in \( \cC \) (@thm-cauchy-algebra-ordered-field (b)). So \( b \in \cC \). Then \( a \sim b \) by definition, and \( b \sim a \) by symmetry.
 
 (b) By (NS1), \( x_n > 0 \), so \( 2/x_n \) is defined. For every \( n \),
 \[
 x_n - \frac{2}{x_n} = \frac{x_n^2 - 2}{x_n} = \frac{e_n}{x_n} .
 \]
-By (NS1) and (NS2), \( e_n > 0 \) and \( x_n > 1 \), so \( 0 < 1/x_n < 1 \) (@prp-reciprocal-order) and \( 0 < e_n/x_n < e_n \) (@prp-ordered-ring-rules (c)). For \( n \ge 1 \), \( e_n \le 1/(4n) \le 1/(n + 1) \). So \( 0 \le x_n - 2/x_n \le 1/(n + 1) \) for every \( n \ge 1 \), and the squeeze @prp-limit-preserves-order-ordered-field (c), with \( N_0 = 1 \) and the null sequence \( (1/(n + 1)) \) (@exm-first-sequences-ordered-field (b)), shows that \( (x_n - 2/x_n) \) is null. Part (a), with \( a = (x_n) \in \sC \) (NS3) and \( b = (2/x_n) \), gives the claim. The terms \( 2/x_n \) satisfy \( (2/x_n)^2 = 4/x_n^2 < 2 \), so this sequence approaches the hole from below, as the truncations do.
+By (NS1) and (NS2), \( e_n > 0 \) and \( x_n > 1 \), so \( 0 < 1/x_n < 1 \) (@prp-reciprocal-order) and \( 0 < e_n/x_n < e_n \) (@prp-ordered-ring-rules (c)). For \( n \ge 1 \), \( e_n \le 1/(4n) \le 1/(n + 1) \). So \( 0 \le x_n - 2/x_n \le 1/(n + 1) \) for every \( n \ge 1 \), and the squeeze @prp-limit-preserves-order-ordered-field (c), with \( N_0 = 1 \) and the null sequence \( (1/(n + 1)) \) (@exm-first-sequences-ordered-field (b)), shows that \( (x_n - 2/x_n) \) is null. Part (a), with \( a = (x_n) \in \cC \) (NS3) and \( b = (2/x_n) \), gives the claim. The terms \( 2/x_n \) satisfy \( (2/x_n)^2 = 4/x_n^2 < 2 \), so this sequence approaches the hole from below, as the truncations do.
 :::
 
 ::: {#exr-cauchy-sequences-of-rationals-b3}
@@ -347,7 +347,7 @@ Show that \( (x_{2n})_n \sim (x_n)_n \) for the Newton sequence. *Hint: imitate 
 :::
 
 ::: {.solution}
-First, \( (x_{2n})_n \in \sC \). Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold for \( (x_n) \) with tolerance \( \varepsilon \) (NS3). For \( m, n \ge N \), also \( 2m \ge m \ge N \) and \( 2n \ge N \), so \( \abs{x_{2m} - x_{2n}} < \varepsilon \).
+First, \( (x_{2n})_n \in \cC \). Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold for \( (x_n) \) with tolerance \( \varepsilon \) (NS3). For \( m, n \ge N \), also \( 2m \ge m \ge N \) and \( 2n \ge N \), so \( \abs{x_{2m} - x_{2n}} < \varepsilon \).
 
 Second, the difference is null. For \( n \ge N \), the two indices \( 2n \) and \( n \) are both \( \ge N \), so \( \abs{x_{2n} - x_n} < \varepsilon \). So \( (x_{2n} - x_n)_n \) is null, with the same thresholds as \( (x_n) \), and \( (x_{2n}) \sim (x_n) \).
 
@@ -359,11 +359,11 @@ The Cauchy condition was used with two indices that are far apart (\( 2n \) and 
 ::: {#exr-cauchy-sequences-of-rationals-c1}
 [C1: Subsequences]
 
-Let \( a \in \sC \), and let \( k \mapsto n_k \) be a function \( \nN \to \nN \) with \( n_k < n_{k+1} \) for every \( k \in \nN \) (for instance \( n_k = 2k \), or any sequence of indices defined by @fd2:thm-recursion with this property).
+Let \( a \in \cC \), and let \( k \mapsto n_k \) be a function \( \nN \to \nN \) with \( n_k < n_{k+1} \) for every \( k \in \nN \) (for instance \( n_k = 2k \), or any sequence of indices defined by @fd2:thm-recursion with this property).
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove that \( n_k \ge k \) for every \( k \), that \( (a_{n_k})_{k \in \nN} \in \sC \), and that \( (a_{n_k})_k \sim a \).
-2. Deduce: if \( a, b \in \sC \) and \( a_{n_k} = b_{n_k} \) for every \( k \), then \( a \sim b \). Compare with the warning after @exm-finite-change-equivalent: why does this not say that sequences which are "close at the start" are equivalent?
+1. Prove that \( n_k \ge k \) for every \( k \), that \( (a_{n_k})_{k \in \nN} \in \cC \), and that \( (a_{n_k})_k \sim a \).
+2. Deduce: if \( a, b \in \cC \) and \( a_{n_k} = b_{n_k} \) for every \( k \), then \( a \sim b \). Compare with the warning after @exm-finite-change-equivalent: why does this not say that sequences which are "close at the start" are equivalent?
 :::
 :::
 
@@ -382,7 +382,7 @@ For (a), prove \( n_k \ge k \) by @fd1:ax-induction on \( k \); the step uses \(
 ::: {.solution}
 (a) *\( n_k \ge k \).* By @fd1:ax-induction on \( k \), base \( P(0) \): \( n_0 \ge 0 \) (@thm-omega-order (d)). Step: if \( n_k \ge k \), then \( n_{k+1} > n_k \ge k \), so \( k < n_{k+1} \); by @thm-omega-order (b), \( n_{k+1} < k + 1 \) would give \( n_{k+1} \le k \), so by trichotomy \( n_{k+1} \ge k + 1 \).
 
-*In \( \sC \).* Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold for \( a \) with tolerance \( \varepsilon \). For \( j, k \ge N \), \( n_j \ge j \ge N \) and \( n_k \ge k \ge N \), so \( \abs{a_{n_j} - a_{n_k}} < \varepsilon \).
+*In \( \cC \).* Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold for \( a \) with tolerance \( \varepsilon \). For \( j, k \ge N \), \( n_j \ge j \ge N \) and \( n_k \ge k \ge N \), so \( \abs{a_{n_j} - a_{n_k}} < \varepsilon \).
 
 *Equivalent to \( a \).* For \( k \ge N \), both \( n_k \ge N \) and \( k \ge N \), so \( \abs{a_{n_k} - a_k} < \varepsilon \). So \( (a_{n_k} - a_k)_k \) is null, with the same thresholds, and \( (a_{n_k})_k \sim a \).
 
@@ -393,7 +393,7 @@ The hypothesis of (b) is that the sequences agree at **infinitely many** indices
 **Marking scheme.** (10 points)
 
 - 2: proves \( n_k \ge k \) for every \( k \), justifying the passage from \( n_{k+1} > n_k \ge k \) to the next whole number.
-- 3: shows \( (a_{n_k}) \in \sC \), with one threshold that serves all \( j, k \ge N \) and with \( n_j, n_k \ge N \) justified from \( n_k \ge k \).
+- 3: shows \( (a_{n_k}) \in \cC \), with one threshold that serves all \( j, k \ge N \) and with \( n_j, n_k \ge N \) justified from \( n_k \ge k \).
 - 3: shows \( (a_{n_k} - a_k)_k \) is null by applying the Cauchy condition to the pair \( (n_k, k) \).
 - 2: deduces (b) by symmetry and transitivity of \( \sim \).
 

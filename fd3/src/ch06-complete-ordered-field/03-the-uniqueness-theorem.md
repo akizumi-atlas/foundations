@@ -502,7 +502,7 @@ Let \( q_n \coloneqq (n + 1)/(n + 2) \in \nQ \).
 :::
 
 ::: {.solution}
-(a) \( q_n \to 1 \) in \( \nQ \) (@exm-first-sequences-ordered-field (c)); a convergent sequence is Cauchy (@prp-convergent-cauchy-ordered-field), so \( (q_n) \in \sC \) (@def-rational-cauchy-sequences). Since \( \abs{(q_n - 1) - 0} = \abs{q_n - 1} \), the statement \( q_n \to 1 \) says exactly that \( (q_n - 1)_n \) is null. So \( (q_n) \sim (1)_n \) (@def-cauchy-equivalent), and \( [(q_n)] = [(1)_n] = 1 \) (@def-rational-embedding).
+(a) \( q_n \to 1 \) in \( \nQ \) (@exm-first-sequences-ordered-field (c)); a convergent sequence is Cauchy (@prp-convergent-cauchy-ordered-field), so \( (q_n) \in \cC \) (@def-rational-cauchy-sequences). Since \( \abs{(q_n - 1) - 0} = \abs{q_n - 1} \), the statement \( q_n \to 1 \) says exactly that \( (q_n - 1)_n \) is null. So \( (q_n) \sim (1)_n \) (@def-cauchy-equivalent), and \( [(q_n)] = [(1)_n] = 1 \) (@def-rational-embedding).
 
 (b) @lem-termwise-order gives \( [(q_n)] \le [(1)_n] = 1 \). A strict inequality is impossible, since (a) gives equality: strict termwise inequalities survive to classes only as \( \le \), as they survive to limits (@prp-limit-preserves-order-ordered-field).
 :::

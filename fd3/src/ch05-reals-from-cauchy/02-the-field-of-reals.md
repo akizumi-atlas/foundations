@@ -13,12 +13,12 @@ The Newton sequence and the decimal truncations are different sequences that aim
 
 The set of **real numbers** is the quotient set (@fd2:def-quotient-set)
 \[
-\nR \coloneqq \sC/{\sim}
+\nR \coloneqq \cC/{\sim}
 \]
-of the set \( \sC \) of Cauchy sequences of rationals (@def-rational-cauchy-sequences) by the relation \( \sim \) of @def-cauchy-equivalent. Its elements are the classes \( [a] = \{ b \in \sC : b \sim a \} \) for \( a \in \sC \) (@fd2:def-equivalence-class), and any \( b \in [a] \) is a **representative** of \( [a] \).
+of the set \( \cC \) of Cauchy sequences of rationals (@def-rational-cauchy-sequences) by the relation \( \sim \) of @def-cauchy-equivalent. Its elements are the classes \( [a] = \{ b \in \cC : b \sim a \} \) for \( a \in \cC \) (@fd2:def-equivalence-class), and any \( b \in [a] \) is a **representative** of \( [a] \).
 :::
 
-In words: a real number is a set of Cauchy sequences of rationals, namely all those equivalent to one of them. By @fd2:thm-classes-partition (b), for all \( a, b \in \sC \),
+In words: a real number is a set of Cauchy sequences of rationals, namely all those equivalent to one of them. By @fd2:thm-classes-partition (b), for all \( a, b \in \cC \),
 \[
 [a] = [b] \eqv a \sim b \eqv a - b \text{ is null} .
 \]
@@ -27,8 +27,8 @@ This is the only tool we have, so far, for deciding when two real numbers are eq
 **Examples.**
 
 - *The Newton class.* By @exm-truncations-equivalent, \( [(x_n)_n] = [(d_k)_k] \): one real number, with two quite different representatives. By @exm-finite-change-equivalent (b), \( (x_{n+1})_n \) is a third.
-- *The class of a constant.* For \( q \in \nQ \), the class \( [(q)_n] \) contains \( (q)_n \), and also \( (q + 1/(n + 1))_n \), which lies in \( \sC \) by @thm-cauchy-algebra-ordered-field (a), (b) and is equivalent to \( (q)_n \), since the difference \( (1/(n + 1))_n \) is null (@exm-first-sequences-ordered-field (b)). Different constants give different classes, because constant sequences are equivalent only when they are equal (the degenerate example after @def-cauchy-equivalent). Section 5.4 uses these classes to place a copy of \( \nQ \) inside \( \nR \).
-- *Zero.* \( [(0)_n] \) is the set of all null sequences in \( \sC \): \( b \sim (0)_n \) means that \( b - (0)_n = b \) is null. Every null sequence lies in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)). So \( (1/(n + 1))_n \) (@exm-first-sequences-ordered-field (b)), \( ((-1)^n/(n + 1))_n \) (null times bounded, as \( \abs{(-1)^n} = 1 \); @prp-null-times-bounded-ordered-field) and every sequence that is eventually \( 0 \) (null by @prp-tail-change-ordered-field (a)) are representatives of it.
+- *The class of a constant.* For \( q \in \nQ \), the class \( [(q)_n] \) contains \( (q)_n \), and also \( (q + 1/(n + 1))_n \), which lies in \( \cC \) by @thm-cauchy-algebra-ordered-field (a), (b) and is equivalent to \( (q)_n \), since the difference \( (1/(n + 1))_n \) is null (@exm-first-sequences-ordered-field (b)). Different constants give different classes, because constant sequences are equivalent only when they are equal (the degenerate example after @def-cauchy-equivalent). Section 5.4 uses these classes to place a copy of \( \nQ \) inside \( \nR \).
+- *Zero.* \( [(0)_n] \) is the set of all null sequences in \( \cC \): \( b \sim (0)_n \) means that \( b - (0)_n = b \) is null. Every null sequence lies in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)). So \( (1/(n + 1))_n \) (@exm-first-sequences-ordered-field (b)), \( ((-1)^n/(n + 1))_n \) (null times bounded, as \( \abs{(-1)^n} = 1 \); @prp-null-times-bounded-ordered-field) and every sequence that is eventually \( 0 \) (null by @prp-tail-change-ordered-field (a)) are representatives of it.
 
 **What has been done, and what has not.** The symbol \( \nR \) now names one definite set, and every fact about it must be proved from the definition. At this moment \( \nR \) has no addition, no multiplication and no order, and it does not contain \( \nQ \): the rational number \( 2 \) is not a class of sequences. This section builds the arithmetic.
 
@@ -39,14 +39,14 @@ To add two real numbers, add representatives term by term; likewise for products
 ::: {#def-reals-operations}
 [Sum, Product and Negative of Real Numbers]
 
-For \( a, b \in \sC \), let
+For \( a, b \in \cC \), let
 \[
 [a] + [b] \coloneqq [a + b] , \qquad [a] \, [b] \coloneqq [ab] , \qquad -[a] \coloneqq [-a] ,
 \]
 where \( a + b \), \( ab \) and \( -a \) are the termwise sum, product and negative. Let \( 0_{\nR} \coloneqq [(0)_n] \) and \( 1_{\nR} \coloneqq [(1)_n] \).
 :::
 
-The right-hand sides are classes of members of \( \sC \), because \( \sC \) is closed under termwise sums, products and negatives and contains the constants (@thm-cauchy-algebra-ordered-field). That makes the right-hand sides **meaningful**. It does not yet make the definition **legitimate**. Each formula takes a class and reads off a representative; if two representatives of the same class gave different answers, the "operation" would assign two values to one input, and so would not be a function (@fd2:def-function).
+The right-hand sides are classes of members of \( \cC \), because \( \cC \) is closed under termwise sums, products and negatives and contains the constants (@thm-cauchy-algebra-ordered-field). That makes the right-hand sides **meaningful**. It does not yet make the definition **legitimate**. Each formula takes a class and reads off a representative; if two representatives of the same class gave different answers, the "operation" would assign two values to one input, and so would not be a function (@fd2:def-function).
 
 This danger is real, and it has been met before. In *Sets and Functions*, Section 5.2, the arithmetic of the integers modulo \( n \) was defined by the same kind of formula and survived the check (@fd2:prp-congruence-arithmetic), while the rule \( [a]_6 \mapsto [a]_4 \) failed it (@fd2:exm-ill-defined-class-map). Chapters 2 and 3 made the same check for the integers and the rationals, through the lemma @thm-well-defined-on-classes, which says that a rule on classes is a function as soon as equivalent inputs give equivalent outputs. Here the check is the same, and only the computation behind it is new.
 
@@ -57,7 +57,7 @@ For sums this is a one-line computation. For products it is not, and the next th
 ::: {#thm-reals-operations-well-defined}
 [The Operations on Real Numbers Are Well Defined]
 
-Let \( a, a', b, b' \in \sC \) with \( a \sim a' \) and \( b \sim b' \). Then
+Let \( a, a', b, b' \in \cC \) with \( a \sim a' \) and \( b \sim b' \). Then
 \[
 a + b \sim a' + b' , \qquad ab \sim a'b' , \qquad -a \sim -a' .
 \]
@@ -73,7 +73,7 @@ Each summand is a null sequence times another sequence. A null sequence times an
 :::
 
 ::: {.proof}
-Let \( a, a', b, b' \in \sC \) with \( a \sim a' \) and \( b \sim b' \); so \( a - a' \) and \( b - b' \) are null (@def-cauchy-equivalent).
+Let \( a, a', b, b' \in \cC \) with \( a \sim a' \) and \( b \sim b' \); so \( a - a' \) and \( b - b' \) are null (@def-cauchy-equivalent).
 
 *Sum.* For every \( n \), \( (a_n + b_n) - (a'_n + b'_n) = (a_n - a'_n) + (b_n - b'_n) \), by the field axioms of \( \nQ \). So \( (a + b) - (a' + b') \) is the sum of two null sequences, which is null by @thm-limit-laws-ordered-field (a). Hence \( a + b \sim a' + b' \).
 
@@ -83,12 +83,12 @@ Let \( a, a', b, b' \in \sC \) with \( a \sim a' \) and \( b \sim b' \); so \( a
 \[
 a_n b_n - a'_n b'_n = a_n (b_n - b'_n) + (a_n - a'_n) \, b'_n .
 \]{#eq-reals-product-split}
-The sequence \( a \) is in \( \sC \), so it is bounded (@prp-cauchy-bounded-ordered-field): there is \( M \in \nQ_{>0} \) with \( \abs{a_n} \le M \) for every \( n \). Since \( b - b' \) is null, the sequence \( \bigl( (b_n - b'_n) \, a_n \bigr)_n \) is null by @prp-null-times-bounded-ordered-field, and it is the first summand of @eq-reals-product-split, by commutativity in \( \nQ \). Likewise \( b' \in \sC \) is bounded, by some \( M' \in \nQ_{>0} \) (@prp-cauchy-bounded-ordered-field), and \( a - a' \) is null, so the second summand \( \bigl( (a_n - a'_n) \, b'_n \bigr)_n \) is null (@prp-null-times-bounded-ordered-field). By the sum rule (@thm-limit-laws-ordered-field (a)), \( ab - a'b' \) is null. Hence \( ab \sim a'b' \).
+The sequence \( a \) is in \( \cC \), so it is bounded (@prp-cauchy-bounded-ordered-field): there is \( M \in \nQ_{>0} \) with \( \abs{a_n} \le M \) for every \( n \). Since \( b - b' \) is null, the sequence \( \bigl( (b_n - b'_n) \, a_n \bigr)_n \) is null by @prp-null-times-bounded-ordered-field, and it is the first summand of @eq-reals-product-split, by commutativity in \( \nQ \). Likewise \( b' \in \cC \) is bounded, by some \( M' \in \nQ_{>0} \) (@prp-cauchy-bounded-ordered-field), and \( a - a' \) is null, so the second summand \( \bigl( (a_n - a'_n) \, b'_n \bigr)_n \) is null (@prp-null-times-bounded-ordered-field). By the sum rule (@thm-limit-laws-ordered-field (a)), \( ab - a'b' \) is null. Hence \( ab \sim a'b' \).
 
-*Functions.* The maps \( (a, b) \mapsto a + b \) and \( (a, b) \mapsto ab \) are functions \( \sC \times \sC \to \sC \), and \( a \mapsto -a \) is a function \( \sC \to \sC \) (@thm-cauchy-algebra-ordered-field). Taking \( b' = b \) above (\( b \sim b \) by reflexivity) shows that each binary map respects \( \sim \) in its first argument; taking \( a' = a \) shows the same for the second. These are the hypotheses of @thm-well-defined-on-classes (b), and \( -a \sim -a' \) is the hypothesis of @thm-well-defined-on-classes (a). So the three rules define functions \( \nR \times \nR \to \nR \), \( \nR \times \nR \to \nR \) and \( \nR \to \nR \), as claimed.
+*Functions.* The maps \( (a, b) \mapsto a + b \) and \( (a, b) \mapsto ab \) are functions \( \cC \times \cC \to \cC \), and \( a \mapsto -a \) is a function \( \cC \to \cC \) (@thm-cauchy-algebra-ordered-field). Taking \( b' = b \) above (\( b \sim b \) by reflexivity) shows that each binary map respects \( \sim \) in its first argument; taking \( a' = a \) shows the same for the second. These are the hypotheses of @thm-well-defined-on-classes (b), and \( -a \sim -a' \) is the hypothesis of @thm-well-defined-on-classes (a). So the three rules define functions \( \nR \times \nR \to \nR \), \( \nR \times \nR \to \nR \) and \( \nR \to \nR \), as claimed.
 :::
 
-The proof used two different bounds: one for \( a \), which multiplies \( b_n - b'_n \), and one for \( b' \), which multiplies \( a_n - a'_n \). A bound for \( b \) would be of no use, since \( b \) appears nowhere in @eq-reals-product-split as a multiplier. Every Cauchy sequence is bounded, so both bounds exist; this is where the restriction of \( \sim \) to \( \sC \) pays (compare the "Why only on \( \sC \)" paragraph of Section 5.1).
+The proof used two different bounds: one for \( a \), which multiplies \( b_n - b'_n \), and one for \( b' \), which multiplies \( a_n - a'_n \). A bound for \( b \) would be of no use, since \( b \) appears nowhere in @eq-reals-product-split as a multiplier. Every Cauchy sequence is bounded, so both bounds exist; this is where the restriction of \( \sim \) to \( \cC \) pays (compare the "Why only on \( \cC \)" paragraph of Section 5.1).
 
 So \( \nR \) has a sum, a product and a negative. For example, \( [(x_n)] + [(1)_n] = [(x_n + 1)_n] \), and the answer does not change if \( (x_n) \) is replaced by \( (d_k) \): the theorem says \( (x_n + 1) \sim (d_n + 1) \).
 
@@ -108,26 +108,26 @@ Two moves. A law for termwise operations is an equation between functions on \( 
 
 ::: {.proof}
 ::: {.claim}
-\( \sC \), with the termwise operations, is a commutative ring with zero \( (0)_n \), one \( (1)_n \), and \( -a \) the additive inverse of \( a \).
+\( \cC \), with the termwise operations, is a commutative ring with zero \( (0)_n \), one \( (1)_n \), and \( -a \) the additive inverse of \( a \).
 :::
 
 ::: {.proof}
-By @thm-cauchy-algebra-ordered-field, the termwise sum and product of two members of \( \sC \), the termwise negative of a member, and the constants \( (0)_n \), \( (1)_n \) lie in \( \sC \); so \( + \) and \( \cdot \) are functions \( \sC \times \sC \to \sC \). With the witnesses \( (0)_n \), \( -a \) and \( (1)_n \) for (F3), (F4) and (F7), each of (F1)–(F7) and (F9) asserts an equality of sequences, that is, of functions \( \nN \to \nQ \), so it holds if and only if it holds at every index \( n \) (@fd2:prp-function-equality). At the index \( n \) it is the same clause in \( \nQ \), with \( a_n, b_n, c_n \) in place of \( a, b, c \), and \( \nQ \) is a field (@thm-rationals-ordered-field). For example, (F9) at \( n \) reads \( a_n (b_n + c_n) = a_n b_n + a_n c_n \), and (F4) reads \( a_n + (-a_n) = 0 \).
+By @thm-cauchy-algebra-ordered-field, the termwise sum and product of two members of \( \cC \), the termwise negative of a member, and the constants \( (0)_n \), \( (1)_n \) lie in \( \cC \); so \( + \) and \( \cdot \) are functions \( \cC \times \cC \to \cC \). With the witnesses \( (0)_n \), \( -a \) and \( (1)_n \) for (F3), (F4) and (F7), each of (F1)–(F7) and (F9) asserts an equality of sequences, that is, of functions \( \nN \to \nQ \), so it holds if and only if it holds at every index \( n \) (@fd2:prp-function-equality). At the index \( n \) it is the same clause in \( \nQ \), with \( a_n, b_n, c_n \) in place of \( a, b, c \), and \( \nQ \) is a field (@thm-rationals-ordered-field). For example, (F9) at \( n \) reads \( a_n (b_n + c_n) = a_n b_n + a_n c_n \), and (F4) reads \( a_n + (-a_n) = 0 \).
 :::
 
-Every element of \( \nR \) is some \( [a] \) (@fd2:def-quotient-set), so let \( a, b, c \in \sC \). By @def-reals-operations, applied once for each operation on each side, \( ([a] + [b]) + [c] = [(a + b) + c] \) and \( [a] + ([b] + [c]) = [a + (b + c)] \); the sequences agree by (F2) in \( \sC \) (the claim), so the classes are equal. Distributivity goes the same way:
+Every element of \( \nR \) is some \( [a] \) (@fd2:def-quotient-set), so let \( a, b, c \in \cC \). By @def-reals-operations, applied once for each operation on each side, \( ([a] + [b]) + [c] = [(a + b) + c] \) and \( [a] + ([b] + [c]) = [a + (b + c)] \); the sequences agree by (F2) in \( \cC \) (the claim), so the classes are equal. Distributivity goes the same way:
 \[
 \begin{aligned}
 [a] \bigl( [b] + [c] \bigr) &= [a] \, [b + c] = [a (b + c)] \\
 &= [ab + ac] = [ab] + [ac] = [a][b] + [a][c] ,
 \end{aligned}
 \]
-where the step from the first line to the second is (F9) in \( \sC \). For (F4): \( [a] + (-[a]) = [a + (-a)] = [(0)_n] = 0_{\nR} \), so the additive inverse of \( [a] \) is \( -[a] \). Every other clause of (F1)–(F7) and (F9) is proved in the same way: move to representatives, use the clause in \( \sC \), move back. Both moves are @def-reals-operations; what made them legitimate is @thm-reals-operations-well-defined, which turned the rules into functions on \( \nR \).
+where the step from the first line to the second is (F9) in \( \cC \). For (F4): \( [a] + (-[a]) = [a + (-a)] = [(0)_n] = 0_{\nR} \), so the additive inverse of \( [a] \) is \( -[a] \). Every other clause of (F1)–(F7) and (F9) is proved in the same way: move to representatives, use the clause in \( \cC \), move back. Both moves are @def-reals-operations; what made them legitimate is @thm-reals-operations-well-defined, which turned the rules into functions on \( \nR \).
 
 Finally, \( 0_{\nR} \ne 1_{\nR} \): otherwise \( (1)_n \sim (0)_n \) (@fd2:thm-classes-partition (b)), that is, \( (1)_n \) is null; but for \( \varepsilon = 1/2 \) every term has \( \abs{1 - 0} = 1 \ge 1/2 \). This proves the theorem.
 :::
 
-In the language of *Preliminaries for Analysis and Algebra*, Chapter 2, the null sequences form an ideal \( \sN \) of the ring \( \sC \), and \( \nR \) is the quotient ring \( \sC/\sN \); the proof above is that volume's quotient theorem, done by hand for one ring.
+In the language of *Preliminaries for Analysis and Algebra*, Chapter 2, the null sequences form an ideal \( \cN \) of the ring \( \cC \), and \( \nR \) is the quotient ring \( \cC/\cN \); the proof above is that volume's quotient theorem, done by hand for one ring.
 
 ## Inverses
 
@@ -144,11 +144,11 @@ Write \( x = [a] \). Since \( x \ne 0_{\nR} \), \( a \) is not null, so from som
 :::
 
 ::: {.proof}
-Let \( x \in \nR \) with \( x \ne 0_{\nR} \). By @fd2:def-quotient-set, \( x = [a] \) for some \( a \in \sC \); fix one such \( a \). The sequence \( a \) is not null: otherwise \( a \sim (0)_n \), and \( x = [(0)_n] = 0_{\nR} \) by @fd2:thm-classes-partition (b).
+Let \( x \in \nR \) with \( x \ne 0_{\nR} \). By @fd2:def-quotient-set, \( x = [a] \) for some \( a \in \cC \); fix one such \( a \). The sequence \( a \) is not null: otherwise \( a \sim (0)_n \), and \( x = [(0)_n] = 0_{\nR} \) by @fd2:thm-classes-partition (b).
 
 By @thm-cauchy-not-null-sign (with \( F = \nQ \)) there are \( c \in \nQ_{>0} \) and \( N \in \nN \) such that \( a_n \ge c \) for every \( n \ge N \), or \( a_n \le -c \) for every \( n \ge N \). Fix one such pair \( (c, N) \). In either case \( \abs{a_n} \ge c \) for every \( n \ge N \): if \( a_n \ge c > 0 \), then \( \abs{a_n} = a_n \); if \( a_n \le -c \), then \( \abs{a_n} = -a_n \ge c \) (@def-absolute-value-ordered-field, @prp-ordered-ring-rules (a)).
 
-By @prp-cauchy-reciprocal-ordered-field, the sequence \( b \) with \( b_n \coloneqq 1/a_n \) for \( n \ge N \) and \( b_n \coloneqq 1 \) for \( n < N \) is in \( \sC \), and \( a_n b_n = 1 \) for every \( n \ge N \). So the sequence \( ab - (1)_n \) agrees with \( (0)_n \) from \( N \) on, and it is null by @prp-tail-change-ordered-field (a). Hence \( ab \sim (1)_n \), and
+By @prp-cauchy-reciprocal-ordered-field, the sequence \( b \) with \( b_n \coloneqq 1/a_n \) for \( n \ge N \) and \( b_n \coloneqq 1 \) for \( n < N \) is in \( \cC \), and \( a_n b_n = 1 \) for every \( n \ge N \). So the sequence \( ab - (1)_n \) agrees with \( (0)_n \) from \( N \) on, and it is null by @prp-tail-change-ordered-field (a). Hence \( ab \sim (1)_n \), and
 \[
 x \, [b] = [a] \, [b] = [ab] = [(1)_n] = 1_{\nR} .
 \]
@@ -164,9 +164,9 @@ A shorter route to inverses would be: for \( x = [a] \ne 0_{\nR} \), let \( x^{-
 :::
 
 ::: {.solution}
-*It need not make sense.* The sequences \( a \coloneqq (0, 1, 1, 1, \dots) \) and \( (1)_n \) agree from \( n = 1 \) on; \( a \) is in \( \sC \), since \( \abs{a_m - a_n} = 0 \) for all \( m, n \ge 1 \) (threshold \( N = 1 \) for every tolerance), so the two sequences are equivalent (@exm-finite-change-equivalent (a)) and represent the same real number \( 1_{\nR} \ne 0_{\nR} \). With the representative \( a \), the rule asks for \( 1/a_0 = 1/0 \), which does not exist. A rule that cannot be applied to some representatives does not define a function on classes; it would need a statement of which representatives are allowed, and a proof that the answer does not depend on the allowed one. The proof of @thm-reals-field supplies both at once: it inverts only from an index \( N \) on, and the uniqueness of inverses makes the class independent of all the choices.
+*It need not make sense.* The sequences \( a \coloneqq (0, 1, 1, 1, \dots) \) and \( (1)_n \) agree from \( n = 1 \) on; \( a \) is in \( \cC \), since \( \abs{a_m - a_n} = 0 \) for all \( m, n \ge 1 \) (threshold \( N = 1 \) for every tolerance), so the two sequences are equivalent (@exm-finite-change-equivalent (a)) and represent the same real number \( 1_{\nR} \ne 0_{\nR} \). With the representative \( a \), the rule asks for \( 1/a_0 = 1/0 \), which does not exist. A rule that cannot be applied to some representatives does not define a function on classes; it would need a statement of which representatives are allowed, and a proof that the answer does not depend on the allowed one. The proof of @thm-reals-field supplies both at once: it inverts only from an index \( N \) on, and the uniqueness of inverses makes the class independent of all the choices.
 
-*Why \( 0_{\nR} \) is excluded.* The null sequence \( (1/(n + 1))_n \) represents \( 0_{\nR} \) and has no zero term, so the termwise reciprocal \( (n + 1)_n \) exists. But it is not bounded (@thm-rationals-archimedean), so it is not in \( \sC \) (@prp-cauchy-bounded-ordered-field), and it represents no real number. No inverse of \( 0_{\nR} \) is possible in any case, since \( 0_{\nR} \cdot y = y \cdot 0_{\nR} = 0_{\nR} \ne 1_{\nR} \) for every \( y \) ((F6), @prp-ring-algebra (b), @thm-reals-commutative-ring).
+*Why \( 0_{\nR} \) is excluded.* The null sequence \( (1/(n + 1))_n \) represents \( 0_{\nR} \) and has no zero term, so the termwise reciprocal \( (n + 1)_n \) exists. But it is not bounded (@thm-rationals-archimedean), so it is not in \( \cC \) (@prp-cauchy-bounded-ordered-field), and it represents no real number. No inverse of \( 0_{\nR} \) is possible in any case, since \( 0_{\nR} \cdot y = y \cdot 0_{\nR} = 0_{\nR} \ne 1_{\nR} \) for every \( y \) ((F6), @prp-ring-algebra (b), @thm-reals-commutative-ring).
 :::
 
 ::: {.warning}
@@ -191,7 +191,7 @@ By @def-reals-operations, with \( x - y \coloneqq x + (-y) \) in the ring \( \nR
 [A1]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Prove, directly from @def-reals-operations and the field axioms of \( \nQ \), that \( ([a][b])[c] = [a]([b][c]) \) and \( 1_{\nR} \, [a] = [a] \) for all \( a, b, c \in \sC \).
+1. Prove, directly from @def-reals-operations and the field axioms of \( \nQ \), that \( ([a][b])[c] = [a]([b][c]) \) and \( 1_{\nR} \, [a] = [a] \) for all \( a, b, c \in \cC \).
 2. In the product part of the proof of @thm-reals-operations-well-defined, which two of the four sequences \( a, a', b, b' \) must be bounded, and why is "\( b \) is bounded" not what @eq-reals-product-split needs?
 3. Run that proof on \( a = (2 + 1/(n + 1))_n \), \( a' = (2)_n \), \( b = (x_n)_n \) (the Newton sequence) and \( b' = (d_n)_n \) (the truncations): check that \( a \sim a' \) and \( b \sim b' \), write \( a_n b_n - a'_n b'_n \) as in @eq-reals-product-split, and give a bound for each multiplier.
 4. State the idea of the proof of @thm-reals-operations-well-defined in two sentences.
@@ -203,7 +203,7 @@ By @def-reals-operations, with \( x - y \coloneqq x + (-y) \) in the ring \( \nR
 
 (b) \( a \) and \( b' \). In @eq-reals-product-split, \( a_n \) multiplies the null \( b_n - b'_n \), and \( b'_n \) multiplies the null \( a_n - a'_n \); @prp-null-times-bounded-ordered-field needs the multiplier bounded. The sequence \( b \) appears in @eq-reals-product-split only inside the null factor \( b_n - b'_n \), so its bound is never used.
 
-(c) \( a - a' = (1/(n + 1))_n \) is null (@exm-first-sequences-ordered-field (b)), so \( a \sim a' \) (both are in \( \sC \) by @thm-cauchy-algebra-ordered-field (a), (b)); \( b \sim b' \) is @exm-truncations-equivalent. The split is
+(c) \( a - a' = (1/(n + 1))_n \) is null (@exm-first-sequences-ordered-field (b)), so \( a \sim a' \) (both are in \( \cC \) by @thm-cauchy-algebra-ordered-field (a), (b)); \( b \sim b' \) is @exm-truncations-equivalent. The split is
 \[
 \Bigl( 2 + \frac{1}{n + 1} \Bigr) x_n - 2 d_n = \Bigl( 2 + \frac{1}{n + 1} \Bigr) (x_n - d_n) + \frac{1}{n + 1} \, d_n .
 \]
@@ -217,11 +217,11 @@ Multipliers: \( \abs{2 + 1/(n + 1)} \le 3 \), since \( 0 < 1/(n + 1) \le 1 \); a
 ::: {#exr-the-field-of-reals-b1}
 [B1: The negative, directly]
 
-Directly from @def-reals-operations and @thm-well-defined-on-classes, prove that the rule \( -[a] \coloneqq [-a] \) defines a function \( \nR \to \nR \), and that \( [a] + (-[a]) = 0_{\nR} \) for every \( a \in \sC \). Deduce that \( [a] - [b] = [a - b] \) for all \( a, b \in \sC \).
+Directly from @def-reals-operations and @thm-well-defined-on-classes, prove that the rule \( -[a] \coloneqq [-a] \) defines a function \( \nR \to \nR \), and that \( [a] + (-[a]) = 0_{\nR} \) for every \( a \in \cC \). Deduce that \( [a] - [b] = [a - b] \) for all \( a, b \in \cC \).
 :::
 
 ::: {.solution}
-*Well defined.* \( -a \in \sC \) for \( a \in \sC \) (@thm-cauchy-algebra-ordered-field (b)). Let \( a \sim a' \). For every \( n \), \( (-a_n) - (-a'_n) = (-a_n) + a'_n = -(a_n - a'_n) \): the first step is \( -(-a'_n) = a'_n \), and for the second, \( \bigl( (-a_n) + a'_n \bigr) + (a_n - a'_n) = 0 \) by the field axioms of \( \nQ \), so \( (-a_n) + a'_n \) is the negative of \( a_n - a'_n \) by its uniqueness (both by @prp-ring-algebra (a)), and \( (-(a_n - a'_n))_n \) is null because \( a - a' \) is (@thm-limit-laws-ordered-field (b)). So \( -a \sim -a' \), and @thm-well-defined-on-classes (a) gives a function \( \nR \to \nR \).
+*Well defined.* \( -a \in \cC \) for \( a \in \cC \) (@thm-cauchy-algebra-ordered-field (b)). Let \( a \sim a' \). For every \( n \), \( (-a_n) - (-a'_n) = (-a_n) + a'_n = -(a_n - a'_n) \): the first step is \( -(-a'_n) = a'_n \), and for the second, \( \bigl( (-a_n) + a'_n \bigr) + (a_n - a'_n) = 0 \) by the field axioms of \( \nQ \), so \( (-a_n) + a'_n \) is the negative of \( a_n - a'_n \) by its uniqueness (both by @prp-ring-algebra (a)), and \( (-(a_n - a'_n))_n \) is null because \( a - a' \) is (@thm-limit-laws-ordered-field (b)). So \( -a \sim -a' \), and @thm-well-defined-on-classes (a) gives a function \( \nR \to \nR \).
 
 *Inverse.* \( [a] + (-[a]) = [a] + [-a] = [a + (-a)] = [(a_n + (-a_n))_n] = [(0)_n] = 0_{\nR} \), by @def-reals-operations and (F4) in \( \nQ \) at each index.
 
@@ -231,17 +231,17 @@ Directly from @def-reals-operations and @thm-well-defined-on-classes, prove that
 ::: {#exr-the-field-of-reals-b2}
 [B2: The larger of two reals, faded]
 
-For \( x, y \in \nQ \) let \( \max(x, y) \coloneqq x \) if \( x \ge y \), and \( \max(x, y) \coloneqq y \) otherwise. For \( a, b \in \sC \) consider the rule
+For \( x, y \in \nQ \) let \( \max(x, y) \coloneqq x \) if \( x \ge y \), and \( \max(x, y) \coloneqq y \) otherwise. For \( a, b \in \cC \) consider the rule
 \[
 g([a], [b]) \coloneqq [(\max(a_n, b_n))_n] .
 \]
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Prove that \( \abs{\max(x, y) - \max(x', y')} \le \abs{x - x'} + \abs{y - y'} \) for all \( x, y, x', y' \in \nQ \). *Hint: \( \max(x, y) \) is one of \( x \), \( y \), and is \( \ge \) both.*
-2. Deduce from (a) that \( (\max(a_n, b_n))_n \in \sC \) whenever \( a, b \in \sC \).
+2. Deduce from (a) that \( (\max(a_n, b_n))_n \in \cC \) whenever \( a, b \in \cC \).
 3. Here is the start of a proof that the rule \( g \) is well defined. *Name the move, then complete it.*
 
-   "Let \( a, a', b, b' \in \sC \) with \( a \sim a' \) and \( b \sim b' \). By (b), the sequences \( (\max(a_n, b_n))_n \) and \( (\max(a'_n, b'_n))_n \) are in \( \sC \). Let \( e_n \coloneqq \max(a_n, b_n) - \max(a'_n, b'_n) \). By (a), for every \( n \),
+   "Let \( a, a', b, b' \in \cC \) with \( a \sim a' \) and \( b \sim b' \). By (b), the sequences \( (\max(a_n, b_n))_n \) and \( (\max(a'_n, b'_n))_n \) are in \( \cC \). Let \( e_n \coloneqq \max(a_n, b_n) - \max(a'_n, b'_n) \). By (a), for every \( n \),
    \[
    0 \le \abs{e_n} \le \abs{a_n - a'_n} + \abs{b_n - b'_n} .
    \]
@@ -258,21 +258,21 @@ g([a], [b]) \coloneqq [(\max(a_n, b_n))_n] .
 :::
 
 ::: {#exr-the-field-of-reals-b3}
-[B3: Zero divisors in \( \sC \), none in \( \nR \)]
+[B3: Zero divisors in \( \cC \), none in \( \nR \)]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Find \( a, b \in \sC \), neither equal to the zero sequence, with \( ab = (0)_n \).
-2. Let \( a, b \in \sC \) with \( ab \) null. Prove that \( a \) or \( b \) is null (use @lem-field-fraction-rules (d) with \( F = \nR \)).
+1. Find \( a, b \in \cC \), neither equal to the zero sequence, with \( ab = (0)_n \).
+2. Let \( a, b \in \cC \) with \( ab \) null. Prove that \( a \) or \( b \) is null (use @lem-field-fraction-rules (d) with \( F = \nR \)).
 3. For your \( a \), \( b \) of (a), which of \( [a] \), \( [b] \) is \( 0_{\nR} \)? Could both classes be different from \( 0_{\nR} \)?
 :::
 :::
 
 ::: {.solution}
-(a) \( a \coloneqq (1, 0, 0, \dots) \), \( b \coloneqq (0, 1, 1, \dots) \). Both are eventually constant, hence in \( \sC \) (@exm-finite-change-equivalent (a) with a constant sequence), and \( a_n b_n = 0 \) for every \( n \).
+(a) \( a \coloneqq (1, 0, 0, \dots) \), \( b \coloneqq (0, 1, 1, \dots) \). Both are eventually constant, hence in \( \cC \) (@exm-finite-change-equivalent (a) with a constant sequence), and \( a_n b_n = 0 \) for every \( n \).
 
 (b) Since \( ab \) is null, \( ab \sim (0)_n \), so \( [a][b] = [ab] = 0_{\nR} \) (@def-reals-operations, @fd2:thm-classes-partition (b)). \( \nR \) is a field (@thm-reals-field), so @lem-field-fraction-rules (d) gives \( [a] = 0_{\nR} \) or \( [b] = 0_{\nR} \), that is, \( a \sim (0)_n \) or \( b \sim (0)_n \): \( a \) or \( b \) is null.
 
-(c) \( [a] = 0_{\nR} \), since \( a \) is eventually \( 0 \) (@prp-tail-change-ordered-field (a)); \( [b] = 1_{\nR} \) (@exm-finite-change-equivalent (a)). The two classes cannot both differ from \( 0_{\nR} \), by (b), since \( ab = (0)_n \) is null. So the ring \( \sC \) has zero divisors and the field \( \nR \) has none: passing to classes sends every null sequence, such as \( a \), to \( 0_{\nR} \). (Contrast with (a): there \( ab \) is the zero sequence itself, and neither factor is.)
+(c) \( [a] = 0_{\nR} \), since \( a \) is eventually \( 0 \) (@prp-tail-change-ordered-field (a)); \( [b] = 1_{\nR} \) (@exm-finite-change-equivalent (a)). The two classes cannot both differ from \( 0_{\nR} \), by (b), since \( ab = (0)_n \) is null. So the ring \( \cC \) has zero divisors and the field \( \nR \) has none: passing to classes sends every null sequence, such as \( a \), to \( 0_{\nR} \). (Contrast with (a): there \( ab \) is the zero sequence itself, and neither factor is.)
 :::
 
 ### C. Going deeper
@@ -280,31 +280,31 @@ g([a], [b]) \coloneqq [(\max(a_n, b_n))_n] .
 ::: {#exr-the-field-of-reals-c1}
 [C1: Exit check: multiplication is well defined]
 
-State precisely what must be proved for the rule \( [a][b] \coloneqq [ab] \) to define a function \( \nR \times \nR \to \nR \), and prove it, including the fact that \( ab \in \sC \) for \( a, b \in \sC \).
+State precisely what must be proved for the rule \( [a][b] \coloneqq [ab] \) to define a function \( \nR \times \nR \to \nR \), and prove it, including the fact that \( ab \in \cC \) for \( a, b \in \cC \).
 :::
 
 ::: {.solution}
-*What must be shown.* (i) For \( a, b \in \sC \), the termwise product \( ab \) is in \( \sC \), so that \( [ab] \) is a real number. (ii) If \( a \sim a' \) and \( b \sim b' \), then \( ab \sim a'b' \). Taking \( b' = b \) and then \( a' = a \) in (ii), with \( b \sim b \) and \( a \sim a \) by reflexivity, gives the two one-argument hypotheses of @thm-well-defined-on-classes (b). By that theorem, (i) and (ii) give exactly one function \( \nR \times \nR \to \nR \) with \( ([a], [b]) \mapsto [ab] \); without (ii), one pair of classes could receive two values, and (Fn2) of @fd2:def-function would fail.
+*What must be shown.* (i) For \( a, b \in \cC \), the termwise product \( ab \) is in \( \cC \), so that \( [ab] \) is a real number. (ii) If \( a \sim a' \) and \( b \sim b' \), then \( ab \sim a'b' \). Taking \( b' = b \) and then \( a' = a \) in (ii), with \( b \sim b \) and \( a \sim a \) by reflexivity, gives the two one-argument hypotheses of @thm-well-defined-on-classes (b). By that theorem, (i) and (ii) give exactly one function \( \nR \times \nR \to \nR \) with \( ([a], [b]) \mapsto [ab] \); without (ii), one pair of classes could receive two values, and (Fn2) of @fd2:def-function would fail.
 
-*(i) Bound, then shrink.* Let \( a, b \in \sC \). Both are bounded (@prp-cauchy-bounded-ordered-field); let \( M \in \nQ_{>0} \) be a bound for both (the larger of the two bounds). For all \( m, n \),
+*(i) Bound, then shrink.* Let \( a, b \in \cC \). Both are bounded (@prp-cauchy-bounded-ordered-field); let \( M \in \nQ_{>0} \) be a bound for both (the larger of the two bounds). For all \( m, n \),
 \[
 \begin{aligned}
 \abs{a_m b_m - a_n b_n} &= \abs{a_m (b_m - b_n) + (a_m - a_n) b_n} \\
 &\le M \abs{b_m - b_n} + M \abs{a_m - a_n} ,
 \end{aligned}
 \]
-by @prp-absolute-value-ordered-field (b), (e) and @prp-ordered-field-halves (d). Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold with tolerance \( \varepsilon/(2M) \) for both \( a \) and \( b \). For \( m, n \ge N \), the right side is less than \( M \cdot \varepsilon/(2M) + M \cdot \varepsilon/(2M) = \varepsilon \) (@prp-ordered-ring-rules (b), (c), as \( M > 0 \)). So \( ab \in \sC \).
+by @prp-absolute-value-ordered-field (b), (e) and @prp-ordered-field-halves (d). Let \( \varepsilon \in \nQ_{>0} \), and let \( N \) be a threshold with tolerance \( \varepsilon/(2M) \) for both \( a \) and \( b \). For \( m, n \ge N \), the right side is less than \( M \cdot \varepsilon/(2M) + M \cdot \varepsilon/(2M) = \varepsilon \) (@prp-ordered-ring-rules (b), (c), as \( M > 0 \)). So \( ab \in \cC \).
 
 *(ii) The add-and-subtract decomposition.* For every \( n \),
 \[
 a_n b_n - a'_n b'_n = a_n (b_n - b'_n) + (a_n - a'_n) b'_n .
 \]
-The multipliers \( a \) and \( b' \) are in \( \sC \), hence bounded (@prp-cauchy-bounded-ordered-field). The sequences \( b - b' \) and \( a - a' \) are null. By @prp-null-times-bounded-ordered-field, both summands are null, and by the sum rule (@thm-limit-laws-ordered-field (a)) so is \( ab - a'b' \). Hence \( ab \sim a'b' \).
+The multipliers \( a \) and \( b' \) are in \( \cC \), hence bounded (@prp-cauchy-bounded-ordered-field). The sequences \( b - b' \) and \( a - a' \) are null. By @prp-null-times-bounded-ordered-field, both summands are null, and by the sum rule (@thm-limit-laws-ordered-field (a)) so is \( ab - a'b' \). Hence \( ab \sim a'b' \).
 
 **Marking scheme.** (10 points)
 
-- 2: states what must be shown (the product lies in \( \sC \); equivalent inputs give equivalent outputs) and why this makes the rule a function.
-- 2: proves \( ab \in \sC \), by "bound, then shrink" with the threshold's dependence on \( \varepsilon \) and \( M \) clear.
+- 2: states what must be shown (the product lies in \( \cC \); equivalent inputs give equivalent outputs) and why this makes the rule a function.
+- 2: proves \( ab \in \cC \), by "bound, then shrink" with the threshold's dependence on \( \varepsilon \) and \( M \) clear.
 - 2: the add-and-subtract decomposition, or any identity writing \( a_n b_n - a'_n b'_n \) as a sum of (null) \( \times \) (sequence) terms.
 - 2: boundedness of the two multipliers, justified by "Cauchy implies bounded".
 - 2: concludes with null \( \times \) bounded is null and null \( + \) null is null.
@@ -324,9 +324,9 @@ A proof that changes one factor at a time (first \( ab \sim a'b \), then \( a'b 
 ::: {.solution}
 (a) Let \( \varepsilon \in \nQ_{>0} \). Then \( \varepsilon^2 \in \nQ_{>0} \), so there is \( N \) with \( \abs{a_n^2} < \varepsilon^2 \) for every \( n \ge N \). For such \( n \), \( \abs{a_n}^2 = a_n^2 = \abs{a_n^2} < \varepsilon^2 \) (@prp-absolute-value-ordered-field (b), and \( a_n^2 \ge 0 \) by @prp-ordered-ring-rules (e), or \( a_n = 0 \)), and \( \abs{a_n} \ge 0 \), \( \varepsilon > 0 \); so \( \abs{a_n} < \varepsilon \) by @prp-ordered-ring-rules (g). The threshold for \( \varepsilon \) is the threshold of \( (a_n^2) \) for \( \varepsilon^2 \). So \( a \) is null.
 
-(b) Let \( x = [a] \) with \( a \in \sC \). Then \( x^2 = [a][a] = [(a_n^2)_n] \) by @def-reals-operations. If \( x^2 = 0_{\nR} = [(0)_n] \), then \( (a_n^2)_n \sim (0)_n \) (@fd2:thm-classes-partition (b)), that is, \( (a_n^2)_n \) is null. By (a), \( a \) is null, so \( a \sim (0)_n \) and \( x = 0_{\nR} \).
+(b) Let \( x = [a] \) with \( a \in \cC \). Then \( x^2 = [a][a] = [(a_n^2)_n] \) by @def-reals-operations. If \( x^2 = 0_{\nR} = [(0)_n] \), then \( (a_n^2)_n \sim (0)_n \) (@fd2:thm-classes-partition (b)), that is, \( (a_n^2)_n \) is null. By (a), \( a \) is null, so \( a \sim (0)_n \) and \( x = 0_{\nR} \).
 
-In a field this also follows from inverses: if \( x \ne 0_{\nR} \), then \( x = x^{-1} x^2 = x^{-1} 0_{\nR} = 0_{\nR} \), a contradiction. The direct proof shows the fact is already visible in the representatives, before any inverse exists. Exercise B3 is the companion fact for products: there the termwise statement fails in \( \sC \), and only the classes behave.
+In a field this also follows from inverses: if \( x \ne 0_{\nR} \), then \( x = x^{-1} x^2 = x^{-1} 0_{\nR} = 0_{\nR} \), a contradiction. The direct proof shows the fact is already visible in the representatives, before any inverse exists. Exercise B3 is the companion fact for products: there the termwise statement fails in \( \cC \), and only the classes behave.
 
 **Marking scheme.** (10 points)
 

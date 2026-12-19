@@ -117,18 +117,18 @@ The quick check shows the features the theorem below proves in general: every cl
 ::: {#def-partition}
 [Partition]
 
-Let \( X \) be a set. A **partition** of \( X \) is a set \( \sP \) of subsets of \( X \), called **blocks**, such that
+Let \( X \) be a set. A **partition** of \( X \) is a set \( \cP \) of subsets of \( X \), called **blocks**, such that
 
 ::: {.enumerate options="label=(P\arabic*)"}
-1. every block is **non-empty**: \( P \ne \emptyset \) for every \( P \in \sP \);
-2. the blocks are **pairwise disjoint**: for all \( P, Q \in \sP \), if \( P \ne Q \), then \( P \cap Q = \emptyset \);
-3. the blocks cover \( X \): \( \bigcup \sP = X \).
+1. every block is **non-empty**: \( P \ne \emptyset \) for every \( P \in \cP \);
+2. the blocks are **pairwise disjoint**: for all \( P, Q \in \cP \), if \( P \ne Q \), then \( P \cap Q = \emptyset \);
+3. the blocks cover \( X \): \( \bigcup \cP = X \).
 :::
 :::
 
-Here \( \bigcup \sP \) is the union of the set of sets \( \sP \) (@def-family-union-intersection): the set of points lying in some block. Since every block is a subset of \( X \), the union is always a subset of \( X \), and (P3) says that every \( x \in X \) lies in **some** block. With (P2), it lies in **exactly one**: if \( x \in P \) and \( x \in Q \), then \( P \cap Q \ne \emptyset \), so \( P = Q \).
+Here \( \bigcup \cP \) is the union of the set of sets \( \cP \) (@def-family-union-intersection): the set of points lying in some block. Since every block is a subset of \( X \), the union is always a subset of \( X \), and (P3) says that every \( x \in X \) lies in **some** block. With (P2), it lies in **exactly one**: if \( x \in P \) and \( x \in Q \), then \( P \cap Q \ne \emptyset \), so \( P = Q \).
 
-Examples: \( \{ \{1, 2\}, \{3\} \} \) is a partition of \( \{1, 2, 3\} \). For a non-empty \( X \), \( \{X\} \) is a partition with one block, and \( \{ \{x\} : x \in X \} \) is one with a block for each point. The even and the odd integers form a partition of \( \nZ \) with two blocks, because every integer is even or odd and not both (@thm-even-or-odd). For \( X = \emptyset \), the empty set of blocks \( \sP = \emptyset \) is a partition: (P1) and (P2) are vacuous, and \( \bigcup \emptyset = \emptyset \).
+Examples: \( \{ \{1, 2\}, \{3\} \} \) is a partition of \( \{1, 2, 3\} \). For a non-empty \( X \), \( \{X\} \) is a partition with one block, and \( \{ \{x\} : x \in X \} \) is one with a block for each point. The even and the odd integers form a partition of \( \nZ \) with two blocks, because every integer is even or odd and not both (@thm-even-or-odd). For \( X = \emptyset \), the empty set of blocks \( \cP = \emptyset \) is a partition: (P1) and (P2) are vacuous, and \( \bigcup \emptyset = \emptyset \).
 
 ::: {.second-reading title="Non-examples by minimal change"}
 **Non-examples by minimal change.** \( \{ \{1, 2\}, \{2, 3\} \} \) covers \( \{1, 2, 3\} \) and its sets are non-empty, but \( 2 \) lies in both, so (P2) fails. \( \{ \{1, 2\}, \{3\}, \emptyset \} \) satisfies (P2) and (P3), and fails (P1). Without (P1), "the block containing \( x \)" would still be unique, but a partition could carry useless empty blocks, and the correspondence with equivalence relations below would break, since no class is empty.
@@ -180,7 +180,7 @@ Each property of \( \sim \) does one job. Reflexivity puts \( a \) in its own cl
 
 *(c)* Suppose \( [a] \cap [b] \ne \emptyset \), and let \( c \in [a] \cap [b] \). Then \( c \sim a \) and \( c \sim b \). By (Eq2), \( a \sim c \); with \( c \sim b \), (Eq3) gives \( a \sim b \). By (b), \( [a] = [b] \).
 
-*(d)* We check the clauses of @def-partition for \( \sP \coloneqq X/{\sim} \), a set of subsets of \( X \) by @def-quotient-set.
+*(d)* We check the clauses of @def-partition for \( \cP \coloneqq X/{\sim} \), a set of subsets of \( X \) by @def-quotient-set.
 
 (P1) Every element of \( X/{\sim} \) is \( [a] \) for some \( a \in X \), and is non-empty by (a).
 
@@ -211,9 +211,9 @@ The theorem turns an equivalence relation into a partition. The reverse is just 
 Let \( X \) be a set.
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( \sP \) be a partition of \( X \). For \( x, y \in X \), let \( x \sim_{\sP} y \) mean that there is a block \( P \in \sP \) with \( x \in P \) and \( y \in P \). Then \( \sim_{\sP} \) is an equivalence relation on \( X \), and its classes are the blocks: \( X/{\sim_{\sP}} = \sP \).
+1. Let \( \cP \) be a partition of \( X \). For \( x, y \in X \), let \( x \sim_{\cP} y \) mean that there is a block \( P \in \cP \) with \( x \in P \) and \( y \in P \). Then \( \sim_{\cP} \) is an equivalence relation on \( X \), and its classes are the blocks: \( X/{\sim_{\cP}} = \cP \).
 2. Let \( \sim \) be an equivalence relation on \( X \). Then \( \sim_{X/{\sim}} \), the relation of (a) for the partition \( X/{\sim} \), is \( \sim \) itself.
-3. Hence every partition of \( X \) is the quotient set of **exactly one** equivalence relation on \( X \), namely \( \sim_{\sP} \).
+3. Hence every partition of \( X \) is the quotient set of **exactly one** equivalence relation on \( X \), namely \( \sim_{\cP} \).
 :::
 :::
 
@@ -222,21 +222,21 @@ For (a), (Eq1) and (Eq2) are immediate from (P3) and the symmetry of "lie in a c
 :::
 
 ::: {.proof}
-*(a)* (Eq1) Let \( x \in X \). By (P3), \( x \in \bigcup \sP \), so \( x \in P \) for some \( P \in \sP \); this block contains \( x \) and \( x \), so \( x \sim_{\sP} x \). (Eq2) If a block contains \( x \) and \( y \), it contains \( y \) and \( x \). (Eq3) Let \( x \sim_{\sP} y \) and \( y \sim_{\sP} z \). Take a block \( P \) with \( x, y \in P \), and a block \( Q \) with \( y, z \in Q \). Then \( y \in P \cap Q \), so \( P \cap Q \ne \emptyset \), and \( P = Q \) by (P2). Hence \( x, z \in P \), and \( x \sim_{\sP} z \).
+*(a)* (Eq1) Let \( x \in X \). By (P3), \( x \in \bigcup \cP \), so \( x \in P \) for some \( P \in \cP \); this block contains \( x \) and \( x \), so \( x \sim_{\cP} x \). (Eq2) If a block contains \( x \) and \( y \), it contains \( y \) and \( x \). (Eq3) Let \( x \sim_{\cP} y \) and \( y \sim_{\cP} z \). Take a block \( P \) with \( x, y \in P \), and a block \( Q \) with \( y, z \in Q \). Then \( y \in P \cap Q \), so \( P \cap Q \ne \emptyset \), and \( P = Q \) by (P2). Hence \( x, z \in P \), and \( x \sim_{\cP} z \).
 
-Now the classes. Let \( x \in X \), and let \( P \) be a block with \( x \in P \) (one exists by (P3)). We show \( [x] = P \), the class taken under \( \sim_{\sP} \). \( (\subseteq) \) Let \( y \in [x] \), so \( y \sim_{\sP} x \): some block \( Q \) contains \( y \) and \( x \). Then \( x \in P \cap Q \), so \( Q = P \) by (P2), and \( y \in P \). \( (\supseteq) \) Let \( y \in P \). Then \( P \) contains \( y \) and \( x \), so \( y \sim_{\sP} x \), and \( y \in [x] \).
+Now the classes. Let \( x \in X \), and let \( P \) be a block with \( x \in P \) (one exists by (P3)). We show \( [x] = P \), the class taken under \( \sim_{\cP} \). \( (\subseteq) \) Let \( y \in [x] \), so \( y \sim_{\cP} x \): some block \( Q \) contains \( y \) and \( x \). Then \( x \in P \cap Q \), so \( Q = P \) by (P2), and \( y \in P \). \( (\supseteq) \) Let \( y \in P \). Then \( P \) contains \( y \) and \( x \), so \( y \sim_{\cP} x \), and \( y \in [x] \).
 
-So every class is a block: \( [x] \) is the block containing \( x \). Conversely, every block \( P \) is non-empty by (P1); for any \( x \in P \), the argument just given shows \( P = [x] \). Hence \( X/{\sim_{\sP}} = \sP \), each inclusion being one of the last two sentences.
+So every class is a block: \( [x] \) is the block containing \( x \). Conversely, every block \( P \) is non-empty by (P1); for any \( x \in P \), the argument just given shows \( P = [x] \). Hence \( X/{\sim_{\cP}} = \cP \), each inclusion being one of the last two sentences.
 
 *(b)* Both relations are subsets of \( X \times X \), so we show that they contain the same pairs (@def-set-equality). Let \( x, y \in X \). If \( x \sim y \), then the class \( [y] \in X/{\sim} \) contains \( y \) by @thm-classes-partition (a) and, by @def-equivalence-class, \( x \); so \( x \sim_{X/{\sim}} y \). Conversely, if \( x \sim_{X/{\sim}} y \), some class \( [a] \) contains \( x \) and \( y \), so \( x \sim a \) and \( y \sim a \). By (Eq2), \( a \sim y \), and by (Eq3), \( x \sim y \).
 
-*(c)* By (a), \( \sP \) is the quotient set of \( \sim_{\sP} \). Suppose \( \sP = X/{\sim} \) for an equivalence relation \( \sim \). Then, by (b), \( \sim \) is \( \sim_{X/{\sim}} \), the relation of (a) for the partition \( X/{\sim} = \sP \); that is, \( \sim \) is \( \sim_{\sP} \). So there is exactly one such relation. This proves the theorem.
+*(c)* By (a), \( \cP \) is the quotient set of \( \sim_{\cP} \). Suppose \( \cP = X/{\sim} \) for an equivalence relation \( \sim \). Then, by (b), \( \sim \) is \( \sim_{X/{\sim}} \), the relation of (a) for the partition \( X/{\sim} = \cP \); that is, \( \sim \) is \( \sim_{\cP} \). So there is exactly one such relation. This proves the theorem.
 :::
 
-So the two passages undo each other. Going from \( \sim \) to \( X/{\sim} \) and back gives \( \sim \) again, by (b); going from \( \sP \) to \( \sim_{\sP} \) and back gives \( \sP \) again, by (a). An equivalence relation and a partition are two descriptions of one structure: the relation says which pairs are the same, and the partition lists the piles. This is the move *classes from a relation, a relation from classes*, and we choose whichever description makes the next step easier.
+So the two passages undo each other. Going from \( \sim \) to \( X/{\sim} \) and back gives \( \sim \) again, by (b); going from \( \cP \) to \( \sim_{\cP} \) and back gives \( \cP \) again, by (a). An equivalence relation and a partition are two descriptions of one structure: the relation says which pairs are the same, and the partition lists the piles. This is the move *classes from a relation, a relation from classes*, and we choose whichever description makes the next step easier.
 
 ::: {.second-reading title="The correspondence as two inverse maps"}
-**A correspondence, proved both ways.** Put this in the language of Section 2.4. Write \( \mathrm{Eq}(X) \) for the set of equivalence relations on \( X \) (a subset of \( \powerset{X \times X} \)) and \( \mathrm{Part}(X) \) for the set of partitions (a subset of \( \powerset{\powerset{X}} \)). Together with @thm-classes-partition, the theorem gives two functions, \( \Phi \colon \mathrm{Eq}(X) \to \mathrm{Part}(X) \), \( \Phi(\sim) \coloneqq X/{\sim} \) (a partition by @thm-classes-partition), and \( \Psi \colon \mathrm{Part}(X) \to \mathrm{Eq}(X) \), \( \Psi(\sP) \coloneqq {\sim_{\sP}} \) (an equivalence relation by part (a)). Part (a) says \( \Phi \circ \Psi = \id_{\mathrm{Part}(X)} \), and part (b) says \( \Psi \circ \Phi = \id_{\mathrm{Eq}(X)} \). So each is the other's two-sided inverse, and both are bijections (@thm-bijection-iff-inverse): the method of @exm-method-construct-and-verify, with both composites checked. To count the equivalence relations on a finite set, count its partitions.
+**A correspondence, proved both ways.** Put this in the language of Section 2.4. Write \( \mathrm{Eq}(X) \) for the set of equivalence relations on \( X \) (a subset of \( \powerset{X \times X} \)) and \( \mathrm{Part}(X) \) for the set of partitions (a subset of \( \powerset{\powerset{X}} \)). Together with @thm-classes-partition, the theorem gives two functions, \( \Phi \colon \mathrm{Eq}(X) \to \mathrm{Part}(X) \), \( \Phi(\sim) \coloneqq X/{\sim} \) (a partition by @thm-classes-partition), and \( \Psi \colon \mathrm{Part}(X) \to \mathrm{Eq}(X) \), \( \Psi(\cP) \coloneqq {\sim_{\cP}} \) (an equivalence relation by part (a)). Part (a) says \( \Phi \circ \Psi = \id_{\mathrm{Part}(X)} \), and part (b) says \( \Psi \circ \Phi = \id_{\mathrm{Eq}(X)} \). So each is the other's two-sided inverse, and both are bijections (@thm-bijection-iff-inverse): the method of @exm-method-construct-and-verify, with both composites checked. To count the equivalence relations on a finite set, count its partitions.
 :::
 
 ::: {.check}
@@ -791,9 +791,9 @@ A proof that shows "overlapping classes are equal" by proving \( [a] \subseteq [
 ::: {#exr-equivalence-relations-c2}
 [C2: Find the error]
 
-A student proves part of @thm-partition-equivalence. Let \( \sP \) be a partition of \( X \), and let \( x \sim y \) mean that \( x \) and \( y \) lie in a common block of \( \sP \).
+A student proves part of @thm-partition-equivalence. Let \( \cP \) be a partition of \( X \), and let \( x \sim y \) mean that \( x \) and \( y \) lie in a common block of \( \cP \).
 
-> *Claim.* \( \sim \) is transitive. *Proof.* (1) Let \( x, y, z \in X \) with \( x \sim y \) and \( y \sim z \). (2) Since \( x \sim y \), there is a block \( P \in \sP \) with \( x \in P \) and \( y \in P \). (3) Since \( y \sim z \), \( y \) and \( z \) lie in a common block, and that block is \( P \), so \( z \in P \). (4) Hence \( x \) and \( z \) both lie in \( P \), and \( x \sim z \).
+> *Claim.* \( \sim \) is transitive. *Proof.* (1) Let \( x, y, z \in X \) with \( x \sim y \) and \( y \sim z \). (2) Since \( x \sim y \), there is a block \( P \in \cP \) with \( x \in P \) and \( y \in P \). (3) Since \( y \sim z \), \( y \) and \( z \) lie in a common block, and that block is \( P \), so \( z \in P \). (4) Hence \( x \) and \( z \) both lie in \( P \), and \( x \sim z \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Is the claim true?
@@ -809,7 +809,7 @@ A student proves part of @thm-partition-equivalence. Let \( \sP \) be a partitio
 
 (c) A counterexample to the step needs blocks that overlap, since for a partition the step's conclusion happens to be true. Take the cover \( \{ \{1, 2\}, \{2, 3\} \} \) of \( \{1, 2, 3\} \), which is not a partition, with \( x = 1 \), \( y = 2 \), \( z = 3 \). Then \( 1 \sim 2 \) with \( P = \{1, 2\} \), and \( 2 \sim 3 \) through \( \{2, 3\} \); line (3) concludes \( 3 \in \{1, 2\} \), which is false, and the argument "proves" \( 1 \sim 3 \), although no set of the cover contains \( 1 \) and \( 3 \).
 
-Repair: replace (3) and (4) by "Since \( y \sim z \), there is a block \( Q \in \sP \) with \( y \in Q \) and \( z \in Q \). Then \( y \in P \cap Q \), so \( P \cap Q \ne \emptyset \), and \( P = Q \) by (P2). Hence \( x \in P \) and \( z \in P \), so \( x \sim z \)."
+Repair: replace (3) and (4) by "Since \( y \sim z \), there is a block \( Q \in \cP \) with \( y \in Q \) and \( z \in Q \). Then \( y \in P \cap Q \), so \( P \cap Q \ne \emptyset \), and \( P = Q \) by (P2). Hence \( x \in P \) and \( z \in P \), so \( x \sim z \)."
 :::
 
 ::: {#exr-fibres-and-factorization-c1}

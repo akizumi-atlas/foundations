@@ -2,7 +2,7 @@
 
 Section 5.2 made \( \nR \) a field: its elements are classes of Cauchy sequences of rationals, added and multiplied through representatives. A field is not yet a number line. To compare two real numbers we need an order, and it must cooperate with the arithmetic: \( \nR \) should be an ordered field in the sense of @def-ordered-ring-and-field. Chapter 3 ordered \( \nQ \) in two steps. It first said which rationals are positive, and then let \( a < b \) mean that \( b - a \) is positive (@prp-order-from-positives). This section takes the same two steps for \( \nR \). All the work is in the first: deciding which classes are positive, in a way that does not depend on the representative.
 
-Notation is that of Sections 5.1 and 5.2: \( \sC \), \( \sim \), \( [a] \), the operations of @def-reals-operations, \( 0_{\nR} = [(0)_n] \), \( 1_{\nR} = [(1)_n] \), and \( [a] - [b] = [a - b] \), used without comment. Until \( \nR \) has an order, every margin, tolerance and threshold is rational or natural: we may not measure with what we are building.
+Notation is that of Sections 5.1 and 5.2: \( \cC \), \( \sim \), \( [a] \), the operations of @def-reals-operations, \( 0_{\nR} = [(0)_n] \), \( 1_{\nR} = [(1)_n] \), and \( [a] - [b] = [a - b] \), used without comment. Until \( \nR \) has an order, every margin, tolerance and threshold is rational or natural: we may not measure with what we are building.
 
 ## Comparing terms does not compare classes
 
@@ -19,7 +19,7 @@ Let \( a_n \coloneqq 0 \) and \( b_n \coloneqq 1/(n + 1) \) for \( n \in \nN \).
 :::
 
 ::: {.solution}
-Both sequences are in \( \sC \): a constant sequence and a null sequence are Cauchy (@thm-cauchy-algebra-ordered-field (a)), and \( (1/(n + 1)) \) is null in \( \nQ \) (@exm-first-sequences-ordered-field (b)). Termwise, \( b - a = (1/(n + 1)) \), which is null, so \( b \sim a \), and \( [a] = [b] \) by @fd2:thm-classes-partition (b).
+Both sequences are in \( \cC \): a constant sequence and a null sequence are Cauchy (@thm-cauchy-algebra-ordered-field (a)), and \( (1/(n + 1)) \) is null in \( \nQ \) (@exm-first-sequences-ordered-field (b)). Termwise, \( b - a = (1/(n + 1)) \), which is null, so \( b \sim a \), and \( [a] = [b] \) by @fd2:thm-classes-partition (b).
 
 Through the representatives \( a \) and \( a \): the rule asks whether \( 0 < 0 \) from some index on, and \( 0 < 0 \) never holds. So the rule says that \( [a] < [a] \) is false.
 
@@ -32,14 +32,14 @@ The trouble is that the gap between \( a_n \) and \( b_n \) is allowed to shrink
 
 ## Positive sequences
 
-We look for a property of a single sequence \( a \in \sC \) that says "the number \( a \) names is greater than \( 0 \)". The example shows that "eventually \( a_n > 0 \)" is too weak, because a null sequence can have it. The repair is to name the margin first.
+We look for a property of a single sequence \( a \in \cC \) that says "the number \( a \) names is greater than \( 0 \)". The example shows that "eventually \( a_n > 0 \)" is too weak, because a null sequence can have it. The repair is to name the margin first.
 
 *Positive means: eventually above one fixed positive rational.*
 
 ::: {#def-positive-cauchy-sequence}
 [Positive Cauchy Sequence]
 
-A sequence \( a \in \sC \) is **positive** if **there exist** \( \delta \in \nQ_{>0} \) and \( N \in \nN \) such that \( a_n \ge \delta \) **for every** \( n \in \nN \) with \( n \ge N \). In symbols,
+A sequence \( a \in \cC \) is **positive** if **there exist** \( \delta \in \nQ_{>0} \) and \( N \in \nN \) such that \( a_n \ge \delta \) **for every** \( n \in \nN \) with \( n \ge N \). In symbols,
 \[
 \exists \delta \in \nQ_{>0} \ \ \exists N \in \nN \ \ \forall n \in \nN \ \ ( n \ge N \imp a_n \ge \delta ) .
 \]
@@ -57,9 +57,9 @@ There each late term clears \( 0 \) by its own amount, which may shrink with \( 
 
 *A positive constant.* For \( q \in \nQ_{>0} \), the constant sequence \( (q)_n \) is positive, with \( \delta = q \) and \( N = 0 \). This degenerate case is how Section 5.4 will see that the rational \( q \), placed inside \( \nR \), is greater than \( 0 \).
 
-*The Newton sequence.* Let \( (x_n) \) be the sequence of @exm-newton-rationals-sqrt2, which is in \( \sC \) by @thm-sqrt2-cauchy-no-rational-limit. The same theorem states that \( x_n > 1 \) for every \( n \in \nN \). So \( (x_n) \) is positive, with \( \delta = 1 \) and \( N = 0 \).
+*The Newton sequence.* Let \( (x_n) \) be the sequence of @exm-newton-rationals-sqrt2, which is in \( \cC \) by @thm-sqrt2-cauchy-no-rational-limit. The same theorem states that \( x_n > 1 \) for every \( n \in \nN \). So \( (x_n) \) is positive, with \( \delta = 1 \) and \( N = 0 \).
 
-*Late positivity.* Let \( a_n \coloneqq 1 - 2/(n + 1) \). It is in \( \sC \), as the difference of a constant sequence and a constant multiple of the null sequence \( (1/(n + 1)) \) (@thm-cauchy-algebra-ordered-field (a), (b)). Its first terms are \( -1, 0, 1/3, 1/2 \), so it is not positive "from the start". For \( n \ge 3 \), \( n + 1 \ge 4 \), so \( 1/(n + 1) \le 1/4 \) (@prp-ordered-field-halves (c)), hence \( 2/(n + 1) \le 2/4 = 1/2 \) (@prp-ordered-field-halves (d), with \( 0 \le 2 \le 2 \)), and \( a_n \ge 1/2 \). So \( a \) is positive, with \( \delta = 1/2 \) and \( N = 3 \). No smaller \( N \) works with this \( \delta \), since \( a_2 = 1/3 < 1/2 \); the definition allows any finite stretch of bad terms.
+*Late positivity.* Let \( a_n \coloneqq 1 - 2/(n + 1) \). It is in \( \cC \), as the difference of a constant sequence and a constant multiple of the null sequence \( (1/(n + 1)) \) (@thm-cauchy-algebra-ordered-field (a), (b)). Its first terms are \( -1, 0, 1/3, 1/2 \), so it is not positive "from the start". For \( n \ge 3 \), \( n + 1 \ge 4 \), so \( 1/(n + 1) \le 1/4 \) (@prp-ordered-field-halves (c)), hence \( 2/(n + 1) \le 2/4 = 1/2 \) (@prp-ordered-field-halves (d), with \( 0 \le 2 \le 2 \)), and \( a_n \ge 1/2 \). So \( a \) is positive, with \( \delta = 1/2 \) and \( N = 3 \). No smaller \( N \) works with this \( \delta \), since \( a_2 = 1/3 < 1/2 \); the definition allows any finite stretch of bad terms.
 
 **Non-example by a minimal change.** Keep every term positive, but let the margin shrink: \( a_n \coloneqq 1/(n + 1) \).
 
@@ -86,7 +86,7 @@ Either inequality would do: \( a_n \ge \delta \) gives \( a_n > \delta/2 \), and
 :::
 
 ::: {.check}
-Let \( a \in \sC \), with \( \delta \) ranging over \( \nQ_{>0} \). Which of the two conditions
+Let \( a \in \cC \), with \( \delta \) ranging over \( \nQ_{>0} \). Which of the two conditions
 \[
 \text{(A)} \ \exists \delta \ \exists N \ \forall n \ge N \ \ a_n \ge \delta , \qquad \text{(B)} \ \exists N \ \forall n \ge N \ \exists \delta \ \ a_n \ge \delta
 \]
@@ -102,7 +102,7 @@ implies the other? Which of them says the same as "eventually \( a_n > 0 \)"?
 ::: {#prp-positivity-well-defined}
 [Positivity Is a Property of the Class]
 
-Let \( a, a' \in \sC \) with \( a' \sim a \). If \( a \) is positive, then \( a' \) is positive.
+Let \( a, a' \in \cC \) with \( a' \sim a \). If \( a \) is positive, then \( a' \) is positive.
 :::
 
 ::: {.idea}
@@ -129,7 +129,7 @@ The margin halves, and that is harmless: the definition asks only for **some** m
 ::: {#exm-method-margin-before-index}
 [Method: name the margin before the index]
 
-**Template.** To prove that \( b \in \sC \) is positive, or that \( [a] < [b] \): (1) name a margin \( \delta \in \nQ_{>0} \) from data that do not depend on \( n \): a given margin, or a fraction (such as half) of a given margin or of a positive value the terms visibly approach; (2) only then ask the given sequences (Cauchy, null, positive) for thresholds at tolerances computed from \( \delta \); (3) take the largest of these finitely many thresholds and check that the terms of the sequence to be shown positive (\( b \), or \( b - a \) for \( [a] < [b] \)) are \( \ge \delta \) beyond it.
+**Template.** To prove that \( b \in \cC \) is positive, or that \( [a] < [b] \): (1) name a margin \( \delta \in \nQ_{>0} \) from data that do not depend on \( n \): a given margin, or a fraction (such as half) of a given margin or of a positive value the terms visibly approach; (2) only then ask the given sequences (Cauchy, null, positive) for thresholds at tolerances computed from \( \delta \); (3) take the largest of these finitely many thresholds and check that the terms of the sequence to be shown positive (\( b \), or \( b - a \) for \( [a] < [b] \)) are \( \ge \delta \) beyond it.
 
 **When to use it.** Whenever the goal reads \( \exists \delta \ \exists N \ \forall n \ge N \ \ldots \): positivity, a strict inequality between classes, a bound that must hold beyond one index.
 
@@ -138,7 +138,7 @@ The margin halves, and that is harmless: the definition asks only for **some** m
 
 We can now name the set of positive real numbers. Let
 \[
-P \coloneqq \{ [a] : a \in \sC \text{ and } a \text{ is positive} \} \subseteq \nR .
+P \coloneqq \{ [a] : a \in \cC \text{ and } a \text{ is positive} \} \subseteq \nR .
 \]
 Chapters 2 and 3 built the positive sets \( P_{\nZ} \) and \( P_{\nQ} \); \( P \) is the same step for \( \nR \). For \( x \in \nR \):
 \[
@@ -164,7 +164,7 @@ For (i), "at least one" is the sign theorem of Chapter 4: a Cauchy sequence that
 :::
 
 ::: {.proof}
-Let \( x \in \nR \), and write \( x = [a] \) with \( a \in \sC \).
+Let \( x \in \nR \), and write \( x = [a] \) with \( a \in \cC \).
 
 (i), *at least one.* Suppose first that \( a \) is null. Termwise \( a - (0)_n = a \), so \( a \sim (0)_n \) and \( x = [(0)_n] = 0_{\nR} \). Suppose next that \( a \) is not null. By @thm-cauchy-not-null-sign with \( F = \nQ \), there are \( c \in \nQ_{>0} \) and \( N \in \nN \) such that either \( a_n \ge c \) for every \( n \ge N \), or \( a_n \le -c \) for every \( n \ge N \); fix them. In the first case \( a \) is positive, so \( x \in P \). In the second case \( -a_n \ge c \) for every \( n \ge N \) (@prp-ordered-ring-rules (a), in each case of \( \le \)), so \( -a \) is positive and \( -x = [-a] \in P \).
 
@@ -216,11 +216,11 @@ So \( \nR \) is an ordered field, and every result that Chapters 2 and 4 proved 
 ::: {#exm-margin-then-index}
 [A Margin Read Off the Limit]
 
-Let \( a_n \coloneqq (2n + 1)/(n + 3) \). Show that \( a \in \sC \) and \( [a] > 1_{\nR} \), and find a margin and a threshold.
+Let \( a_n \coloneqq (2n + 1)/(n + 3) \). Show that \( a \in \cC \) and \( [a] > 1_{\nR} \), and find a margin and a threshold.
 :::
 
 ::: {.solution}
-Since \( 2n + 1 = 2(n + 3) - 5 \), we have \( a_n = 2 - 5/(n + 3) \). The sequence \( (1/(n + 3))_n \) is the shift by \( 2 \) of the null sequence \( (1/(n + 1))_n \) (@prp-tail-change-ordered-field (b), @exm-first-sequences-ordered-field (b)), so \( a \) is a constant minus a multiple of a null sequence and lies in \( \sC \) (@thm-cauchy-algebra-ordered-field (a), (b)).
+Since \( 2n + 1 = 2(n + 3) - 5 \), we have \( a_n = 2 - 5/(n + 3) \). The sequence \( (1/(n + 3))_n \) is the shift by \( 2 \) of the null sequence \( (1/(n + 1))_n \) (@prp-tail-change-ordered-field (b), @exm-first-sequences-ordered-field (b)), so \( a \) is a constant minus a multiple of a null sequence and lies in \( \cC \) (@thm-cauchy-algebra-ordered-field (a), (b)).
 
 By @def-reals-order we need \( a - (1)_n \) to be positive. Its terms are
 \[
@@ -245,7 +245,7 @@ The order is defined through margins, but in practice we usually know a termwise
 ::: {#lem-termwise-order}
 [Termwise Inequalities Pass to Classes]
 
-Let \( a, b \in \sC \) and \( N_0 \in \nN \). If \( a_n \le b_n \) for every \( n \ge N_0 \), then \( [a] \le [b] \).
+Let \( a, b \in \cC \) and \( N_0 \in \nN \). If \( a_n \le b_n \) for every \( n \ge N_0 \), then \( [a] \le [b] \).
 :::
 
 ::: {.idea}
@@ -267,7 +267,7 @@ Let \( a_n \coloneqq 1/(n + 1) - 1/(n + 1)^2 \). Every term satisfies \( a_n \ge
 :::
 
 ::: {.solution}
-No. Here \( a_n = n/(n + 1)^2 \), so \( 0 \le a_n \le 1/(n + 1) \) for every \( n \) (as \( n \le n + 1 \)). The lower sequence \( (0)_n \) and the upper sequence \( (1/(n + 1)) \) are null, so \( a \) is null by the squeeze, @prp-limit-preserves-order-ordered-field (c) with \( F = \nQ \); being null, \( a \in \sC \) (@thm-cauchy-algebra-ordered-field (a)). Then \( [a] = 0_{\nR} \), as in the proof of @thm-reals-positive-cone (i), and \( 0_{\nR} \notin P \) by the same part. So \( a \) is not positive, although no term is negative. @lem-termwise-order gives only \( [a] \ge 0_{\nR} \), which is true.
+No. Here \( a_n = n/(n + 1)^2 \), so \( 0 \le a_n \le 1/(n + 1) \) for every \( n \) (as \( n \le n + 1 \)). The lower sequence \( (0)_n \) and the upper sequence \( (1/(n + 1)) \) are null, so \( a \) is null by the squeeze, @prp-limit-preserves-order-ordered-field (c) with \( F = \nQ \); being null, \( a \in \cC \) (@thm-cauchy-algebra-ordered-field (a)). Then \( [a] = 0_{\nR} \), as in the proof of @thm-reals-positive-cone (i), and \( 0_{\nR} \notin P \) by the same part. So \( a \) is not positive, although no term is negative. @lem-termwise-order gives only \( [a] \ge 0_{\nR} \), which is true.
 :::
 
 Since \( \nR \) is an ordered field, every \( x \in \nR \) has an absolute value \( \abs{x} \) (@def-absolute-value-ordered-field with \( F = \nR \)); Exercise C1 shows that it can be computed on representatives, \( \abs{[a]} = [(\abs{a_n})_n] \).
@@ -279,7 +279,7 @@ Since \( \nR \) is an ordered field, every \( x \in \nR \) has an absolute value
 ::: {#exr-ordering-the-reals-a1}
 [A1]
 
-In parts (a)–(d), decide for each sequence whether it is in \( \sC \) and whether it is positive; when it is positive, give a margin \( \delta \) and a threshold \( N \).
+In parts (a)–(d), decide for each sequence whether it is in \( \cC \) and whether it is positive; when it is positive, give a margin \( \delta \) and a threshold \( N \).
 
 ::: {.enumerate options="label=(\alph*)"}
 1. \( a_n = 1 - 1/(n + 1) \).
@@ -292,13 +292,13 @@ In parts (a)–(d), decide for each sequence whether it is in \( \sC \) and whet
 :::
 
 ::: {.solution}
-(a) In \( \sC \) (a constant minus a null sequence, @thm-cauchy-algebra-ordered-field (a), (b)), and positive. For \( n \ge 1 \), \( n + 1 \ge 2 \), so \( 1/(n + 1) \le 1/2 \) (@prp-ordered-field-halves (c)) and \( a_n \ge 1/2 \). So \( \delta = 1/2 \), \( N = 1 \) work. (\( N = 0 \) fails for this \( \delta \): \( a_0 = 0 \).)
+(a) In \( \cC \) (a constant minus a null sequence, @thm-cauchy-algebra-ordered-field (a), (b)), and positive. For \( n \ge 1 \), \( n + 1 \ge 2 \), so \( 1/(n + 1) \le 1/2 \) (@prp-ordered-field-halves (c)) and \( a_n \ge 1/2 \). So \( \delta = 1/2 \), \( N = 1 \) work. (\( N = 0 \) fails for this \( \delta \): \( a_0 = 0 \).)
 
-(b) In \( \sC \), being null, and not positive: this is the non-example after @def-positive-cauchy-sequence.
+(b) In \( \cC \), being null, and not positive: this is the non-example after @def-positive-cauchy-sequence.
 
-(c) In \( \sC \), as the difference of \( (d_k) \in \sC \) (@exm-truncations-equivalent) and a constant, and positive. The first truncations are \( d_0 = 1 \) and \( d_1 = 7/5 \) (\( 14 \) is the largest natural number whose square is at most \( 2 \cdot 10^2 = 200 \)), and \( (d_k) \) is non-decreasing ((T1), stated before @exm-truncations-equivalent). So \( d_k \ge d_1 = 7/5 \) for every \( k \ge 1 \), and \( a_k \ge 2/5 \). So \( \delta = 2/5 \), \( N = 1 \) work. (\( N = 0 \) fails for every \( \delta > 0 \): \( a_0 = 0 \).)
+(c) In \( \cC \), as the difference of \( (d_k) \in \cC \) (@exm-truncations-equivalent) and a constant, and positive. The first truncations are \( d_0 = 1 \) and \( d_1 = 7/5 \) (\( 14 \) is the largest natural number whose square is at most \( 2 \cdot 10^2 = 200 \)), and \( (d_k) \) is non-decreasing ((T1), stated before @exm-truncations-equivalent). So \( d_k \ge d_1 = 7/5 \) for every \( k \ge 1 \), and \( a_k \ge 2/5 \). So \( \delta = 2/5 \), \( N = 1 \) work. (\( N = 0 \) fails for every \( \delta > 0 \): \( a_0 = 0 \).)
 
-(d) Not in \( \sC \): for every \( N \), the indices \( N \) and \( N + 1 \) give terms differing by \( 2 \), so the tolerance \( 1 \) has no threshold. The question "positive?" does not arise; the definition applies only to members of \( \sC \).
+(d) Not in \( \cC \): for every \( N \), the indices \( N \) and \( N + 1 \) give terms differing by \( 2 \), so the tolerance \( 1 \) has no threshold. The question "positive?" does not arise; the definition applies only to members of \( \cC \).
 
 (e) \( 1_{\nR} - 0_{\nR} = [(1)_n - (0)_n] = [(1)_n] \), and \( (1)_n \) is positive with \( \delta = 1 \), \( N = 0 \). So \( 1_{\nR} - 0_{\nR} \in P \), that is, \( 0_{\nR} < 1_{\nR} \). In every ordered commutative ring with \( 1 \ne 0 \), @prp-ordered-ring-rules (e) gives \( 1 > 0 \); for \( \nR \), \( 1_{\nR} \ne 0_{\nR} \) holds by @thm-reals-commutative-ring.
 
@@ -316,38 +316,38 @@ Let \( a_n = 1 - 1/(n + 1) \) and \( b_n = x_n - 1 \), with \( (x_n) \) the Newt
 :::
 
 ::: {.solution}
-*The example.* For \( a \), Exercise A1 (a) gives \( \delta_a = 1/2 \), \( N_a = 1 \). For \( b \): \( x_n > 0 \) and \( x_n^2 > 2 \) for every \( n \) (@exm-newton-rationals-sqrt2), while \( (7/5)^2 = 49/25 < 2 \). Both \( 7/5 \) and \( x_n \) are \( \ge 0 \), so @prp-ordered-ring-rules (g) turns \( (7/5)^2 < x_n^2 \) into \( 7/5 < x_n \). Here \( b \) is in \( \sC \), as the difference of \( (x_n) \), which is in \( \sC \) by @thm-sqrt2-cauchy-no-rational-limit, and a constant (@thm-cauchy-algebra-ordered-field (a), (b)). From \( 7/5 < x_n \), \( b_n = x_n - 1 > 2/5 \) for every \( n \), and \( \delta_b = 2/5 \), \( N_b = 0 \) work. The proof then gives the threshold \( N = \max\{1, 0\} = 1 \), the margin \( 1/2 + 2/5 = 9/10 \) for \( a + b \), and the margin \( (1/2)(2/5) = 1/5 \) for \( ab \).
+*The example.* For \( a \), Exercise A1 (a) gives \( \delta_a = 1/2 \), \( N_a = 1 \). For \( b \): \( x_n > 0 \) and \( x_n^2 > 2 \) for every \( n \) (@exm-newton-rationals-sqrt2), while \( (7/5)^2 = 49/25 < 2 \). Both \( 7/5 \) and \( x_n \) are \( \ge 0 \), so @prp-ordered-ring-rules (g) turns \( (7/5)^2 < x_n^2 \) into \( 7/5 < x_n \). Here \( b \) is in \( \cC \), as the difference of \( (x_n) \), which is in \( \cC \) by @thm-sqrt2-cauchy-no-rational-limit, and a constant (@thm-cauchy-algebra-ordered-field (a), (b)). From \( 7/5 < x_n \), \( b_n = x_n - 1 > 2/5 \) for every \( n \), and \( \delta_b = 2/5 \), \( N_b = 0 \) work. The proof then gives the threshold \( N = \max\{1, 0\} = 1 \), the margin \( 1/2 + 2/5 = 9/10 \) for \( a + b \), and the margin \( (1/2)(2/5) = 1/5 \) for \( ab \).
 :::
 
 ::: {#exr-ordering-the-reals-b2}
 [B2]
 
-Let \( a, b \in \sC \). Prove that \( [a] < [b] \) if and only if there are \( \delta \in \nQ_{>0} \) and \( N \in \nN \) with \( b_n - a_n \ge \delta \) for every \( n \ge N \).
+Let \( a, b \in \cC \). Prove that \( [a] < [b] \) if and only if there are \( \delta \in \nQ_{>0} \) and \( N \in \nN \) with \( b_n - a_n \ge \delta \) for every \( n \ge N \).
 :::
 
 ::: {.solution}
-By @def-reals-order, \( [a] < [b] \) means \( [b] - [a] \in P \). By @def-reals-operations, \( [b] - [a] = [b - a] \), where \( b - a \in \sC \) is the termwise difference (@thm-cauchy-algebra-ordered-field (b)). An element of \( \nR \) lies in \( P \) if and only if one (equivalently, every) representative of it is positive, by the definition of \( P \) and @prp-positivity-well-defined. So \( [a] < [b] \) holds if and only if \( b - a \) is positive, which, by @def-positive-cauchy-sequence, is the condition stated, since the \( n \)-th term of \( b - a \) is \( b_n - a_n \).
+By @def-reals-order, \( [a] < [b] \) means \( [b] - [a] \in P \). By @def-reals-operations, \( [b] - [a] = [b - a] \), where \( b - a \in \cC \) is the termwise difference (@thm-cauchy-algebra-ordered-field (b)). An element of \( \nR \) lies in \( P \) if and only if one (equivalently, every) representative of it is positive, by the definition of \( P \) and @prp-positivity-well-defined. So \( [a] < [b] \) holds if and only if \( b - a \) is positive, which, by @def-positive-cauchy-sequence, is the condition stated, since the \( n \)-th term of \( b - a \) is \( b_n - a_n \).
 :::
 
 ::: {#exr-ordering-the-reals-b3}
 [B3]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( a \in \sC \) with \( 0 \le a_n \le 1 \) for every \( n \in \nN \). Prove that \( 0_{\nR} \le [a] \le 1_{\nR} \).
-2. Give an example of \( a \in \sC \) with \( 0 < a_n < 1 \) for every \( n \) and \( [a] = 1_{\nR} \). What does your example show about part (a)?
+1. Let \( a \in \cC \) with \( 0 \le a_n \le 1 \) for every \( n \in \nN \). Prove that \( 0_{\nR} \le [a] \le 1_{\nR} \).
+2. Give an example of \( a \in \cC \) with \( 0 < a_n < 1 \) for every \( n \) and \( [a] = 1_{\nR} \). What does your example show about part (a)?
 :::
 :::
 
 ::: {.solution}
-(a) The constant sequences \( (0)_n \) and \( (1)_n \) are in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)). By @lem-termwise-order with \( N_0 = 0 \), \( (0)_n \le a \) termwise gives \( 0_{\nR} = [(0)_n] \le [a] \), and \( a \le (1)_n \) termwise gives \( [a] \le [(1)_n] = 1_{\nR} \).
+(a) The constant sequences \( (0)_n \) and \( (1)_n \) are in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)). By @lem-termwise-order with \( N_0 = 0 \), \( (0)_n \le a \) termwise gives \( 0_{\nR} = [(0)_n] \le [a] \), and \( a \le (1)_n \) termwise gives \( [a] \le [(1)_n] = 1_{\nR} \).
 
-(b) Let \( a_n \coloneqq 1 - 1/(n + 2) \). For every \( n \), \( n + 2 \ge 2 > 1 \), so \( 0 < 1/(n + 2) < 1 \) (@prp-reciprocal-order (b)), and \( 0 < a_n < 1 \). The sequence \( a - (1)_n = (-1/(n + 2)) \) is null: \( (1/(n + 2)) \) is the shift by one of the null sequence \( (1/(n + 1)) \) (@prp-tail-change-ordered-field (b)), and the negative of a null sequence is null (@thm-limit-laws-ordered-field (b)). So \( a = (1)_n + (-1/(n + 2))_n \) is in \( \sC \), as the sum of a constant and a null sequence (@thm-cauchy-algebra-ordered-field (a), (b)). Since \( a - (1)_n \) is null, \( a \sim (1)_n \) and \( [a] = 1_{\nR} \). The example shows that part (a) cannot be sharpened to strict inequalities: \( a_n < 1 \) for every \( n \), and still \( [a] = 1_{\nR} \). This is the warning after @lem-termwise-order once more. (Any \( a \) with \( 0 < a_n < 1 \) for all \( n \) and \( 1 - a_n \) null is a correct answer.)
+(b) Let \( a_n \coloneqq 1 - 1/(n + 2) \). For every \( n \), \( n + 2 \ge 2 > 1 \), so \( 0 < 1/(n + 2) < 1 \) (@prp-reciprocal-order (b)), and \( 0 < a_n < 1 \). The sequence \( a - (1)_n = (-1/(n + 2)) \) is null: \( (1/(n + 2)) \) is the shift by one of the null sequence \( (1/(n + 1)) \) (@prp-tail-change-ordered-field (b)), and the negative of a null sequence is null (@thm-limit-laws-ordered-field (b)). So \( a = (1)_n + (-1/(n + 2))_n \) is in \( \cC \), as the sum of a constant and a null sequence (@thm-cauchy-algebra-ordered-field (a), (b)). Since \( a - (1)_n \) is null, \( a \sim (1)_n \) and \( [a] = 1_{\nR} \). The example shows that part (a) cannot be sharpened to strict inequalities: \( a_n < 1 \) for every \( n \), and still \( [a] = 1_{\nR} \). This is the warning after @lem-termwise-order once more. (Any \( a \) with \( 0 < a_n < 1 \) for all \( n \) and \( 1 - a_n \) null is a correct answer.)
 :::
 
 ::: {#exr-ordering-the-reals-b4}
 [B4: Prove or disprove]
 
-Let \( a, b \in \sC \). Prove each statement or give a counterexample.
+Let \( a, b \in \cC \). Prove each statement or give a counterexample.
 
 ::: {.enumerate options="label=(\alph*)"}
 1. If \( a_n > 0 \) for every \( n \), then \( [a] \ge 0_{\nR} \).
@@ -359,9 +359,9 @@ Let \( a, b \in \sC \). Prove each statement or give a counterexample.
 :::
 
 ::: {.solution}
-(a) **True.** The constant \( (0)_n \) is in \( \sC \) (@thm-cauchy-algebra-ordered-field (a)), and \( 0 \le a_n \) for every \( n \), so @lem-termwise-order with \( N_0 = 0 \) gives \( 0_{\nR} = [(0)_n] \le [a] \).
+(a) **True.** The constant \( (0)_n \) is in \( \cC \) (@thm-cauchy-algebra-ordered-field (a)), and \( 0 \le a_n \) for every \( n \), so @lem-termwise-order with \( N_0 = 0 \) gives \( 0_{\nR} = [(0)_n] \le [a] \).
 
-(b) **False.** Let \( b \coloneqq (-1, 1, 1, 1, \ldots) \), which agrees with \( (1)_n \) from index \( 1 \) on. Then \( b \in \sC \) and \( b \sim (1)_n \) (@exm-finite-change-equivalent (a)), and \( (1)_n \) is positive, with \( \delta = 1 \), \( N = 0 \). But \( b_0 = -1 \).
+(b) **False.** Let \( b \coloneqq (-1, 1, 1, 1, \ldots) \), which agrees with \( (1)_n \) from index \( 1 \) on. Then \( b \in \cC \) and \( b \sim (1)_n \) (@exm-finite-change-equivalent (a)), and \( (1)_n \) is positive, with \( \delta = 1 \), \( N = 0 \). But \( b_0 = -1 \).
 
 (c) **True.** Since \( a \not\sim b \), \( [a] \ne [b] \) (@fd2:thm-classes-partition (b)), so \( [a - b] = [a] - [b] \ne 0_{\nR} \). By @thm-reals-positive-cone (i), \( [a - b] \in P \) or \( -[a - b] = [b - a] \in P \). Every representative of an element of \( P \) is positive (@prp-positivity-well-defined), so \( a - b \) or \( b - a \) is positive.
 
@@ -380,8 +380,8 @@ So \( b \) is positive, with margin \( \delta/2 \) and threshold \( \max\{N, K\}
 [C1, used later]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Show that the rule \( [a] \mapsto [(\abs{a_n})_n] \) is a well-defined function \( \nR \to \nR \). Here is the beginning of a proof. *Name the move, then complete it.* "Let \( a, a' \in \sC \) with \( a \sim a' \). The sequences \( (\abs{a_n}) \) and \( (\abs{a'_n}) \) are in \( \sC \): by the reverse triangle inequality in \( \nQ \) (@prp-absolute-value-ordered-field (f)), \( \bigl| \abs{a_m} - \abs{a_n} \bigr| \le \abs{a_m - a_n} \), so each has the thresholds of the original. …"
-2. Prove that this function is \( x \mapsto \abs{x} \): \( \abs{[a]} = [(\abs{a_n})_n] \) for every \( a \in \sC \).
+1. Show that the rule \( [a] \mapsto [(\abs{a_n})_n] \) is a well-defined function \( \nR \to \nR \). Here is the beginning of a proof. *Name the move, then complete it.* "Let \( a, a' \in \cC \) with \( a \sim a' \). The sequences \( (\abs{a_n}) \) and \( (\abs{a'_n}) \) are in \( \cC \): by the reverse triangle inequality in \( \nQ \) (@prp-absolute-value-ordered-field (f)), \( \bigl| \abs{a_m} - \abs{a_n} \bigr| \le \abs{a_m - a_n} \), so each has the thresholds of the original. …"
+2. Prove that this function is \( x \mapsto \abs{x} \): \( \abs{[a]} = [(\abs{a_n})_n] \) for every \( a \in \cC \).
 :::
 :::
 

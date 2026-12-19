@@ -195,9 +195,9 @@ Part (a) is *Sets and Functions*, Chapter 1's smallest closed set, with \( I \) 
 ::: {.proof}
 *(a)* Apply @fd2:prp-smallest-closed-set with \( X \coloneqq I \), the single starting element \( \emptyset \), which lies in \( I \) because \( I \) is inductive, and the single step \( x \mapsto \mathrm{S}(x) \), which turns elements of \( I \) into elements of \( I \) for the same reason. A subset \( J \subseteq I \) is closed in the sense of that proposition exactly when \( \emptyset \in J \) and \( \mathrm{S}(x) \in J \) for every \( x \in J \), that is, when \( J \) is inductive. So the set of closed subsets is
 \[
-\sS \coloneqq \{ J \in \powerset{I} : J \text{ is inductive} \} ,
+\cS \coloneqq \{ J \in \powerset{I} : J \text{ is inductive} \} ,
 \]
-a set by Power set (Z5) and Separation (Z6); it is non-empty, since \( I \in \sS \). Its intersection \( \bigcap \sS \), formed inside \( I \) as in @prp-zf-basic-sets (c), is \( \{ x \in I : x \in J \text{ for every } J \in \sS \} \), which is \( \omega \). By @fd2:prp-smallest-closed-set, \( \bigcap \sS \) is closed; that is, \( \omega \) is inductive.
+a set by Power set (Z5) and Separation (Z6); it is non-empty, since \( I \in \cS \). Its intersection \( \bigcap \cS \), formed inside \( I \) as in @prp-zf-basic-sets (c), is \( \{ x \in I : x \in J \text{ for every } J \in \cS \} \), which is \( \omega \). By @fd2:prp-smallest-closed-set, \( \bigcap \cS \) is closed; that is, \( \omega \) is inductive.
 
 *(b)* Let \( J \) be an inductive set. The set \( \omega \cap J \) exists by (Z6) (@prp-zf-basic-sets (c)), and \( \omega \cap J \subseteq \omega \subseteq I \). It is inductive: \( \emptyset \in \omega \) by (a) and \( \emptyset \in J \) because \( J \) is inductive; and if \( x \in \omega \cap J \), then \( \mathrm{S}(x) \in \omega \) by (a) and \( \mathrm{S}(x) \in J \) because \( J \) is inductive. So \( \omega \cap J \) is an inductive subset of \( I \), and by @def-omega every element of \( \omega \) lies in it. Hence \( \omega \subseteq \omega \cap J \subseteq J \).
 

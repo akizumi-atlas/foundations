@@ -156,7 +156,7 @@ Without totality, (b) fails, and maximal elements need not be greatest. Each fai
 ::: {#exm-maximal-not-greatest}
 [Maximal elements that are not greatest]
 
-Find the maximal elements of each set, and decide whether it has a greatest element: (a) \( A = \{2, 3, 4, 5, 6\} \) in \( (\nN, \mid) \); (b) \( \sB = \{ \{1\}, \{2\} \} \) in \( (\powerset{\{1, 2\}}, \subseteq) \).
+Find the maximal elements of each set, and decide whether it has a greatest element: (a) \( A = \{2, 3, 4, 5, 6\} \) in \( (\nN, \mid) \); (b) \( \cB = \{ \{1\}, \{2\} \} \) in \( (\powerset{\{1, 2\}}, \subseteq) \).
 :::
 
 ::: {.solution}
