@@ -16,7 +16,7 @@ Throughout, \( F = \nR \) whenever a result of Chapter 4 is applied, which is le
 
 A sequence \( (x_k)_{k \in \nN} \) in \( \nR \) is Cauchy in \( \nR \) (@def-cauchy-sequence-ordered-field with \( F = \nR \)) if for every \( \varepsilon \in \nR_{>0} \) there is \( K \in \nN \) with \( \abs{x_j - x_k} < \varepsilon \) for all \( j, k \ge K \). By @cor-rational-epsilon-suffices (b), it is enough to test the tolerances \( 1/n \) with \( n \in \nZ_{>0} \), and the same holds for convergence. So the tolerances may as well be rational; the terms \( x_k \), however, are real numbers, that is, classes of Cauchy sequences of rationals (@def-reals-cauchy-classes).
 
-We want a real number \( x \) with \( x_k \to x \). A real number is a class \( [a] \) with \( a \in \sC \) (@def-rational-cauchy-sequences), so we need a Cauchy sequence of rationals that "is" the limit. Where would its terms come from? The data are the classes \( x_0, x_1, x_2, \dots \), each of them an infinite set of sequences.
+We want a real number \( x \) with \( x_k \to x \). A real number is a class \( [a] \) with \( a \in \cC \) (@def-rational-cauchy-sequences), so we need a Cauchy sequence of rationals that "is" the limit. Where would its terms come from? The data are the classes \( x_0, x_1, x_2, \dots \), each of them an infinite set of sequences.
 
 ## The theorem
 
@@ -29,20 +29,20 @@ Every Cauchy sequence \( (x_k)_{k \in \nN} \) in \( \nR \) (@def-cauchy-sequence
 *Try it first (ten minutes): given a Cauchy sequence of reals, which Cauchy sequence of rationals would you build, and why would its class be the limit?*
 
 ::: {.idea}
-The obvious candidate is a diagonal. Each \( x_k \) has representatives; take one, \( a^{(k)} \in \sC \) with \( [a^{(k)}] = x_k \), for each \( k \), and use the diagonal terms \( a^{(k)}_k \). This attempt meets two separate obstacles.
+The obvious candidate is a diagonal. Each \( x_k \) has representatives; take one, \( a^{(k)} \in \cC \) with \( [a^{(k)}] = x_k \), for each \( k \), and use the diagonal terms \( a^{(k)}_k \). This attempt meets two separate obstacles.
 
 - **No control.** A representative may begin with any finite list of rationals and still represent \( x_k \) (@exm-finite-change-equivalent). Its \( k \)-th term may be far from \( x_k \), and the diagonal terms need not settle down at all. Exercise C2 below turns this into a counterexample.
 - **No rule.** "Take one representative for each \( k \)" picks one element from each of infinitely many sets, with no rule saying which. That is an instance of the axiom of choice (@fd2:ax-choice), which the construction of \( \nR \) has not used so far.
 
 One device removes both: replace \( x_k \) by a single rational \( q_k \) within \( 1/(k + 1) \) of it, named by a formula. The plan has three steps.
 
-① **The \( q_k \) form a member of \( \sC \).** Compare \( q_j \) with \( q_k \) through the reals \( x_j \) and \( x_k \): \( \abs{q_j - q_k} \le \abs{q_j - x_j} + \abs{x_j - x_k} + \abs{x_k - q_k} \). The outer two are small once \( j, k \) are large, by the choice of the approximant; the middle one is small because \( (x_k) \) is Cauchy. Give each a third of \( \varepsilon \).
+① **The \( q_k \) form a member of \( \cC \).** Compare \( q_j \) with \( q_k \) through the reals \( x_j \) and \( x_k \): \( \abs{q_j - q_k} \le \abs{q_j - x_j} + \abs{x_j - x_k} + \abs{x_k - q_k} \). The outer two are small once \( j, k \) are large, by the choice of the approximant; the middle one is small because \( (x_k) \) is Cauchy. Give each a third of \( \varepsilon \).
 
 ② **Its class is a candidate.** Let \( x \coloneqq [(q_k)_k] \). A term approximates its class (@thm-terms-converge-to-class), so \( q_k \to x \) in \( \nR \).
 
 ③ **The candidate is the limit.** \( x_k \) is near \( q_k \), which is near \( x \): give each half of the tolerance.
 
-The tolerance in ① must be **rational**, since membership of \( \sC \) is tested with \( \varepsilon \in \nQ_{>0} \) (@def-rational-cauchy-sequences); the triangle inequality, however, is used in \( \nR \), where the \( x_k \) live. Step 1 of the proof ends by carrying the inequality back to \( \nQ \) through \( \kappa \) (@thm-rational-embedding). The formula: \( q_k \coloneqq m_k/(k + 1) \), where \( m_k \) is the integer part of \( (k + 1) x_k \) in the Archimedean field \( \nR \). *Before reading on: why must \( m_k \) be **the** integer part, and not just some integer with \( m_k \le (k + 1) x_k < m_k + 1 \)?*
+The tolerance in ① must be **rational**, since membership of \( \cC \) is tested with \( \varepsilon \in \nQ_{>0} \) (@def-rational-cauchy-sequences); the triangle inequality, however, is used in \( \nR \), where the \( x_k \) live. Step 1 of the proof ends by carrying the inequality back to \( \nQ \) through \( \kappa \) (@thm-rational-embedding). The formula: \( q_k \coloneqq m_k/(k + 1) \), where \( m_k \) is the integer part of \( (k + 1) x_k \) in the Archimedean field \( \nR \). *Before reading on: why must \( m_k \) be **the** integer part, and not just some integer with \( m_k \le (k + 1) x_k < m_k + 1 \)?*
 :::
 
 ::: {.proof}
@@ -53,7 +53,7 @@ Let \( (x_k) \) be a Cauchy sequence in \( \nR \).
 0 \le x_k - \kappa(q_k) < \kappa\Bigl(\frac{1}{k + 1}\Bigr) \qquad \text{for every } k \in \nN .
 \]{#eq-approximant-bound}
 
-**Step 1: \( (q_k) \in \sC \).** Let \( \varepsilon \in \nQ_{>0} \). By @cor-rationals-archimedean-epsilon there is \( K_1 \in \nZ_{>0} \) with \( 1/m < \varepsilon/3 \) for every integer \( m \ge K_1 \); for \( k \ge K_1 \), the integer \( k + 1 \) is \( \ge K_1 \), so \( 1/(k + 1) < \varepsilon/3 \). Next, \( \kappa(\varepsilon/3) \in \nR_{>0} \) by @thm-rational-embedding (b), since \( \varepsilon/3 > 0 \) and \( \kappa(0) = 0 \). As \( (x_k) \) is Cauchy in \( \nR \), there is \( K_2 \in \nN \) with \( \abs{x_j - x_k} < \kappa(\varepsilon/3) \) for all \( j, k \ge K_2 \); fix one such \( K_2 \) [\( \rulename{\exists E} \)], one object for this one \( \varepsilon \). Let \( K \coloneqq \max\{K_1, K_2\} \); it depends on \( \varepsilon \) (and on the sequence) only.
+**Step 1: \( (q_k) \in \cC \).** Let \( \varepsilon \in \nQ_{>0} \). By @cor-rationals-archimedean-epsilon there is \( K_1 \in \nZ_{>0} \) with \( 1/m < \varepsilon/3 \) for every integer \( m \ge K_1 \); for \( k \ge K_1 \), the integer \( k + 1 \) is \( \ge K_1 \), so \( 1/(k + 1) < \varepsilon/3 \). Next, \( \kappa(\varepsilon/3) \in \nR_{>0} \) by @thm-rational-embedding (b), since \( \varepsilon/3 > 0 \) and \( \kappa(0) = 0 \). As \( (x_k) \) is Cauchy in \( \nR \), there is \( K_2 \in \nN \) with \( \abs{x_j - x_k} < \kappa(\varepsilon/3) \) for all \( j, k \ge K_2 \); fix one such \( K_2 \) [\( \rulename{\exists E} \)], one object for this one \( \varepsilon \). Let \( K \coloneqq \max\{K_1, K_2\} \); it depends on \( \varepsilon \) (and on the sequence) only.
 
 Let \( j, k \ge K \). By @eq-approximant-bound and @thm-rational-embedding (b), \( \abs{x_j - \kappa(q_j)} < \kappa(1/(j + 1)) < \kappa(\varepsilon/3) \), and likewise for \( k \). The triangle inequality in \( \nR \) (@prp-absolute-value-ordered-field (e), applied twice, with \( \abs{-y} = \abs{y} \) from (b)) and @prp-ordered-ring-rules (b) give
 \[
@@ -63,7 +63,7 @@ Let \( j, k \ge K \). By @eq-approximant-bound and @thm-rational-embedding (b), 
 &< \kappa(\varepsilon/3) + \kappa(\varepsilon/3) + \kappa(\varepsilon/3) = \kappa(\varepsilon) ,
 \end{aligned}
 \]
-where the last equality is @thm-rational-embedding (a). By @thm-rational-embedding (a) and (c), \( \abs{\kappa(q_j) - \kappa(q_k)} = \abs{\kappa(q_j - q_k)} = \kappa(\abs{q_j - q_k}) \). So \( \kappa(\abs{q_j - q_k}) < \kappa(\varepsilon) \), and @thm-rational-embedding (b) gives \( \abs{q_j - q_k} < \varepsilon \) in \( \nQ \). Hence \( (q_k) \) is Cauchy in \( \nQ \): \( (q_k) \in \sC \).
+where the last equality is @thm-rational-embedding (a). By @thm-rational-embedding (a) and (c), \( \abs{\kappa(q_j) - \kappa(q_k)} = \abs{\kappa(q_j - q_k)} = \kappa(\abs{q_j - q_k}) \). So \( \kappa(\abs{q_j - q_k}) < \kappa(\varepsilon) \), and @thm-rational-embedding (b) gives \( \abs{q_j - q_k} < \varepsilon \) in \( \nQ \). Hence \( (q_k) \) is Cauchy in \( \nQ \): \( (q_k) \in \cC \).
 
 **Step 2: the candidate.** Let \( x \coloneqq [(q_k)_k] \in \nR \) (@def-reals-cauchy-classes). By @thm-terms-converge-to-class, \( \kappa(q_k) \to x \) in \( \nR \).
 
@@ -79,7 +79,7 @@ by @prp-absolute-value-ordered-field (e) and @thm-rational-embedding (a). So \( 
 
 The answer to the prompt about \( m_k \): existence alone would give, for each \( k \), a non-empty set of admissible integers, and taking one from each of these infinitely many sets, with no rule, is again a use of choice. Uniqueness makes each of these sets a singleton, so "the integer part of \( (k + 1) x_k \)" names one integer for each \( k \), and Step 0 defines a function outright. Existence of an integer part would not be enough; the proof needs the uniqueness half of @prp-integer-part-ordered-field.
 
-Where is each hypothesis used? The Cauchy property of \( (x_k) \) is used once, for \( K_2 \) in Step 1; Step 3 uses only the approximants and Step 2. The Archimedean property of \( \nR \) is used in Step 0, through the integer part, and in Steps 2 and 3, through @cor-rational-epsilon-suffices (b) (cited in Step 3 and in the proof of @thm-terms-converge-to-class); the Archimedean property of \( \nQ \) is used in Step 1, for \( K_1 \). Without the Cauchy hypothesis the conclusion fails: the sequence \( x_k = k \) has approximants \( q_k = k \), which do not form a member of \( \sC \), and it converges to nothing in \( \nR \), being unbounded (@prp-convergent-bounded-ordered-field, with @thm-constructed-reals-archimedean for the unboundedness).
+Where is each hypothesis used? The Cauchy property of \( (x_k) \) is used once, for \( K_2 \) in Step 1; Step 3 uses only the approximants and Step 2. The Archimedean property of \( \nR \) is used in Step 0, through the integer part, and in Steps 2 and 3, through @cor-rational-epsilon-suffices (b) (cited in Step 3 and in the proof of @thm-terms-converge-to-class); the Archimedean property of \( \nQ \) is used in Step 1, for \( K_1 \). Without the Cauchy hypothesis the conclusion fails: the sequence \( x_k = k \) has approximants \( q_k = k \), which do not form a member of \( \cC \), and it converges to nothing in \( \nR \), being unbounded (@prp-convergent-bounded-ordered-field, with @thm-constructed-reals-archimedean for the unboundedness).
 
 *Real numbers have no holes of their own.* Together with @prp-convergent-cauchy-ordered-field (with \( F = \nR \)), the theorem says that a sequence in \( \nR \) converges in \( \nR \) **if and only if** it is Cauchy in \( \nR \). In \( \nQ \) the "only if" half holds (@prp-convergent-cauchy-ordered-field, \( F = \nQ \)), and the "if" half fails (@thm-sqrt2-cauchy-no-rational-limit). A second round of the construction, starting from Cauchy sequences of reals, would find every such sequence already convergent: there is no hole left for it to fill.
 
@@ -132,7 +132,7 @@ These questions are about the proof of @thm-constructed-reals-cauchy-complete.
 
 (b) Two distances are added: \( \abs{x_k - \kappa(q_k)} < \kappa(1/(2n)) \) for \( k \ge 2n \), from the approximant bound, and \( \abs{\kappa(q_k) - x} < \kappa(1/(2n)) \) for \( k \ge K_3 \), from @thm-terms-converge-to-class. Two halves make \( 1/n \).
 
-(c) Only in Step 1, for the threshold \( K_2 \). Step 3 uses the approximant bound and Step 2, not the Cauchy property directly: by then it has been spent on making \( (q_k) \) a member of \( \sC \).
+(c) Only in Step 1, for the threshold \( K_2 \). Step 3 uses the approximant bound and Step 2, not the Cauchy property directly: by then it has been spent on making \( (q_k) \) a member of \( \cC \).
 
 (d) The approximants are \( q_k = m_k/(k + 1) \), with \( m_k \) the integer part of \( (k + 1) r \), and \( x \coloneqq [(q_k)] \). By the theorem's proof, \( x_k \to x \); the constant sequence \( r \) also tends to \( r \), so \( x = r \) by @thm-limit-unique-ordered-field. Concretely, \( q_0 = 1 \), \( q_1 = 1 \) (since \( 2 \le 2r < 3 \)), \( q_2 = 4/3 \) (since \( 4 \le 3r < 5 \)): a third sequence of rationals, besides the Newton sequence of @exm-newton-rationals-sqrt2 and the truncations \( (d_k) \), both in the class \( r \) by @exm-sqrt2-class.
 
@@ -160,13 +160,13 @@ If \( (x_k) \) converges in \( \nR \), it is Cauchy in \( \nR \) by the first; i
 ::: {#exr-completeness-b2}
 [B2]
 
-Let \( (p_k) \) be a sequence of rationals such that \( (\kappa(p_k))_k \) converges in \( \nR \) to some \( x \). Prove that \( (p_k) \in \sC \) and that \( x = [(p_k)] \).
+Let \( (p_k) \) be a sequence of rationals such that \( (\kappa(p_k))_k \) converges in \( \nR \) to some \( x \). Prove that \( (p_k) \in \cC \) and that \( x = [(p_k)] \).
 
 *Hint: a convergent sequence is Cauchy.*
 :::
 
 ::: {.solution}
-By @prp-convergent-cauchy-ordered-field with \( F = \nR \), \( (\kappa(p_k)) \) is Cauchy in \( \nR \). Let \( \varepsilon \in \nQ_{>0} \). Then \( \kappa(\varepsilon) \in \nR_{>0} \) (@thm-rational-embedding (b)), so there is \( K \) with \( \abs{\kappa(p_j) - \kappa(p_k)} < \kappa(\varepsilon) \) for \( j, k \ge K \). As in Step 1 of the proof of @thm-constructed-reals-cauchy-complete, the left side is \( \kappa(\abs{p_j - p_k}) \) (@thm-rational-embedding (a), (c)), and @thm-rational-embedding (b) gives \( \abs{p_j - p_k} < \varepsilon \). So \( (p_k) \) is Cauchy in \( \nQ \), that is, \( (p_k) \in \sC \).
+By @prp-convergent-cauchy-ordered-field with \( F = \nR \), \( (\kappa(p_k)) \) is Cauchy in \( \nR \). Let \( \varepsilon \in \nQ_{>0} \). Then \( \kappa(\varepsilon) \in \nR_{>0} \) (@thm-rational-embedding (b)), so there is \( K \) with \( \abs{\kappa(p_j) - \kappa(p_k)} < \kappa(\varepsilon) \) for \( j, k \ge K \). As in Step 1 of the proof of @thm-constructed-reals-cauchy-complete, the left side is \( \kappa(\abs{p_j - p_k}) \) (@thm-rational-embedding (a), (c)), and @thm-rational-embedding (b) gives \( \abs{p_j - p_k} < \varepsilon \). So \( (p_k) \) is Cauchy in \( \nQ \), that is, \( (p_k) \in \cC \).
 
 By @thm-terms-converge-to-class, \( \kappa(p_k) \to [(p_k)] \). Also \( \kappa(p_k) \to x \). By @thm-limit-unique-ordered-field with \( F = \nR \), \( x = [(p_k)] \).
 
@@ -186,17 +186,17 @@ Let \( (x_k) \) be Cauchy in \( \nR \).
 
 *Approximants by a rule.* For \( k \in \nN \) let \( m_k \) be the integer part of \( (k + 1) x_k \), unique by @prp-integer-part-ordered-field (\( \nR \) is Archimedean, @thm-constructed-reals-archimedean), and \( q_k \coloneqq m_k/(k + 1) \). Then \( 0 \le x_k - q_k < 1/(k + 1) \), and \( k \mapsto q_k \) is a function because the integer part is unique. This is where choice could have entered: "for each \( k \) take some rational within \( 1/(k + 1) \) of \( x_k \)", or "take a representative of each \( x_k \)", makes infinitely many picks with no rule, a use of @fd2:ax-choice. The integer part names one rational for each \( k \), so no choice is made.
 
-*Cauchy in \( \nQ \).* Let \( \varepsilon \in \nQ_{>0} \). Fix \( K_1 \) with \( 1/(k + 1) < \varepsilon/3 \) for \( k \ge K_1 \) (@cor-rationals-archimedean-epsilon) and \( K_2 \) with \( \abs{x_j - x_k} < \varepsilon/3 \) for \( j, k \ge K_2 \) (the Cauchy property, at the positive real \( \kappa(\varepsilon/3) \)). For \( j, k \ge \max\{K_1, K_2\} \), the triangle inequality in \( \nR \) gives \( \abs{q_j - q_k} < \varepsilon/3 + \varepsilon/3 + \varepsilon/3 = \varepsilon \) in \( \nR \); since \( \kappa \) preserves sums, absolute values and order and reflects order (@thm-rational-embedding (a)–(c)), the same inequality holds in \( \nQ \). So \( (q_k) \in \sC \).
+*Cauchy in \( \nQ \).* Let \( \varepsilon \in \nQ_{>0} \). Fix \( K_1 \) with \( 1/(k + 1) < \varepsilon/3 \) for \( k \ge K_1 \) (@cor-rationals-archimedean-epsilon) and \( K_2 \) with \( \abs{x_j - x_k} < \varepsilon/3 \) for \( j, k \ge K_2 \) (the Cauchy property, at the positive real \( \kappa(\varepsilon/3) \)). For \( j, k \ge \max\{K_1, K_2\} \), the triangle inequality in \( \nR \) gives \( \abs{q_j - q_k} < \varepsilon/3 + \varepsilon/3 + \varepsilon/3 = \varepsilon \) in \( \nR \); since \( \kappa \) preserves sums, absolute values and order and reflects order (@thm-rational-embedding (a)–(c)), the same inequality holds in \( \nQ \). So \( (q_k) \in \cC \).
 
 *The limit.* Let \( x \coloneqq [(q_k)] \). By @thm-terms-converge-to-class, \( q_k \to x \) in \( \nR \). Let \( \varepsilon \in \nR_{>0} \). By @cor-rational-epsilon-suffices (a) there is \( n \in \nZ_{>0} \) with \( 1/n < \varepsilon \). Fix \( K_3 \) with \( \abs{q_k - x} < 1/(2n) \) for \( k \ge K_3 \). For \( k \ge \max\{K_3, 2n\} \), \( \abs{x_k - x} \le \abs{x_k - q_k} + \abs{q_k - x} < 1/(2n) + 1/(2n) = 1/n < \varepsilon \). So \( x_k \to x \).
 
 **Marking scheme.** (10 points)
 - 2: an approximant \( q_k \in \nQ \) defined by a rule (unique integer part, or another explicit formula), with an explicit bound on \( \abs{x_k - q_k} \) tending to \( 0 \).
-- 3: \( (q_k) \in \sC \) by an \( \varepsilon/3 \) (or equivalent) estimate, with **rational** \( \varepsilon \) and the passage from \( \nR \) back to \( \nQ \) through \( \kappa \) justified.
+- 3: \( (q_k) \in \cC \) by an \( \varepsilon/3 \) (or equivalent) estimate, with **rational** \( \varepsilon \) and the passage from \( \nR \) back to \( \nQ \) through \( \kappa \) justified.
 - 1: the candidate \( x = [(q_k)] \) named.
 - 2: \( q_k \to x \) in \( \nR \), by @thm-terms-converge-to-class, or directly as in its proof: \( \abs{x - \kappa(q_k)} = [(\abs{q_m - q_k})_m] \) (@prp-reals-absolute-value-termwise), bounded through @lem-termwise-order, which gives only \( \le \). Either route earns both points.
 - 2: \( x_k \to x \), with the threshold chosen after the tolerance and depending on it only.
-Fatal errors (0 for the step): approximants or representatives "chosen" with no rule and no mention of choice; a real \( \varepsilon \) used to test membership of \( \sC \); "\( q_k \to x \) because \( x \) is the limit of \( (q_k) \)" (circular: that is what @thm-terms-converge-to-class proves). A proof that uses choice openly (representatives, with a threshold for each) and says so proves the theorem, but earns at most 1 of the 2 points of the first step, since the question asks for a construction that avoids it.
+Fatal errors (0 for the step): approximants or representatives "chosen" with no rule and no mention of choice; a real \( \varepsilon \) used to test membership of \( \cC \); "\( q_k \to x \) because \( x \) is the limit of \( (q_k) \)" (circular: that is what @thm-terms-converge-to-class proves). A proof that uses choice openly (representatives, with a threshold for each) and says so proves the theorem, but earns at most 1 of the 2 points of the first step, since the question asks for a construction that avoids it.
 :::
 
 ::: {#exr-completeness-c2}
@@ -205,7 +205,7 @@ Fatal errors (0 for the step): approximants or representatives "chosen" with no 
 Here is an argument for @thm-constructed-reals-cauchy-complete. Is its conclusion true? Does the argument prove it? If not, name the first line that fails and why.
 
 > (1) Let \( (x_k) \) be a Cauchy sequence in \( \nR \).
-> (2) For each \( k \in \nN \), pick a representative \( a^{(k)} \in \sC \) of \( x_k \).
+> (2) For each \( k \in \nN \), pick a representative \( a^{(k)} \in \cC \) of \( x_k \).
 > (3) Let \( q_k \coloneqq a^{(k)}_k \), the \( k \)-th term of the \( k \)-th representative.
 > (4) The sequence \( (q_k) \) is Cauchy in \( \nQ \), and \( \abs{x_k - \kappa(q_k)} \to 0 \) in \( \nR \), since each \( a^{(k)} \) is Cauchy and \( (x_k) \) is Cauchy.
 > (5) Let \( x \coloneqq [(q_k)] \). Then \( x_k \to x \), by an \( \varepsilon/2 \) argument through the terms \( q_k \).
@@ -228,7 +228,7 @@ Try the constant sequence \( x_k = 0 \) for every \( k \), and representatives t
 
 *The failing line is (4).* Each \( a^{(k)} \) being Cauchy says that the terms of one representative settle down eventually, past a threshold that depends on \( k \); nothing ties the \( k \)-th term of \( a^{(k)} \) to \( x_k \), and nothing ties different representatives to each other at index \( k \). The Cauchy property of \( (x_k) \) is about the classes, and the line uses it as if it were about the diagonal terms.
 
-*Counterexample to the step.* Let \( x_k = 0 \) for every \( k \), a Cauchy sequence in \( \nR \). For each \( k \), let \( a^{(k)}_n \coloneqq k \) for \( n \le k \) and \( a^{(k)}_n \coloneqq 0 \) for \( n > k \). Each \( a^{(k)} \) is eventually equal to the zero sequence, so it is in \( \sC \) and represents \( 0 \) (@exm-finite-change-equivalent). Then \( q_k = a^{(k)}_k = k \), and \( (k) \) is not Cauchy in \( \nQ \): consecutive terms satisfy \( \abs{q_{k+1} - q_k} = 1 \), so the Cauchy condition fails for \( \varepsilon = 1 \). Nor does \( \abs{x_k - \kappa(q_k)} = \kappa(k) \) tend to \( 0 \): it is \( \ge 1 \) for every \( k \ge 1 \). The premises of (4) hold and both parts of its conclusion fail.
+*Counterexample to the step.* Let \( x_k = 0 \) for every \( k \), a Cauchy sequence in \( \nR \). For each \( k \), let \( a^{(k)}_n \coloneqq k \) for \( n \le k \) and \( a^{(k)}_n \coloneqq 0 \) for \( n > k \). Each \( a^{(k)} \) is eventually equal to the zero sequence, so it is in \( \cC \) and represents \( 0 \) (@exm-finite-change-equivalent). Then \( q_k = a^{(k)}_k = k \), and \( (k) \) is not Cauchy in \( \nQ \): consecutive terms satisfy \( \abs{q_{k+1} - q_k} = 1 \), so the Cauchy condition fails for \( \varepsilon = 1 \). Nor does \( \abs{x_k - \kappa(q_k)} = \kappa(k) \) tend to \( 0 \): it is \( \ge 1 \) for every \( k \ge 1 \). The premises of (4) hold and both parts of its conclusion fail.
 
 *A second, separate defect: line (2).* "For each \( k \), pick" makes one pick from each of infinitely many classes with no rule: an unflagged use of @fd2:ax-choice (@exm-representatives-need-choice). Even if (4) were repaired, the argument would use choice without saying so. Line (5) is correct given (4): \( \kappa(q_k) \to x \) in \( \nR \) by @thm-terms-converge-to-class, and \( \abs{x_k - x} \le \abs{x_k - \kappa(q_k)} + \abs{\kappa(q_k) - x} \). The bound on \( \abs{x_k - \kappa(q_k)} \) is needed: knowing only that \( (q_k) \) is Cauchy would not do (with \( a^{(k)}_n = 1 \) for \( n \le k \) and \( 0 \) after, \( q_k = 1 \) for every \( k \), yet \( x_k = 0 \) does not tend to \( [(1)] = 1 \)).
 

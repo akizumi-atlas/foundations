@@ -50,21 +50,21 @@ Decide: (a) Is \( \{ \{1\}, \{1, 2\}, \{3\} \} \) a chain in \( (\powerset{\{1, 
 
 Why do chains matter for the matching? Take two pairs from the union of a growing family of matchings. Each pair comes from some matching of the family, and the two matchings are comparable, so both pairs lie in the larger of the two. Any condition that speaks about two pairs at a time can then be checked inside one matching. The same works for any finite number of elements, and that is the content of the next lemma.
 
-The lemma speaks about a set of sets ordered by \( \subseteq \). That is always a partially ordered set: each member of a set of sets \( \sS \) is a subset of \( \bigcup \sS \), and \( \subseteq \) is a partial order on \( \powerset{\bigcup \sS} \) (@exm-subset-order-not-total), which stays one when restricted to the subset \( \sS \), since (PO1)–(PO3) are statements about all elements.
+The lemma speaks about a set of sets ordered by \( \subseteq \). That is always a partially ordered set: each member of a set of sets \( \cS \) is a subset of \( \bigcup \cS \), and \( \subseteq \) is a partial order on \( \powerset{\bigcup \cS} \) (@exm-subset-order-not-total), which stays one when restricted to the subset \( \cS \), since (PO1)–(PO3) are statements about all elements.
 
 ::: {#lem-chain-union}
 [Finitely Many Members of a Chain]
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Let \( C \) be a chain in a partially ordered set \( (X, \preceq) \), let \( n \ge 1 \) and \( x_1, \dots, x_n \in C \). Then some \( x_k \) satisfies \( x_j \preceq x_k \) for \( j = 1, \dots, n \).
-2. Let \( \sS \) be a set of sets, partially ordered by \( \subseteq \), and \( \sC \subseteq \sS \) a chain. Then \( C \subseteq \bigcup \sC \) for every \( C \in \sC \); and if \( n \ge 1 \) and \( z_1, \dots, z_n \in \bigcup \sC \), then some single \( C \in \sC \) contains all of \( z_1, \dots, z_n \).
+2. Let \( \cS \) be a set of sets, partially ordered by \( \subseteq \), and \( \cC \subseteq \cS \) a chain. Then \( C \subseteq \bigcup \cC \) for every \( C \in \cC \); and if \( n \ge 1 \) and \( z_1, \dots, z_n \in \bigcup \cC \), then some single \( C \in \cC \) contains all of \( z_1, \dots, z_n \).
 :::
 :::
 
 ::: {.proof}
 *(a)* By induction on \( n \) (@thm-induction with \( n_0 = 1 \)). For \( n = 1 \), take \( k = 1 \): \( x_1 \preceq x_1 \) by (PO1). For the step, let \( x_1, \dots, x_{n+1} \in C \), and by the induction hypothesis let \( x_k \) with \( k \le n \) be above \( x_1, \dots, x_n \). Since \( C \) is a chain, \( x_{n+1} \preceq x_k \) or \( x_k \preceq x_{n+1} \). In the first case \( x_k \) is above all \( n + 1 \) elements. In the second, \( x_{n+1} \) is: \( x_j \preceq x_k \preceq x_{n+1} \) gives \( x_j \preceq x_{n+1} \) by (PO3) for \( j \le n \), and \( x_{n+1} \preceq x_{n+1} \) by (PO1).
 
-*(b)* The first claim is the definition of the union. For the second, induct on \( n \) (@thm-induction with \( n_0 = 1 \)). For \( n = 1 \): \( z_1 \in \bigcup \sC \) means that \( z_1 \in C \) for some \( C \in \sC \), and one use of \( \rulename{\exists E} \) (@fd1:def-rules-existential) names such a \( C \). For the step, by the induction hypothesis some \( C' \in \sC \) contains \( z_1, \dots, z_n \), and one use of \( \rulename{\exists E} \) gives \( C'' \in \sC \) with \( z_{n+1} \in C'' \). Since \( \sC \) is a chain, \( C' \subseteq C'' \) or \( C'' \subseteq C' \), and the larger of the two contains all of \( z_1, \dots, z_{n+1} \).
+*(b)* The first claim is the definition of the union. For the second, induct on \( n \) (@thm-induction with \( n_0 = 1 \)). For \( n = 1 \): \( z_1 \in \bigcup \cC \) means that \( z_1 \in C \) for some \( C \in \cC \), and one use of \( \rulename{\exists E} \) (@fd1:def-rules-existential) names such a \( C \). For the step, by the induction hypothesis some \( C' \in \cC \) contains \( z_1, \dots, z_n \), and one use of \( \rulename{\exists E} \) gives \( C'' \in \cC \) with \( z_{n+1} \in C'' \). Since \( \cC \) is a chain, \( C' \subseteq C'' \) or \( C'' \subseteq C' \), and the larger of the two contains all of \( z_1, \dots, z_{n+1} \).
 :::
 
 Each step of the induction in (b) makes one use of \( \rulename{\exists E} \), so no choice is involved. Writing "use \( \rulename{\exists E} \) \( n \) times" instead would be the "and so on" that (N13) flags; the induction is what supplies its step.
@@ -122,7 +122,7 @@ Zorn's lemma is almost always used in one pattern.
 ::: {#exm-method-maximality}
 [Method: the maximality template]
 
-**Template.** To show that a complete object exists: (1) **partial objects:** let \( P \) be the set of partial objects, of which the complete ones are the finished case, ordered by \( \subseteq \) (extension); check \( P \ne \emptyset \), usually with the empty or the given starting object. (2) **chains:** for a non-empty chain \( \sC \subseteq P \), show \( \bigcup \sC \in P \); each defining condition mentions finitely many elements, which lie in one member (@lem-chain-union). (3) **Zorn:** \( P \) has a maximal element \( M \) (@thm-zorn). (4) **complete:** suppose \( M \) is not complete; use the missing piece to build a strictly larger partial object, a contradiction.
+**Template.** To show that a complete object exists: (1) **partial objects:** let \( P \) be the set of partial objects, of which the complete ones are the finished case, ordered by \( \subseteq \) (extension); check \( P \ne \emptyset \), usually with the empty or the given starting object. (2) **chains:** for a non-empty chain \( \cC \subseteq P \), show \( \bigcup \cC \in P \); each defining condition mentions finitely many elements, which lie in one member (@lem-chain-union). (3) **Zorn:** \( P \) has a maximal element \( M \) (@thm-zorn). (4) **complete:** suppose \( M \) is not complete; use the missing piece to build a strictly larger partial object, a contradiction.
 
 **When to use it.** The object can be built piece by piece, each condition on it checks finitely many pieces at a time, and the pieces cannot be listed.
 
@@ -146,13 +146,13 @@ By the method of @exm-method-maximality. A partial object should be a set that m
 |---|---|
 | \( \sim \) an equivalence relation on \( X \) | \( S \subseteq X \) meeting every class in exactly one element |
 | \( P \): the \( S \subseteq X \) with \( s \sim t \imp s = t \) (each class met at most once), ordered by \( \subseteq \) | Zorn's hypotheses: \( P \ne \emptyset \), and every non-empty chain has an upper bound in \( P \) |
-| \( \emptyset \in P \); for a chain \( \sC \), try \( \bigcup \sC \): the condition mentions two elements (@lem-chain-union (b)) | a maximal \( M \in P \) meets every class |
+| \( \emptyset \in P \); for a chain \( \cC \), try \( \bigcup \cC \): the condition mentions two elements (@lem-chain-union (b)) | a maximal \( M \in P \) meets every class |
 | \( M \) maximal; suppose the class \( [x] \) is missed | \( M \cup \{x\} \in P \), strictly larger: a contradiction (@exm-method-choosing-the-form) |
 
 :::
 
 ::: {.solution}
-Let \( P \) be the set of \( S \subseteq X \) such that for all \( s, t \in S \), \( s \sim t \) implies \( s = t \); order it by \( \subseteq \). Then \( \emptyset \in P \). For a non-empty chain \( \sC \subseteq P \), any two elements \( s, t \) of \( \bigcup \sC \) lie in one member (@lem-chain-union (b)), so \( s \sim t \) gives \( s = t \): \( \bigcup \sC \in P \), an upper bound of \( \sC \). By @thm-zorn, take a maximal \( M \in P \).
+Let \( P \) be the set of \( S \subseteq X \) such that for all \( s, t \in S \), \( s \sim t \) implies \( s = t \); order it by \( \subseteq \). Then \( \emptyset \in P \). For a non-empty chain \( \cC \subseteq P \), any two elements \( s, t \) of \( \bigcup \cC \) lie in one member (@lem-chain-union (b)), so \( s \sim t \) gives \( s = t \): \( \bigcup \cC \in P \), an upper bound of \( \cC \). By @thm-zorn, take a maximal \( M \in P \).
 
 Suppose some class \( [x] \) (@def-equivalence-class) contains no element of \( M \). Then \( x \notin M \), since \( x \in [x] \) by (Eq1). And \( M \cup \{x\} \in P \): let \( s, t \in M \cup \{x\} \) with \( s \sim t \). If both lie in \( M \), then \( s = t \). If \( s = x \) and \( t \in M \), then \( t \sim x \) by (Eq2), so \( t \in [x] \cap M \), which is impossible; the case \( t = x \), \( s \in M \) is the same with the letters exchanged; and if \( s = t = x \), there is nothing to show. So \( M \subsetneq M \cup \{x\} \) in \( P \), contradicting maximality. Hence \( M \) meets every class, and by the condition defining \( P \) in at most one element: \( S \coloneqq M \) works.
 :::
@@ -242,7 +242,7 @@ By the method of @exm-method-maximality. The partial objects are the partial ord
 ::: {.proof}
 Let \( P \) be the set of partial orders \( R \) on \( X \) with \( {\preceq} \subseteq R \), a set of subsets of \( X \times X \), ordered by \( \subseteq \). Then \( {\preceq} \in P \), so \( P \ne \emptyset \).
 
-Let \( \sC \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \sC \subseteq X \times X \). Since \( \sC \) has a member, and that member contains \( \preceq \), so does \( H \); in particular (PO1) holds for \( H \). If \( (x, y), (y, x) \in H \), some single \( R_0 \in \sC \) contains both (@lem-chain-union (b)), so \( x = y \) by (PO2) for \( R_0 \). If \( (x, y), (y, z) \in H \), some \( R_0 \in \sC \) contains both, so \( (x, z) \in R_0 \subseteq H \) by (PO3) for \( R_0 \). Hence \( H \in P \), and it is an upper bound of \( \sC \).
+Let \( \cC \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \cC \subseteq X \times X \). Since \( \cC \) has a member, and that member contains \( \preceq \), so does \( H \); in particular (PO1) holds for \( H \). If \( (x, y), (y, x) \in H \), some single \( R_0 \in \cC \) contains both (@lem-chain-union (b)), so \( x = y \) by (PO2) for \( R_0 \). If \( (x, y), (y, z) \in H \), some \( R_0 \in \cC \) contains both, so \( (x, z) \in R_0 \subseteq H \) by (PO3) for \( R_0 \). Hence \( H \in P \), and it is an upper bound of \( \cC \).
 
 By @thm-zorn, \( P \) has a maximal element \( T \). Suppose \( T \) is not total, and let \( a, b \in X \) be incomparable for \( T \). By @lem-one-step-order-extension, applied to \( T \), there is a partial order \( R \) on \( X \) with \( T \subseteq R \) and \( T \ne R \). Since \( {\preceq} \subseteq T \subseteq R \), \( R \in P \), contradicting the maximality of \( T \). So \( T \) is total.
 :::
@@ -331,25 +331,25 @@ The partial objects are the chains containing \( C_0 \).
 :::
 
 ::: {.solution}
-Let \( P \) be the set of chains \( C \subseteq X \) with \( C_0 \subseteq C \), ordered by \( \subseteq \); then \( C_0 \in P \). Let \( \sK \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \sK \). Then \( H \supseteq C_0 \), since \( \sK \) has a member and each member contains \( C_0 \). Any \( x, y \in H \) lie in one member \( K \in \sK \) (@lem-chain-union (b)), which is a chain, so \( x \) and \( y \) are comparable. So \( H \in P \), and it is an upper bound of \( \sK \). By @thm-zorn, \( P \) has a maximal element \( C \). If a chain \( D \supsetneq C \) existed, then \( D \supseteq C_0 \), so \( D \in P \) and \( C \subsetneq D \), contradicting maximality. So \( C \) is a maximal chain containing \( C_0 \).
+Let \( P \) be the set of chains \( C \subseteq X \) with \( C_0 \subseteq C \), ordered by \( \subseteq \); then \( C_0 \in P \). Let \( \cK \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \cK \). Then \( H \supseteq C_0 \), since \( \cK \) has a member and each member contains \( C_0 \). Any \( x, y \in H \) lie in one member \( K \in \cK \) (@lem-chain-union (b)), which is a chain, so \( x \) and \( y \) are comparable. So \( H \in P \), and it is an upper bound of \( \cK \). By @thm-zorn, \( P \) has a maximal element \( C \). If a chain \( D \supsetneq C \) existed, then \( D \supseteq C_0 \), so \( D \in P \) and \( C \subsetneq D \), contradicting maximality. So \( C \) is a maximal chain containing \( C_0 \).
 :::
 
 ::: {#exr-chains-and-zorn-b2}
 [B2: Name the move, then complete it]
 
-Here is the frame of a proof that for every set \( \sF \) of non-empty sets there is a subfamily \( \sD \subseteq \sF \) of pairwise disjoint sets such that every member of \( \sF \) meets some member of \( \sD \).
+Here is the frame of a proof that for every set \( \cF \) of non-empty sets there is a subfamily \( \cD \subseteq \cF \) of pairwise disjoint sets such that every member of \( \cF \) meets some member of \( \cD \).
 
-> Let \( P \) be the set of subfamilies \( \sE \subseteq \sF \) whose members are pairwise disjoint (\( E \cap E' = \emptyset \) for \( E \ne E' \) in \( \sE \)), ordered by \( \subseteq \). Then \( \emptyset \in P \). For a non-empty chain of such subfamilies, two members \( E \ne E' \) of its union lie in one subfamily of the chain, so \( E \cap E' = \emptyset \); the union lies in \( P \) and is an upper bound. By Zorn's lemma, \( P \) has a maximal element \( \sD \).
+> Let \( P \) be the set of subfamilies \( \cE \subseteq \cF \) whose members are pairwise disjoint (\( E \cap E' = \emptyset \) for \( E \ne E' \) in \( \cE \)), ordered by \( \subseteq \). Then \( \emptyset \in P \). For a non-empty chain of such subfamilies, two members \( E \ne E' \) of its union lie in one subfamily of the chain, so \( E \cap E' = \emptyset \); the union lies in \( P \) and is an upper bound. By Zorn's lemma, \( P \) has a maximal element \( \cD \).
 >
 > \( \vdots \)
 >
-> … Hence every member of \( \sF \) meets some member of \( \sD \).
+> … Hence every member of \( \cF \) meets some member of \( \cD \).
 
 *Name the move, then complete it.*
 :::
 
 ::: {.solution}
-The move is step (4) of @exm-method-maximality: a missing piece gives a strictly larger partial object. Suppose \( F \in \sF \) meets no member of \( \sD \). Then \( F \notin \sD \): otherwise \( F \) would meet itself, as \( F \cap F = F \ne \emptyset \). And \( \sD \cup \{F\} \) is pairwise disjoint, since \( F \cap D = \emptyset \) for every \( D \in \sD \) by assumption. So \( \sD \subsetneq \sD \cup \{F\} \in P \), against the maximality of \( \sD \). The check \( F \notin \sD \) is what makes the new family strictly larger, the failure the method box warns about. Hence every member of \( \sF \) meets some member of \( \sD \).
+The move is step (4) of @exm-method-maximality: a missing piece gives a strictly larger partial object. Suppose \( F \in \cF \) meets no member of \( \cD \). Then \( F \notin \cD \): otherwise \( F \) would meet itself, as \( F \cap F = F \ne \emptyset \). And \( \cD \cup \{F\} \) is pairwise disjoint, since \( F \cap D = \emptyset \) for every \( D \in \cD \) by assumption. So \( \cD \subsetneq \cD \cup \{F\} \in P \), against the maximality of \( \cD \). The check \( F \notin \cD \) is what makes the new family strictly larger, the failure the method box warns about. Hence every member of \( \cF \) meets some member of \( \cD \).
 :::
 
 ::: {#exr-chains-and-zorn-b4}
@@ -402,7 +402,7 @@ Prove each true statement and refute each false one.
 
 Claim: every chain \( C_0 \) of a partially ordered set \( X \) lies in a maximal chain.
 
-"Proof": Let \( P \) be the set of chains containing \( C_0 \), ordered by \( \subseteq \); then \( C_0 \in P \). Let \( \sK \) be a non-empty chain in \( P \). Every \( K \in \sK \) is a subset of \( \bigcup \sK \), so \( \bigcup \sK \) is an upper bound of \( \sK \). By Zorn's lemma, \( P \) has a maximal element \( C \). A chain containing \( C \) contains \( C_0 \), so it lies in \( P \); hence \( C \) is a maximal chain.
+"Proof": Let \( P \) be the set of chains containing \( C_0 \), ordered by \( \subseteq \); then \( C_0 \in P \). Let \( \cK \) be a non-empty chain in \( P \). Every \( K \in \cK \) is a subset of \( \bigcup \cK \), so \( \bigcup \cK \) is an upper bound of \( \cK \). By Zorn's lemma, \( P \) has a maximal element \( C \). A chain containing \( C \) contains \( C_0 \), so it lies in \( P \); hence \( C \) is a maximal chain.
 
 Is the conclusion true? Does the argument prove it?
 :::
@@ -410,11 +410,11 @@ Is the conclusion true? Does the argument prove it?
 ::: {.solution}
 The conclusion is true: it is Exercise B1.
 
-The argument does not prove it. It never checks that \( \bigcup \sK \) lies in \( P \), in particular that it **is a chain** (that it contains \( C_0 \) is immediate, since \( \sK \) is non-empty); the upper bound in @thm-zorn must belong to \( P \). The step's general form, "the union of a chain of partial objects lies in \( P \)", is false: among the finite subsets of \( \nN \), the chain \( \{ \{0, \dots, n - 1\} : n \in \nN \} \) has union \( \nN \), which is not finite (the second warning of this section). Here the conclusion of the step happens to be true, which is exactly why it must be proved, not assumed. The repair is the chain step of B1: two elements of \( \bigcup \sK \) lie in one member \( K \in \sK \) (@lem-chain-union (b)), which is a chain, so they are comparable.
+The argument does not prove it. It never checks that \( \bigcup \cK \) lies in \( P \), in particular that it **is a chain** (that it contains \( C_0 \) is immediate, since \( \cK \) is non-empty); the upper bound in @thm-zorn must belong to \( P \). The step's general form, "the union of a chain of partial objects lies in \( P \)", is false: among the finite subsets of \( \nN \), the chain \( \{ \{0, \dots, n - 1\} : n \in \nN \} \) has union \( \nN \), which is not finite (the second warning of this section). Here the conclusion of the step happens to be true, which is exactly why it must be proved, not assumed. The repair is the chain step of B1: two elements of \( \bigcup \cK \) lie in one member \( K \in \cK \) (@lem-chain-union (b)), which is a chain, so they are comparable.
 
 **Marking scheme.** (10 points)
 - 2: the conclusion is true, with B1 cited.
-- 3: the missing check named: \( \bigcup \sK \in P \).
+- 3: the missing check named: \( \bigcup \cK \in P \).
 - 3: explains why the upper bound must belong to \( P \) (Zorn's hypothesis); a counterexample to the general inference "the union of a chain of partial objects lies in \( P \)" is one way to do so.
 - 2: the repair via @lem-chain-union.
 Fatal errors (0 for the step): calling the conclusion false; "repairing" the proof by assuming that a union of chains is always a chain.
@@ -454,29 +454,29 @@ Fatal errors (0 for the step): "choose an element of each class" in (a) or (b), 
 ::: {#exr-using-zorn-c1}
 [C3: Exit check: an order is the intersection of its total extensions]
 
-Let \( \preceq \) be a partial order on a set \( X \), and let \( \sT \) be the set of total orders on \( X \) that contain \( \preceq \). Prove that \( {\preceq} = \bigcap \sT \).
+Let \( \preceq \) be a partial order on a set \( X \), and let \( \cT \) be the set of total orders on \( X \) that contain \( \preceq \). Prove that \( {\preceq} = \bigcap \cT \).
 :::
 
 ::: {.solution}
 [Hint 1]
 
-For a pair \( (a, b) \) not in \( \preceq \), you need one \( T \in \sT \) without it. If \( a \) and \( b \) are incomparable, find a partial order containing \( \preceq \) and the pair \( (b, a) \).
+For a pair \( (a, b) \) not in \( \preceq \), you need one \( T \in \cT \) without it. If \( a \) and \( b \) are incomparable, find a partial order containing \( \preceq \) and the pair \( (b, a) \).
 :::
 
 ::: {.solution}
-By @thm-order-extension, \( \sT \ne \emptyset \), so the intersection is defined, and \( {\preceq} \subseteq \bigcap \sT \) since every \( T \in \sT \) contains \( \preceq \).
+By @thm-order-extension, \( \cT \ne \emptyset \), so the intersection is defined, and \( {\preceq} \subseteq \bigcap \cT \) since every \( T \in \cT \) contains \( \preceq \).
 
 Let \( (a, b) \in X \times X \) with \( (a, b) \notin {\preceq} \). Then \( a \ne b \) by (PO1). Since \( a \preceq b \) fails, either \( b \preceq a \) or \( a \) and \( b \) are incomparable.
 
-*Case \( b \preceq a \).* Every \( T \in \sT \) contains \( (b, a) \). If it also contained \( (a, b) \), then \( a = b \) by (PO2) for \( T \). So no \( T \in \sT \) contains \( (a, b) \), and since \( \sT \ne \emptyset \), \( (a, b) \notin \bigcap \sT \).
+*Case \( b \preceq a \).* Every \( T \in \cT \) contains \( (b, a) \). If it also contained \( (a, b) \), then \( a = b \) by (PO2) for \( T \). So no \( T \in \cT \) contains \( (a, b) \), and since \( \cT \ne \emptyset \), \( (a, b) \notin \bigcap \cT \).
 
-*Case \( a \), \( b \) incomparable.* @lem-one-step-order-extension, with \( b \), \( a \) in place of \( a \), \( b \), gives a partial order \( R \supseteq {\preceq} \) with \( (b, a) \in R \). @thm-order-extension applied to \( R \) gives a total order \( T \supseteq R \). Then \( T \in \sT \) and \( (b, a) \in T \), so \( (a, b) \notin T \) by (PO2), as \( a \ne b \). Hence \( (a, b) \notin \bigcap \sT \).
+*Case \( a \), \( b \) incomparable.* @lem-one-step-order-extension, with \( b \), \( a \) in place of \( a \), \( b \), gives a partial order \( R \supseteq {\preceq} \) with \( (b, a) \in R \). @thm-order-extension applied to \( R \) gives a total order \( T \supseteq R \). Then \( T \in \cT \) and \( (b, a) \in T \), so \( (a, b) \notin T \) by (PO2), as \( a \ne b \). Hence \( (a, b) \notin \bigcap \cT \).
 
-In both cases \( (a, b) \notin \bigcap \sT \), so \( \bigcap \sT \subseteq {\preceq} \).
+In both cases \( (a, b) \notin \bigcap \cT \), so \( \bigcap \cT \subseteq {\preceq} \).
 
 **Marking scheme.** (10 points)
-- 1: \( \sT \ne \emptyset \), cited from @thm-order-extension.
-- 1: \( {\preceq} \subseteq \bigcap \sT \).
+- 1: \( \cT \ne \emptyset \), cited from @thm-order-extension.
+- 1: \( {\preceq} \subseteq \bigcap \cT \).
 - 2: the two cases are exhaustive, because \( a \preceq b \) fails.
 - 2: the case \( b \preceq a \), with (PO2) and \( a \ne b \).
 - 2: a partial order containing \( \preceq \) and \( (b, a) \) (for example, the lemma with \( a \) and \( b \) exchanged).

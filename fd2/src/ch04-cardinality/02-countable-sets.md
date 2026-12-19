@@ -483,13 +483,13 @@ Prove each true statement, by a route of @exm-method-list-it where a set must be
 ::: {#exr-countable-sets-c1}
 [C1: Finite subsets of the natural numbers]
 
-Let \( \sF \) be the set of all finite subsets of \( \nN \). Prove that \( \sF \) is countable, without using any result about unions of infinitely many sets.
+Let \( \cF \) be the set of all finite subsets of \( \nN \). Prove that \( \cF \) is countable, without using any result about unions of infinitely many sets.
 :::
 
 ::: {.solution}
 [Hint 1]
 
-Inject \( \sF \) into \( \nN \) by sending \( F \) to \( S_N(F) \coloneqq \sum_{k=0}^{N} \ind_F(k) \, 2^k \), for any \( N \) with \( F \subseteq \{0, \dots, N\} \) (the value does not depend on \( N \)): the number whose binary digits are the indicator of \( F \).
+Inject \( \cF \) into \( \nN \) by sending \( F \) to \( S_N(F) \coloneqq \sum_{k=0}^{N} \ind_F(k) \, 2^k \), for any \( N \) with \( F \subseteq \{0, \dots, N\} \) (the value does not depend on \( N \)): the number whose binary digits are the indicator of \( F \).
 :::
 
 ::: {.solution}
@@ -499,7 +499,7 @@ To prove injectivity, let \( m \) be the largest element at which two different 
 :::
 
 ::: {.solution}
-The set \( \sF \subseteq \powerset{\nN} \) exists by specification. We build an injection \( \sigma \colon \sF \to \nN \) in four steps. For \( N \in \nN \) and \( F \subseteq \{0, \dots, N\} \) let
+The set \( \cF \subseteq \powerset{\nN} \) exists by specification. We build an injection \( \sigma \colon \cF \to \nN \) in four steps. For \( N \in \nN \) and \( F \subseteq \{0, \dots, N\} \) let
 \[
 S_N(F) \coloneqq \sum_{k=0}^{N} \ind_F(k) \, 2^k ,
 \]
@@ -523,7 +523,7 @@ S_{N+1}(F) \ge 2^{N+1} > 2^{N+1} - 1 \ge S_N(G') = S_{N+1}(G) ,
 \]
 a contradiction; the case \( N + 1 \in G \setminus F \) is the same with \( F \) and \( G \) exchanged. So \( N + 1 \) lies in both or in neither, the last terms in Step 2 agree, and \( S_N(F') = S_N(G') \). By the hypothesis, \( F' = G' \). Since \( \{0, \dots, N + 1\} = \{0, \dots, N\} \cup \{N + 1\} \), it follows that \( F = G \).
 
-*Step 4: the injection.* Every \( F \in \sF \) lies in some \( \{0, \dots, N\} \): if \( F = \emptyset \), take \( N = 0 \); otherwise \( F \) is a non-empty finite set of real numbers, so it has a maximum \( M \in F \subseteq \nN \) (@prp-finite-max, as in the remark at the end of Section 4.1), and \( F \subseteq \{0, \dots, M\} \). Define \( \sigma(F) \coloneqq S_N(F) \) for any such \( N \); by Step 2 this does not depend on \( N \). If \( \sigma(F) = \sigma(G) \), take \( N \) at least as large as a bound for \( F \) and a bound for \( G \); then \( S_N(F) = S_N(G) \), and Step 3 gives \( F = G \). So \( \sigma \) is injective, and \( \sF \) is countable by @thm-countable-characterizations, (ii) \( \imp \) (i).
+*Step 4: the injection.* Every \( F \in \cF \) lies in some \( \{0, \dots, N\} \): if \( F = \emptyset \), take \( N = 0 \); otherwise \( F \) is a non-empty finite set of real numbers, so it has a maximum \( M \in F \subseteq \nN \) (@prp-finite-max, as in the remark at the end of Section 4.1), and \( F \subseteq \{0, \dots, M\} \). Define \( \sigma(F) \coloneqq S_N(F) \) for any such \( N \); by Step 2 this does not depend on \( N \). If \( \sigma(F) = \sigma(G) \), take \( N \) at least as large as a bound for \( F \) and a bound for \( G \); then \( S_N(F) = S_N(G) \), and Step 3 gives \( F = G \). So \( \sigma \) is injective, and \( \cF \) is countable by @thm-countable-characterizations, (ii) \( \imp \) (i).
 
 For example \( \sigma(\emptyset) = 0 \) (the empty set contributes no terms), \( \sigma(\{0, 2\}) = 1 + 4 = 5 \) and \( \sigma(\{1, 3\}) = 2 + 8 = 10 \): \( \sigma(F) \) is the number whose binary numeral has a \( 1 \) exactly in the places listed in \( F \). Step 3 is the uniqueness of binary numerals, and Step 4 uses no principle of choice: every value is given by a formula.
 
@@ -532,8 +532,8 @@ For example \( \sigma(\emptyset) = 0 \) (the empty set contributes no terms), \(
 - 2: makes the map well defined, either by a bound-independent definition (as in Step 2) or by summing over the elements of \( F \) listed in increasing order.
 - 4: proves injectivity, either by comparing the terms at the largest element at which \( F \) and \( G \) differ, using \( \sum_{k=0}^{m-1} 2^k < 2^m \), or by an induction on the bound as in Step 3, or by an equivalent proved uniqueness argument for binary numerals.
 - 2: concludes with @thm-countable-characterizations, (ii) \( \imp \) (i).
-- Route by surjection: an explicit map \( \nN \to \sF \) that reads off binary digits (for example, \( D(n) \) is the set of \( k \le n \) for which the quotient of \( n \) by \( 2^k \) in @thm-division-algorithm is odd) earns the same points: 2 for defining the map, 2 for checking that each value is a finite subset of \( \nN \), 4 for a proof that every \( F \in \sF \) is a value, and 2 for concluding by @def-countable.
-Fatal errors (0 for the step): writing \( \sF \) as the union over \( n \) of the sets of \( n \)-element subsets and citing a result on countable unions (the task excludes it); asserting injectivity, or surjectivity on the second route, "by uniqueness of binary expansions" with no proof.
+- Route by surjection: an explicit map \( \nN \to \cF \) that reads off binary digits (for example, \( D(n) \) is the set of \( k \le n \) for which the quotient of \( n \) by \( 2^k \) in @thm-division-algorithm is odd) earns the same points: 2 for defining the map, 2 for checking that each value is a finite subset of \( \nN \), 4 for a proof that every \( F \in \cF \) is a value, and 2 for concluding by @def-countable.
+Fatal errors (0 for the step): writing \( \cF \) as the union over \( n \) of the sets of \( n \)-element subsets and citing a result on countable unions (the task excludes it); asserting injectivity, or surjectivity on the second route, "by uniqueness of binary expansions" with no proof.
 :::
 
 ::: {#exr-countable-sets-c2}

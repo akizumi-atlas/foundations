@@ -73,7 +73,7 @@ Clauses (a)–(c) say that equinumerosity behaves like an equivalence relation: 
 Why not define \( \card{A} \) as "the collection of all sets equinumerous with \( A \)"? Because that collection is in general not a set. The next paragraph proves this for \( A = \{0\} \).
 :::
 
-Take \( A = \{0\} \). Every singleton \( \{x\} \) is equinumerous with \( \{0\} \), by \( 0 \mapsto x \). If the singletons formed a set \( \sS \), its union \( \bigcup \sS \) would be a set by (W3) of Section 1.2, and every object \( x \) would be an element of it, since \( x \in \{x\} \in \sS \). That is a set of which every set is an element, which @thm-russell rules out.
+Take \( A = \{0\} \). Every singleton \( \{x\} \) is equinumerous with \( \{0\} \), by \( 0 \mapsto x \). If the singletons formed a set \( \cS \), its union \( \bigcup \cS \) would be a set by (W3) of Section 1.2, and every object \( x \) would be an element of it, since \( x \in \{x\} \in \cS \). That is a set of which every set is an element, which @thm-russell rules out.
 :::
 
 ## Finite sets

@@ -96,13 +96,13 @@ The set \( \nR \) of @def-reals-cauchy-classes, with the operations of @def-real
 ::: {.idea}
 [Scratch work]
 
-A real number is a class of members of \( \sC \), so the supremum should arrive as the class of a Cauchy sequence of rationals. The bisection supplies two: right ends \( u_k \), each an upper bound of \( A \), and left ends \( l_k \), none an upper bound, with the gap halved at each step. The invariants are proved by induction, finding the claim for \( k \) inside the claim for \( k + 1 \) (@fd2:exm-method-induction-step).
+A real number is a class of members of \( \cC \), so the supremum should arrive as the class of a Cauchy sequence of rationals. The bisection supplies two: right ends \( u_k \), each an upper bound of \( A \), and left ends \( l_k \), none an upper bound, with the gap halved at each step. The invariants are proved by induction, finding the claim for \( k \) inside the claim for \( k + 1 \) (@fd2:exm-method-induction-step).
 
 | Givens | Goal |
 |---|---|
 | \( A \subseteq \nR \) non-empty, bounded above | \( s \in \nR \) with (S1) and (S2) |
-| a real number is a class \( [(u_k)] \), \( (u_k) \in \sC \) | rationals \( u_k \), upper bounds, and \( l_k \), not upper bounds, closing in |
-| a step rule on the midpoint; induction keeps (I1)–(I3), \( u_k - l_k = D/2^k \) | \( (u_k), (l_k) \in \sC \), \( (l_k) \sim (u_k) \): \( s \coloneqq [(u_k)] = [(l_k)] \) |
+| a real number is a class \( [(u_k)] \), \( (u_k) \in \cC \) | rationals \( u_k \), upper bounds, and \( l_k \), not upper bounds, closing in |
+| a step rule on the midpoint; induction keeps (I1)–(I3), \( u_k - l_k = D/2^k \) | \( (u_k), (l_k) \in \cC \), \( (l_k) \sim (u_k) \): \( s \coloneqq [(u_k)] = [(l_k)] \) |
 | \( s < a \in A \): a rational \( q \) between; \( q - u_k \) eventually \( \ge \delta \) | some \( u_k < a \), against (I1): (S1) |
 | \( b < s \), \( b \) an upper bound: a rational \( q \) between; \( l_k - q \) eventually \( \ge \delta \) | some \( l_k > b \), against (I2): (S2) |
 
@@ -144,7 +144,7 @@ By (I3), \( u_k - l_k = D/2^k > 0 \), so \( l_k < c < u_k \) (@prp-ordered-field
 \qquad (j \ge k) .
 \]{#eq-rational-bisection-tail}
 
-**Step 3: a real number.** Let \( \varepsilon \in \nQ_{>0} \). By @thm-rationals-archimedean there is \( n \in \nN \) with \( D/\varepsilon < n \). Let \( k \ge n \). By @lem-power-two-bound with \( F = \nQ \) and @prp-naturals-in-ordered-field (b), \( 2^k \ge k + 1 > n > D/\varepsilon > 0 \), so \( 1/2^k < \varepsilon/D \) (@prp-reciprocal-order (b)), and multiplying by \( D > 0 \) (@prp-ordered-ring-rules (c)) gives \( D/2^k < \varepsilon \). So \( (D/2^k)_k \) is null in \( \nQ \). For \( j, k \ge n \), say \( j \ge k \), @eq-rational-bisection-tail gives \( \abs{u_j - u_k} = u_k - u_j \le D/2^k < \varepsilon \) (@prp-absolute-value-ordered-field (b), @def-absolute-value-ordered-field); so \( (u_k) \in \sC \). Then \( (l_k) = (u_k - D/2^k)_k \in \sC \) (@thm-cauchy-algebra-ordered-field (a), (b)), and \( (u_k - l_k)_k = (D/2^k)_k \) is null, so \( (u_k) \sim (l_k) \) (@def-cauchy-equivalent). Let \( s \coloneqq [(u_k)] \); then \( s = [(l_k)] \) (@fd2:thm-classes-partition (b)).
+**Step 3: a real number.** Let \( \varepsilon \in \nQ_{>0} \). By @thm-rationals-archimedean there is \( n \in \nN \) with \( D/\varepsilon < n \). Let \( k \ge n \). By @lem-power-two-bound with \( F = \nQ \) and @prp-naturals-in-ordered-field (b), \( 2^k \ge k + 1 > n > D/\varepsilon > 0 \), so \( 1/2^k < \varepsilon/D \) (@prp-reciprocal-order (b)), and multiplying by \( D > 0 \) (@prp-ordered-ring-rules (c)) gives \( D/2^k < \varepsilon \). So \( (D/2^k)_k \) is null in \( \nQ \). For \( j, k \ge n \), say \( j \ge k \), @eq-rational-bisection-tail gives \( \abs{u_j - u_k} = u_k - u_j \le D/2^k < \varepsilon \) (@prp-absolute-value-ordered-field (b), @def-absolute-value-ordered-field); so \( (u_k) \in \cC \). Then \( (l_k) = (u_k - D/2^k)_k \in \cC \) (@thm-cauchy-algebra-ordered-field (a), (b)), and \( (u_k - l_k)_k = (D/2^k)_k \) is null, so \( (u_k) \sim (l_k) \) (@def-cauchy-equivalent). Let \( s \coloneqq [(u_k)] \); then \( s = [(l_k)] \) (@fd2:thm-classes-partition (b)).
 
 **Step 4: (S1).** Let \( a \in A \), and suppose \( s < a \). By @thm-constructed-rationals-dense, fix \( q \in \nQ \) with \( s < q < a \). By @def-reals-operations, \( q - s = [(q - u_k)_k] \), and \( q - s \in P \) (@def-reals-order); so \( (q - u_k)_k \) is positive, since every representative of an element of \( P \) is (@prp-positivity-well-defined). Fix \( \delta \in \nQ_{>0} \) and \( N \in \nN \) with \( q - u_k \ge \delta \) for every \( k \ge N \). Then \( u_N \le q - \delta < q \), so \( u_N < q < a \) (@thm-rational-embedding (b)), and \( a \le u_N \) fails, against (I1). So \( s < a \) is false, and \( a \le s \) by (O1). Hence \( s \) is an upper bound of \( A \).
 
@@ -214,7 +214,7 @@ A proof about a sequence \( (x_k) \) in \( \nR \) says: "for each \( k \), pick 
 :::
 
 ::: {.solution}
-Each \( x_k \) is a class, a non-empty subset of \( \sC \) (@fd2:def-equivalence-class). The family \( (x_k)_{k \in \nN} \) is a family of non-empty sets indexed by \( \nN \), and "pick \( a^{(k)} \in x_k \) for each \( k \)" asks for a function \( c \colon \nN \to \sC \) with \( c(k) \in x_k \) for every \( k \): a choice function for the family. Its existence, with no rule given, is what @fd2:ax-choice provides. Fixing one object would give one representative of one \( x_k \); it cannot give infinitely many in one step.
+Each \( x_k \) is a class, a non-empty subset of \( \cC \) (@fd2:def-equivalence-class). The family \( (x_k)_{k \in \nN} \) is a family of non-empty sets indexed by \( \nN \), and "pick \( a^{(k)} \in x_k \) for each \( k \)" asks for a function \( c \colon \nN \to \cC \) with \( c(k) \in x_k \) for every \( k \): a choice function for the family. Its existence, with no rule given, is what @fd2:ax-choice provides. Fixing one object would give one representative of one \( x_k \); it cannot give infinitely many in one step.
 
 The proof of @thm-reals-complete-ordered-field fixes finitely many objects, one at a time: \( a_0 \), \( M \), \( l_0 \), \( u_0 \); in Step 3, for the given \( \varepsilon \), one \( n \); and in Steps 4 and 5 one \( q \), \( \delta \), \( N \) (and in Step 5 one \( a \in A \)). Each is fixed once and is ordinary logic. The infinitely many ends \( l_k \), \( u_k \) are not picked: the recursion theorem defines them from a rule, which applies a test, "is \( c \) an upper bound?", to a point it has already computed. So @fd2:ax-choice is not used. A proof that needs infinitely many objects must name the rule that gives them, or say that the axiom of choice is used and where (@fd2:exm-method-name-the-choice).
 :::
@@ -338,7 +338,7 @@ U_k \coloneqq \{ m \in \nZ : m/2^k \text{ is an upper bound of } A \} .
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( U_k \) has a least element \( m_k \).
 2. Let \( u_k \coloneqq m_k/2^k \). Show that \( u_{k+1} \le u_k \) and that \( u_k - 1/2^k \) is not an upper bound of \( A \); deduce that \( u_k - 1/2^k < u_j \le u_k \) for \( j \ge k \).
-3. Show that \( (u_k) \in \sC \), and that \( s \coloneqq [(u_k)] \) is the supremum of \( A \). Name the lines that use an Archimedean property, and of which field.
+3. Show that \( (u_k) \in \cC \), and that \( s \coloneqq [(u_k)] \) is the supremum of \( A \). Name the lines that use an Archimedean property, and of which field.
 :::
 :::
 
@@ -361,14 +361,14 @@ Integer parts exist in \( \nR \) by @prp-integer-part-ordered-field with \( F = 
 
 (b) \( 2m_k/2^{k+1} = m_k/2^k = u_k \) bounds \( A \), so \( 2m_k \in U_{k+1} \) and \( m_{k+1} \le 2m_k \), that is, \( u_{k+1} \le u_k \). Since \( m_k \) is least, \( m_k - 1 \notin U_k \): \( (m_k - 1)/2^k = u_k - 1/2^k \) is not an upper bound. For \( j \ge k \): \( u_j \le u_k \) by induction (@fd1:ax-induction; every \( j \ge k \) is \( k + i \), @prp-omega-order-arithmetic (a)). And \( u_j > u_k - 1/2^k \), since otherwise \( u_k - 1/2^k \ge u_j \) would be an upper bound.
 
-(c) By (b), \( \abs{u_j - u_k} = u_k - u_j < 1/2^k \) for \( j \ge k \), and \( (1/2^k)_k \) is null in \( \nQ \), as in Step 3 of the proof of @thm-reals-complete-ordered-field (Archimedes in \( \nQ \)). So \( (u_k) \in \sC \). With \( l_k \coloneqq u_k - 1/2^k \in \nQ \): \( (l_k) \in \sC \) and \( (l_k) \sim (u_k) \), \( l_k \) is not an upper bound and \( u_k \) is one. Steps 4 and 5 of the proof used nothing else, so they apply word for word, and \( s = \sup A \).
+(c) By (b), \( \abs{u_j - u_k} = u_k - u_j < 1/2^k \) for \( j \ge k \), and \( (1/2^k)_k \) is null in \( \nQ \), as in Step 3 of the proof of @thm-reals-complete-ordered-field (Archimedes in \( \nQ \)). So \( (u_k) \in \cC \). With \( l_k \coloneqq u_k - 1/2^k \in \nQ \): \( (l_k) \in \cC \) and \( (l_k) \sim (u_k) \), \( l_k \) is not an upper bound and \( u_k \) is one. Steps 4 and 5 of the proof used nothing else, so they apply word for word, and \( s = \sup A \).
 
 Archimedean lines: the integer parts in (a), for \( \nR \); \( 1/2^k \to 0 \) in (c), for \( \nQ \); and the rationals \( q \) of Steps 4 and 5, reused in (c), come from density (@thm-constructed-rationals-dense), that is, from the Archimedean property of \( \nR \).
 
 **Marking scheme.** (10 points)
 - 2: (a), \( U_k \) non-empty and bounded below, each with a reason.
 - 2: (b), \( u_{k+1} \le u_k \), and "\( u_k - 1/2^k \) is not an upper bound" from leastness.
-- 2: \( (u_k) \in \sC \), with the Archimedean property of \( \nQ \) named (and that of \( \nR \) for the integer parts in (a)).
+- 2: \( (u_k) \in \cC \), with the Archimedean property of \( \nQ \) named (and that of \( \nR \) for the integer parts in (a)).
 - 2: (S1), from (I1) and the fact that \( s \) is the class (or limit) of the \( u_k \).
 - 2: (S2), through \( (l_k) \sim (u_k) \).
 Fatal errors (0 for the step): "choose an upper bound \( m/2^k \)" with no least element (no rule); \( s \in A \) asserted.
@@ -474,7 +474,7 @@ and show that \( s \mapsto [(S_k(s))_k] \) is an injection \( \{0, 1\}^{\nN} \to
 \]{#eq-ternary-tail}
 By @fd1:ax-induction on \( m - k \) (base \( P(0) \), \( m = k \): \( 0 \le 0 \le 0 \)): passing from \( m \) to \( m + 1 \) adds \( 2s_{m+1}/3^{m+2} \), which lies between \( 0 \) and \( 2/3^{m+2} \), and \( -1/3^{m+1} + 2/3^{m+2} = -3/3^{m+2} + 2/3^{m+2} = -1/3^{m+2} \).
 
-So \( \abs{S_m(s) - S_k(s)} < 1/3^{k+1} \) for \( m \ge k \). Also \( 3^{k+1} \ge 2^{k+1} \ge (k + 2) \cdot 1 \): the first by induction (\( 3^0 = 2^0 \), and \( 3^{i+1} = 3^i \cdot 3 \ge 2^i \cdot 2 \) by @prp-ordered-field-halves (d), with \( 2^i > 0 \)), the second by @lem-power-two-bound with \( F = \nQ \). So \( 1/3^{k+1} < 1/(k + 1) \). Given \( \varepsilon \in \nQ_{>0} \), @cor-rationals-archimedean-epsilon gives \( N \in \nZ_{>0} \) with \( 1/n < \varepsilon \) for \( n \ge N \); for \( m, k \ge N \), say \( m \ge k \), \( \abs{S_m(s) - S_k(s)} < 1/(k + 1) < \varepsilon \). So \( (S_k(s))_k \in \sC \).
+So \( \abs{S_m(s) - S_k(s)} < 1/3^{k+1} \) for \( m \ge k \). Also \( 3^{k+1} \ge 2^{k+1} \ge (k + 2) \cdot 1 \): the first by induction (\( 3^0 = 2^0 \), and \( 3^{i+1} = 3^i \cdot 3 \ge 2^i \cdot 2 \) by @prp-ordered-field-halves (d), with \( 2^i > 0 \)), the second by @lem-power-two-bound with \( F = \nQ \). So \( 1/3^{k+1} < 1/(k + 1) \). Given \( \varepsilon \in \nQ_{>0} \), @cor-rationals-archimedean-epsilon gives \( N \in \nZ_{>0} \) with \( 1/n < \varepsilon \) for \( n \ge N \); for \( m, k \ge N \), say \( m \ge k \), \( \abs{S_m(s) - S_k(s)} < 1/(k + 1) < \varepsilon \). So \( (S_k(s))_k \in \cC \).
 
 *(iii) Different sequences give different classes.* Let \( s \ne t \). The set \( \{ i \in \nN : s_i \ne t_i \} \) is non-empty and bounded below by \( 0 \), so it has a least element \( j \) (@prp-integer-least-element). Say \( s_j = 1 \) and \( t_j = 0 \). Since \( s_i = t_i \) for \( i < j \), induction gives \( S_{j-1}(s) = S_{j-1}(t) \) when \( j \ge 1 \), so \( S_j(s) - S_j(t) = 2/3^{j+1} \) (also when \( j = 0 \)). For \( k \ge j \), by @eq-ternary-tail applied to \( s \) and to \( t \),
 \[

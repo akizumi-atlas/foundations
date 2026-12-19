@@ -233,7 +233,7 @@ In the field \( \nR \) of classes of Cauchy sequences of rationals, for \( n \in
 
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( k_n \) exists and that \( 1 \le q_n < 2 \).
-2. Show that \( (q_n) \in \sC \).
+2. Show that \( (q_n) \in \cC \).
 3. Show that \( [(q_n)]^2 = 2 \) in \( \nR \), and that \( [(q_n)] \) is the non-negative square root of \( 2 \) in \( \nR \).
 :::
 :::
@@ -253,13 +253,13 @@ Since \( k = 2^n \) has \( k^2 \le 2 (2^n)^2 \), \( k_n \ge 2^n \) and \( q_n \g
 \[
 0 \le q_m - q_n < \frac{1}{2^n} \le \frac{1}{n + 1} \qquad (m \ge n) .
 \]
-*Cauchy.* Let \( \varepsilon \in \nQ_{>0} \). Since \( \nQ \) is Archimedean (@thm-rationals-archimedean), @prp-archimedean-reciprocal with \( F = \nQ \) gives \( N \in \nZ_{>0} \), depending on \( \varepsilon \), with \( 1/j < \varepsilon \) for every \( j \ge N \). For \( m, n \ge N \), say \( m \ge n \) (the other case is symmetric), \( \abs{q_m - q_n} < 1/(n + 1) < \varepsilon \), since \( n + 1 \ge N \). So \( (q_n) \in \sC \) (@def-rational-cauchy-sequences).
+*Cauchy.* Let \( \varepsilon \in \nQ_{>0} \). Since \( \nQ \) is Archimedean (@thm-rationals-archimedean), @prp-archimedean-reciprocal with \( F = \nQ \) gives \( N \in \nZ_{>0} \), depending on \( \varepsilon \), with \( 1/j < \varepsilon \) for every \( j \ge N \). For \( m, n \ge N \), say \( m \ge n \) (the other case is symmetric), \( \abs{q_m - q_n} < 1/(n + 1) < \varepsilon \), since \( n + 1 \ge N \). So \( (q_n) \in \cC \) (@def-rational-cauchy-sequences).
 
 (c) Expanding \( (\ast) \), \( 2 < q_n^2 + 2q_n/2^n + 1/(2^n)^2 \). With \( q_n < 2 \) and \( 0 < 1/2^n \le 1 \),
 \[
 0 \le 2 - q_n^2 < \frac{1}{2^n} \Bigl( 2 q_n + \frac{1}{2^n} \Bigr) \le \frac{5}{2^n} \le \frac{5}{n + 1} .
 \]
-The sequence \( (1/(n + 1)) \) is null in \( \nQ \) (@exm-first-sequences-ordered-field (b)), so \( (5/(n + 1)) \) is null (@thm-limit-laws-ordered-field (b)). By the squeeze @prp-limit-preserves-order-ordered-field (c), between \( (0)_n \) and \( (5/(n + 1)) \), the sequence \( (2 - q_n^2) \) is null, and so is \( (q_n^2 - 2) \) (@thm-limit-laws-ordered-field (b), \( c = -1 \)). Both \( (q_n^2) \) and \( (2)_n \) are in \( \sC \) (@thm-cauchy-algebra-ordered-field (a), (c)), so \( (q_n^2) \sim (2)_n \) (@def-cauchy-equivalent), and by @def-reals-operations and @def-rational-embedding,
+The sequence \( (1/(n + 1)) \) is null in \( \nQ \) (@exm-first-sequences-ordered-field (b)), so \( (5/(n + 1)) \) is null (@thm-limit-laws-ordered-field (b)). By the squeeze @prp-limit-preserves-order-ordered-field (c), between \( (0)_n \) and \( (5/(n + 1)) \), the sequence \( (2 - q_n^2) \) is null, and so is \( (q_n^2 - 2) \) (@thm-limit-laws-ordered-field (b), \( c = -1 \)). Both \( (q_n^2) \) and \( (2)_n \) are in \( \cC \) (@thm-cauchy-algebra-ordered-field (a), (c)), so \( (q_n^2) \sim (2)_n \) (@def-cauchy-equivalent), and by @def-reals-operations and @def-rational-embedding,
 \[
 [(q_n)]^2 = [(q_n^2)] = [(2)_n] = \kappa(2) ,
 \]

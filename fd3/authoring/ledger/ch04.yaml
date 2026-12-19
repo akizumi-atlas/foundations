@@ -4436,7 +4436,7 @@ items:
     model: claude-opus-5-5
     evidence: '06:285-293: N ⊆ C by thm-cauchy-algebra-ordered-field (a); null+null by thm-limit-laws-ordered-field
       (a) with a=b=0; r·z by prp-cauchy-bounded-ordered-field (bound M in F_{>0}, def-bounded-sequence-ordered-field)
-      and prp-null-times-bounded-ordered-field with a_n=z_n, b_n=r_n, then commutativity. \sC, \sN are
+      and prp-null-times-bounded-ordered-field with a_n=z_n, b_n=r_n, then commutativity. \cC, \cN are
       registered in NOTATION.md:114 for ''F3.9 §06 R1''. The claim that Chapter 5 uses both closur'
   - stage: S6
     verdict: correct

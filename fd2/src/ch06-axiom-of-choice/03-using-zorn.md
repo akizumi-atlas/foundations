@@ -21,7 +21,7 @@ Let \( U \) and \( P \) be as in the Idea. Then \( P \subseteq \powerset{I \time
 
 *\( P \) is non-empty:* \( \emptyset \) satisfies (C1) and (C2) vacuously.
 
-*Chains have upper bounds:* let \( \sC \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \sC \subseteq I \times U \). If \( (i, x) \in H \), it lies in some \( G \in \sC \), so \( x \in A_i \) by (C1) for \( G \). If \( (i, x), (i, y) \in H \), some \( G \in \sC \) contains both (@lem-chain-union (b) with \( n = 2 \)), so \( x = y \) by (C2) for \( G \). So \( H \in P \), and \( G \subseteq H \) for every \( G \in \sC \): \( H \) is an upper bound of \( \sC \) in \( P \).
+*Chains have upper bounds:* let \( \cC \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \cC \subseteq I \times U \). If \( (i, x) \in H \), it lies in some \( G \in \cC \), so \( x \in A_i \) by (C1) for \( G \). If \( (i, x), (i, y) \in H \), some \( G \in \cC \) contains both (@lem-chain-union (b) with \( n = 2 \)), so \( x = y \) by (C2) for \( G \). So \( H \in P \), and \( G \subseteq H \) for every \( G \in \cC \): \( H \) is an upper bound of \( \cC \) in \( P \).
 
 *Zorn:* by @thm-zorn, \( P \) has a maximal element \( M \).
 
@@ -54,7 +54,7 @@ ordered by \( \subseteq \). It is a set of subsets of \( A \times B \), so \( \s
 
 *Partial objects.* \( \emptyset \in P \), since (M1) and (M2) hold vacuously; so \( P \ne \emptyset \).
 
-*Chains.* Let \( \sC \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \sC \subseteq A \times B \). Any two pairs of \( H \) lie in a single member \( G \in \sC \) (@lem-chain-union (b), with \( n = 2 \)). So if \( (a, b), (a, b') \in H \), then \( b = b' \) by (M1) for \( G \); and (M2) for \( H \) follows in the same way. Hence \( H \in P \), and \( G \subseteq H \) for every \( G \in \sC \): \( H \) is an upper bound of \( \sC \) in \( P \).
+*Chains.* Let \( \cC \subseteq P \) be a non-empty chain and \( H \coloneqq \bigcup \cC \subseteq A \times B \). Any two pairs of \( H \) lie in a single member \( G \in \cC \) (@lem-chain-union (b), with \( n = 2 \)). So if \( (a, b), (a, b') \in H \), then \( b = b' \) by (M1) for \( G \); and (M2) for \( H \) follows in the same way. Hence \( H \in P \), and \( G \subseteq H \) for every \( G \in \cC \): \( H \) is an upper bound of \( \cC \) in \( P \).
 
 *Zorn.* By @thm-zorn, \( P \) has a maximal element \( M \).
 
@@ -141,11 +141,11 @@ Let \( P \) and \( \trianglelefteq \) be as above.
 
 *Partial objects.* \( (\emptyset, \emptyset) \in P \): the empty relation is a well-order on \( \emptyset \), vacuously. So \( P \ne \emptyset \).
 
-*Chains.* Let \( \sC \subseteq P \) be a non-empty chain for \( \trianglelefteq \); let \( A^* \) be the union of the first coordinates of its members and \( R^* \) the union of the second. Finitely many members of \( \sC \) have one member \( \trianglelefteq \)-above them all (@lem-chain-union (a)), and by (E1) its sets contain theirs; so any two or three elements of \( A^* \), and any two pairs of \( R^* \), lie in a single member. Each pair of \( R^* \) lies in some \( R \subseteq A \times A \subseteq A^* \times A^* \), so \( R^* \) is a relation on \( A^* \), and it is reflexive, antisymmetric, transitive and total, each property checked inside one member.
+*Chains.* Let \( \cC \subseteq P \) be a non-empty chain for \( \trianglelefteq \); let \( A^* \) be the union of the first coordinates of its members and \( R^* \) the union of the second. Finitely many members of \( \cC \) have one member \( \trianglelefteq \)-above them all (@lem-chain-union (a)), and by (E1) its sets contain theirs; so any two or three elements of \( A^* \), and any two pairs of \( R^* \), lie in a single member. Each pair of \( R^* \) lies in some \( R \subseteq A \times A \subseteq A^* \times A^* \), so \( R^* \) is a relation on \( A^* \), and it is reflexive, antisymmetric, transitive and total, each property checked inside one member.
 
 *Least elements.* Let \( \emptyset \ne S \subseteq A^* \). Take \( s \in S \) and a member \( (A_0, R_0) \) with \( s \in A_0 \), and let \( m \) be the \( R_0 \)-least element of the non-empty set \( S \cap A_0 \). For \( t \in S \), take a member \( (A_1, R_1) \) with \( t \in A_1 \). The two members are comparable. If \( (A_1, R_1) \trianglelefteq (A_0, R_0) \), then \( t \in A_0 \) and \( m \mathrel{R_0} t \). If \( (A_0, R_0) \trianglelefteq (A_1, R_1) \), then either \( t \in A_0 \), as before, or \( t \in A_1 \setminus A_0 \) and \( m \mathrel{R_1} t \) by (E2). In every case \( (m, t) \in R^* \), and \( m \in S \): \( m \) is the least element of \( S \). So \( (A^*, R^*) \in P \).
 
-*Upper bound.* Let \( (A, R) \in \sC \). (E1) holds for \( (A, R) \) and \( (A^*, R^*) \) by the definition of the unions. For (E2), let \( a \in A \) and \( b \in A^* \setminus A \), with \( b \in A_1 \) for a member \( (A_1, R_1) \). \( (A_1, R_1) \trianglelefteq (A, R) \) would put \( b \) in \( A \), so \( (A, R) \trianglelefteq (A_1, R_1) \), and \( a \mathrel{R_1} b \) by (E2); hence \( (a, b) \in R^* \). So \( (A^*, R^*) \) is an upper bound of \( \sC \) in \( P \).
+*Upper bound.* Let \( (A, R) \in \cC \). (E1) holds for \( (A, R) \) and \( (A^*, R^*) \) by the definition of the unions. For (E2), let \( a \in A \) and \( b \in A^* \setminus A \), with \( b \in A_1 \) for a member \( (A_1, R_1) \). \( (A_1, R_1) \trianglelefteq (A, R) \) would put \( b \) in \( A \), so \( (A, R) \trianglelefteq (A_1, R_1) \), and \( a \mathrel{R_1} b \) by (E2); hence \( (a, b) \in R^* \). So \( (A^*, R^*) \) is an upper bound of \( \cC \) in \( P \).
 
 *Zorn.* By @thm-zorn, \( P \) has a maximal element \( (M, R_M) \).
 

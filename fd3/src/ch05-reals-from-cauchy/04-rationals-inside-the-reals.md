@@ -2,7 +2,7 @@
 
 Section 5.3 made \( \nR \) an ordered field. We built it to enlarge \( \nQ \), but \( \nQ \) is not yet inside it: a rational is a class of pairs of integers, a real number a class of sequences. This section places a copy of \( \nQ \) in \( \nR \), preserved by the operations and the order; proves that \( \nR \) is Archimedean, so that Chapter 4's theorems about Archimedean fields apply to it, density first; and meets the number that Chapter 4 promised, a positive real whose square is \( 2 \).
 
-Notation is as in Section 5.3: \( \sC \) is the set of Cauchy sequences of rationals, \( [a] \) is the class of \( a \in \sC \), \( (q)_n \) is the constant sequence with value \( q \), \( P = \nR_{>0} \) is the set of positive reals, and \( x < y \) means \( y - x \in P \) (@def-reals-order). By @thm-reals-ordered-field, the results of Chapters 2 and 4 for an arbitrary ordered field apply with \( F = \nR \); we say "in \( \nR \)" where the context does not make the field clear.
+Notation is as in Section 5.3: \( \cC \) is the set of Cauchy sequences of rationals, \( [a] \) is the class of \( a \in \cC \), \( (q)_n \) is the constant sequence with value \( q \), \( P = \nR_{>0} \) is the set of positive reals, and \( x < y \) means \( y - x \in P \) (@def-reals-order). By @thm-reals-ordered-field, the results of Chapters 2 and 4 for an arbitrary ordered field apply with \( F = \nR \); we say "in \( \nR \)" where the context does not make the field clear.
 
 ## A copy of the rationals
 
@@ -85,7 +85,7 @@ A representative of \( x \) is a Cauchy sequence of rationals, so all its terms 
 :::
 
 ::: {.proof}
-Let \( x \in \nR \), and write \( x = [a] \) with \( a \in \sC \). By @prp-cauchy-bounded-ordered-field with \( F = \nQ \), there is \( M \in \nQ_{>0} \) with \( \abs{a_k} \le M \) for every \( k \in \nN \). By @thm-rationals-archimedean, there is \( n \in \nN \) with \( M < n \). For every \( k \),
+Let \( x \in \nR \), and write \( x = [a] \) with \( a \in \cC \). By @prp-cauchy-bounded-ordered-field with \( F = \nQ \), there is \( M \in \nQ_{>0} \) with \( \abs{a_k} \le M \) for every \( k \in \nN \). By @thm-rationals-archimedean, there is \( n \in \nN \) with \( M < n \). For every \( k \),
 \[
 (n + 1) - a_k \ge (n + 1) - M = (n - M) + 1 > 1 ,
 \]
@@ -129,7 +129,7 @@ Let \( (x_n) \) be the Newton sequence of @exm-newton-rationals-sqrt2, and let \
 :::
 
 ::: {.solution}
-The sequence \( (x_n) \) is in \( \sC \) by @thm-sqrt2-cauchy-no-rational-limit, so \( r \in \nR \). We use the facts \( x_n > 1 \) for every \( n \in \nN \) and \( e_n \le 1/(4n) \) for every \( n \ge 1 \), where \( e_n \coloneqq x_n^2 - 2 \), stated in @thm-sqrt2-cauchy-no-rational-limit, and \( e_n > 0 \) for every \( n \in \nN \), proved in @exm-newton-rationals-sqrt2. The first values are
+The sequence \( (x_n) \) is in \( \cC \) by @thm-sqrt2-cauchy-no-rational-limit, so \( r \in \nR \). We use the facts \( x_n > 1 \) for every \( n \in \nN \) and \( e_n \le 1/(4n) \) for every \( n \ge 1 \), where \( e_n \coloneqq x_n^2 - 2 \), stated in @thm-sqrt2-cauchy-no-rational-limit, and \( e_n > 0 \) for every \( n \in \nN \), proved in @exm-newton-rationals-sqrt2. The first values are
 \[
 e_0 = 2 , \quad e_1 = \frac{1}{4} , \quad e_2 = \frac{1}{144} , \quad e_3 = \frac{1}{166464} , \quad e_4 = \frac{1}{221682772224} .
 \]
@@ -171,7 +171,7 @@ There is none, and @thm-constructed-rationals-dense does not apply. The two sequ
 ::: {.enumerate options="label=(\alph*)"}
 1. Show that \( \kappa(q^k) = \kappa(q)^k \) for every \( q \in \nQ \) and \( k \in \nN \), the powers being those of @def-naturals-in-ordered-field in \( \nQ \) and in \( \nR \).
 2. Let \( r \) be as in @exm-sqrt2-class. Find the integer parts of \( r \) and of \( 10r \), and justify each from the terms \( d_k \): use \( d_1 = 7/5 \), \( d_2 = 141/100 \), and the bounds (T1) and (T2) stated before @exm-truncations-equivalent.
-3. True or false: if \( a \in \sC \), \( q \in \nQ \) and \( a_n < q \) for every \( n \), then \( [a] < q \). Give a reason or a counterexample.
+3. True or false: if \( a \in \cC \), \( q \in \nQ \) and \( a_n < q \) for every \( n \), then \( [a] < q \). Give a reason or a counterexample.
 4. Is \( \kappa \colon \nQ \to \nR \) surjective?
 :::
 :::
@@ -189,7 +189,7 @@ by the defining equation of powers, @thm-rational-embedding (a), and the inducti
 \]
 By @lem-termwise-order with \( N_0 = 2 \), and \( r = [(d_k)] \) (@exm-sqrt2-class), \( 7/5 \le r \le 71/50 \). Since \( 1 \le 7/5 \) and \( 71/50 < 2 \), \( 1 \le r < 2 \), so the integer part of \( r \) is \( 1 \). Multiplying by \( 10 > 0 \) in \( \nR \) (@prp-ordered-ring-rules (c), with equality allowed), \( 14 \le 10r \le 71/5 < 15 \), so the integer part of \( 10r \) is \( 14 \).
 
-(c) False. Take \( a_n \coloneqq q - 1/(n + 1) \). Here \( a \in \sC \): \( (q)_n \) is constant and \( (1/(n + 1)) \) is null (@exm-first-sequences-ordered-field (b)), so both are Cauchy (@thm-cauchy-algebra-ordered-field (a)), and so is their difference (@thm-cauchy-algebra-ordered-field (b)). Then \( a_n < q \) for every \( n \), and \( a - (q)_n = (-1/(n + 1)) \) is null (@thm-limit-laws-ordered-field (b)), so \( [a] = \kappa(q) \), and \( [a] < \kappa(q) \) fails. The correct conclusion is \( [a] \le q \) (@lem-termwise-order); see the warning after it.
+(c) False. Take \( a_n \coloneqq q - 1/(n + 1) \). Here \( a \in \cC \): \( (q)_n \) is constant and \( (1/(n + 1)) \) is null (@exm-first-sequences-ordered-field (b)), so both are Cauchy (@thm-cauchy-algebra-ordered-field (a)), and so is their difference (@thm-cauchy-algebra-ordered-field (b)). Then \( a_n < q \) for every \( n \), and \( a - (q)_n = (-1/(n + 1)) \) is null (@thm-limit-laws-ordered-field (b)), so \( [a] = \kappa(q) \), and \( [a] < \kappa(q) \) fails. The correct conclusion is \( [a] \le q \) (@lem-termwise-order); see the warning after it.
 
 (d) No. By @exm-sqrt2-class, \( r \in \nR \) is not \( \kappa(q) \) for any \( q \in \nQ \).
 :::
@@ -236,11 +236,11 @@ Each \( q_k \) is given by a rule: the integer part of \( (k + 1)x \) is the **o
 ::: {#exr-rationals-inside-the-reals-b3}
 [B3, used later: Put the proof in order]
 
-Let \( a \in \sC \). We prove that \( \kappa(a_k) \to [a] \) in \( \nR \): **a Cauchy sequence of rationals converges in \( \nR \) to its own class.** The lines below, written with the identification (\( q \) for \( \kappa(q) \)), contain the proof, shuffled, together with two lines that do not belong. Put the correct lines in order, and say what is wrong with each of the other two.
+Let \( a \in \cC \). We prove that \( \kappa(a_k) \to [a] \) in \( \nR \): **a Cauchy sequence of rationals converges in \( \nR \) to its own class.** The lines below, written with the identification (\( q \) for \( \kappa(q) \)), contain the proof, shuffled, together with two lines that do not belong. Put the correct lines in order, and say what is wrong with each of the other two.
 
 ::: {.enumerate options="label=(\roman*)"}
 1. so \( \abs{[a] - a_k} = [(\abs{a_m - a_k})_m] \), by @exr-ordering-the-reals-c1 (b);
-2. since \( a \in \sC \), fix \( N \) with \( \abs{a_m - a_k} < 1/(2n) \) for all \( m, k \ge N \);
+2. since \( a \in \cC \), fix \( N \) with \( \abs{a_m - a_k} < 1/(2n) \) for all \( m, k \ge N \);
 3. its terms are \( < 1/(2n) \) for \( m \ge N \), so \( \abs{[a] - a_k} < 1/(2n) \);
 4. so \( \abs{[a] - a_k} \le 1/(2n) < 1/n \), and \( K = N \) serves;
 5. let \( k \ge N \);
@@ -256,7 +256,7 @@ Let \( a \in \sC \). We prove that \( \kappa(a_k) \to [a] \) in \( \nR \): **a C
 
 *Line (iii)* uses the strict version of @lem-termwise-order, which is false: termwise \( < \) passes to classes only as \( \le \) (@exm-strict-termwise-order-fails). Concretely, for \( a_m = 1/2 - 1/(m+2) \), \( n = 1 \) and \( k = 0 \), every term \( \abs{a_m - a_0} \) is \( < 1/2 \), yet \( \abs{[a] - a_0} = 1/2 \). That is why the proof aims at \( 1/(2n) \) and then uses \( 1/(2n) < 1/n \).
 
-*Line (viii)* claims a threshold \( N_k \) for every \( k \), and the Cauchy property does not supply one for an early \( k \): \( a_k \) can be far from all later terms. For \( a = (5, 0, 0, \dots) \in \sC \), \( n = 1 \) and \( k = 0 \), \( \abs{a_m - a_0} = 5 \) for every \( m \ge 1 \), so no \( N_0 \) exists. The Cauchy property gives \( \abs{a_m - a_k} < 1/(2n) \) only when both \( m \) and \( k \) are at least one \( N \), which is why line (v) takes \( k \ge N \). (If line (viii) did hold for every \( k \), the remaining lines would give the bound for every \( k \), so it is the claim that is unjustified, not the dependence on \( k \).)
+*Line (viii)* claims a threshold \( N_k \) for every \( k \), and the Cauchy property does not supply one for an early \( k \): \( a_k \) can be far from all later terms. For \( a = (5, 0, 0, \dots) \in \cC \), \( n = 1 \) and \( k = 0 \), \( \abs{a_m - a_0} = 5 \) for every \( m \ge 1 \), so no \( N_0 \) exists. The Cauchy property gives \( \abs{a_m - a_k} < 1/(2n) \) only when both \( m \) and \( k \) are at least one \( N \), which is why line (v) takes \( k \ge N \). (If line (viii) did hold for every \( k \), the remaining lines would give the bound for every \( k \), so it is the claim that is unjustified, not the dependence on \( k \).)
 
 Why \( 1/(2n) \) and not \( 1/n \) directly? The Cauchy property gives \( \abs{a_m - a_k} < 1/n \), but @lem-termwise-order passes only the non-strict inequality to classes, so we would reach \( \abs{[a] - \kappa(a_k)} \le \kappa(1/n) \), one symbol short of the definition. Halving the tolerance first leaves room for the strict inequality.
 
@@ -312,7 +312,7 @@ The same argument works with \( r \) replaced by any positive irrational number.
 [C3: Density from the representatives]
 
 ::: {.enumerate options="label=(\alph*)"}
-1. Let \( x = [a] \) and \( y = [b] \) with \( a, b \in \sC \) and \( x < y \). Prove, without @thm-constructed-reals-archimedean or @thm-rationals-archimedean, that there is \( q \in \nQ \) with \( x < \kappa(q) < y \).
+1. Let \( x = [a] \) and \( y = [b] \) with \( a, b \in \cC \) and \( x < y \). Prove, without @thm-constructed-reals-archimedean or @thm-rationals-archimedean, that there is \( q \in \nQ \) with \( x < \kappa(q) < y \).
 2. Which hypothesis does your proof use that the proof of @thm-constructed-rationals-dense in the text does not, and conversely?
 :::
 :::
@@ -330,7 +330,7 @@ Fix \( \delta \) and \( N_1 \) with \( b_n - a_n \ge \delta \) for \( n \ge N_1 
 :::
 
 ::: {.solution}
-(a) Write \( x = [a] \) and \( y = [b] \) with \( a, b \in \sC \). By @def-reals-order, \( y - x = [b - a] \in P \), so \( b - a \) is positive (@prp-positivity-well-defined). Fix \( \delta \in \nQ_{>0} \) and \( N_1 \in \nN \) with
+(a) Write \( x = [a] \) and \( y = [b] \) with \( a, b \in \cC \). By @def-reals-order, \( y - x = [b - a] \in P \), so \( b - a \) is positive (@prp-positivity-well-defined). Fix \( \delta \in \nQ_{>0} \) and \( N_1 \in \nN \) with
 \[
 b_n - a_n \ge \delta \quad \text{for every } n \ge N_1 .
 \]
